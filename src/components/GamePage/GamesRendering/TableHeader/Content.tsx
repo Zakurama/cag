@@ -20,7 +20,9 @@ const Content: React.FC<ContentProps> = ({
 }) => {
   return (
     <div className='flex items-center'>
-      <Icon sprite='table' id={icon} className='mr-3' />
+      <div title={columnLabel}>
+        <Icon sprite='table' id={icon} className='mr-3' />
+      </div>
       <div className='flex flex-col items-center'>
         <ReorderingButton
           onClick={onReorderAsc}

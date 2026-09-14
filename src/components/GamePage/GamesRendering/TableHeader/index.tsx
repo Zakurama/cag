@@ -39,10 +39,9 @@ const TableHeader: React.FC<TableHeaderProps> = ({ sortState, onReorder }) => {
         {columnLabels.map((label, index) => (
           <TH key={index} ariaLabel={label}>
             {isLastColumn(index) ? (
-              <>
-                <span className='sr-only'>Voir les règles</span>
+              <div title={label}>
                 <Icon sprite='table' id={tableIconIds[index]} />
-              </>
+              </div>
             ) : (
               <Content
                 icon={tableIconIds[index]}
