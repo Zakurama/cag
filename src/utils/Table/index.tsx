@@ -1,6 +1,6 @@
 import { Game } from '@/payload-types';
 import { UNLIMITED_PLAYERS } from '@/service/games/constants';
-import { MINUTES_PER_HOUR, ROW_SEPARATOR_COLOR } from './constants';
+import { MINUTES_PER_HOUR } from './constants';
 
 export const TR: React.FC<{
   children: React.ReactNode;
@@ -33,10 +33,7 @@ export const TD: React.FC<{
   children: React.ReactNode;
   className?: string;
 }> = ({ children, className }) => (
-  <td
-    className={`py-2 px-4 border-t-2 ${className ?? ''}`}
-    style={{ borderTopColor: ROW_SEPARATOR_COLOR }}
-  >
+  <td className={`py-2 px-4 border-t-2 border-t-brand/30 ${className ?? ''}`}>
     {children}
   </td>
 );

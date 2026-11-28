@@ -69,8 +69,8 @@ export default async function HomePage() {
             href='/games'
             className='inline-block mt-2 px-6 py-2 rounded-full border border-black/20 dark:border-white/30
              bg-black/10 dark:bg-white/10 backdrop-blur-xs font-medium
-             hover:bg-[#ff7d00]/20 hover:border-[#ff7d00]/60
-             transition-all duration-300 shadow-[0_0_15px_rgba(255,125,0,0.1)]'
+             hover:bg-brand/20 hover:border-brand/60
+             transition-all duration-300 shadow-brand-glow'
           >
             Consulter les jeux
           </Link>

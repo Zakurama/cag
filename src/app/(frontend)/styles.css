@@ -2,6 +2,13 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Design tokens: usable as Tailwind classes (bg-brand, border-brand/60, shadow-brand-glow...) */
+@theme {
+  --color-brand: #ff7d00;
+  --color-link-hover: #f30000;
+  --shadow-brand-glow: 0 0 15px rgb(255 125 0 / 0.1);
+}
+
 :root {
   color-scheme: light dark;
 }
@@ -11,14 +18,14 @@
 }
 
 .header-link:hover {
-  color: #f30000;
+  color: var(--color-link-hover);
 }
 
 .link {
   font-weight: bold;
 }
 .link:hover {
-  color: #f30000;
+  color: var(--color-link-hover);
 }
 
 .reordering-button {
@@ -28,15 +35,15 @@
 }
 
 .reordering-button:hover {
-  color: #ff7d00;
+  color: var(--color-brand);
 }
 
 .reordering-button.active {
-  color: #ff7d00;
+  color: var(--color-brand);
 }
 
 .game-table {
-  border-color: #ff7d00;
+  border-color: var(--color-brand);
   border-width: 2px;
   border-style: solid;
   border-collapse: separate;
@@ -44,7 +51,7 @@
 }
 
 .game-search-input:focus {
-  border-color: #ff7d00;
+  border-color: var(--color-brand);
 }
 
 @keyframes fade-in {
