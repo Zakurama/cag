@@ -66,4 +66,17 @@ describe('mobile menu', () => {
 
     expect(screen.getByRole('button', { name: 'Ouvrir le menu' })).toBeInTheDocument();
   });
+
+  it('stays closed when the visitor comes back to the page it was opened on', async () => {
+    const { rerender } = render(<Header initialIsDark={false} />);
+    await settle();
+    await userEvent.click(screen.getByRole('button', { name: 'Ouvrir le menu' }));
+
+    navigation.pathname = '/games';
+    rerender(<Header initialIsDark={false} />);
+    navigation.pathname = '/';
+    rerender(<Header initialIsDark={false} />);
+
+    expect(screen.getByRole('button', { name: 'Ouvrir le menu' })).toBeInTheDocument();
+  });
 });

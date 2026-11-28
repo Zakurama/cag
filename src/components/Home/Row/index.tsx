@@ -23,8 +23,7 @@ const Row: React.FC<RowProps> = ({ imageProperties, children, title, reverse, cl
           src={imageProperties.src}
           alt={imageProperties.alt}
           fill={true}
-          className='rounded-4xl'
-          objectFit='cover'
+          className='rounded-4xl object-cover'
         />
       </div>
       <div className='md:hidden relative w-auto flex-none mx-8'>

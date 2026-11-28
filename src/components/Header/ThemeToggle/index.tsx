@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useSyncExternalStore } from 'react';
 import { Moon, Sun } from 'lucide-react';
 import {
   DARK_THEME,
@@ -25,15 +25,24 @@ function setThemeCookie(theme: Theme) {
 
 const themeOf = (isDark: boolean): Theme => (isDark ? DARK_THEME : LIGHT_THEME);
 
-function adoptSystemThemeOnFirstVisit(serverIsDark: boolean): boolean {
-  if (getThemeCookie()) return serverIsDark;
+/** The `dark` class on <html> is the source of truth: the server sets it from the cookie. */
+const isDocumentDark = () => document.documentElement.classList.contains(DARK_THEME_CLASS);
 
-  const prefersDark = window.matchMedia(PREFERS_DARK_QUERY).matches;
-  if (prefersDark !== serverIsDark) {
-    document.documentElement.classList.toggle(DARK_THEME_CLASS, prefersDark);
-  }
-  setThemeCookie(themeOf(prefersDark));
-  return prefersDark;
+function subscribeToDocumentTheme(onChange: () => void) {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+  return () => observer.disconnect();
+}
+
+function applyTheme(isDark: boolean) {
+  document.documentElement.classList.toggle(DARK_THEME_CLASS, isDark);
+  setThemeCookie(themeOf(isDark));
+}
+
+/** Without a saved choice, follow the device's preference and remember it. */
+function adoptSystemThemeOnFirstVisit() {
+  if (getThemeCookie()) return;
+  applyTheme(window.matchMedia(PREFERS_DARK_QUERY).matches);
 }
 
 interface ThemeToggleProps {
@@ -41,18 +50,15 @@ interface ThemeToggleProps {
 }
 
 const ThemeToggle: React.FC<ThemeToggleProps> = ({ initialIsDark }) => {
-  const [isDark, setIsDark] = useState(initialIsDark);
+  const isDark = useSyncExternalStore(
+    subscribeToDocumentTheme,
+    isDocumentDark,
+    () => initialIsDark,
+  );
 
-  useEffect(() => {
-    setIsDark(adoptSystemThemeOnFirstVisit(initialIsDark));
-  }, [initialIsDark]);
+  useEffect(adoptSystemThemeOnFirstVisit, []);
 
-  const toggleTheme = () => {
-    const nextIsDark = !document.documentElement.classList.contains(DARK_THEME_CLASS);
-    document.documentElement.classList.toggle(DARK_THEME_CLASS, nextIsDark);
-    setThemeCookie(themeOf(nextIsDark));
-    setIsDark(nextIsDark);
-  };
+  const toggleTheme = () => applyTheme(!isDocumentDark());
 
   return (
     <button

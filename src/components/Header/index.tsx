@@ -17,14 +17,16 @@ interface HeaderProps {
 export default function Header({ initialIsDark }: HeaderProps) {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
+  // Navigating closes the menu: reset it while rendering the new page, no effect needed
+  // (https://react.dev/learn/you-might-not-need-an-effect#adjusting-some-state-when-a-prop-changes)
+  const [renderedPathname, setRenderedPathname] = useState(pathname);
+  if (pathname !== renderedPathname) {
+    setRenderedPathname(pathname);
+    setIsOpen(false);
+  }
   const [hasAccount, setHasAccount] = useState(false);
 
   const links: NavLink[] = [HOME_LINK, ...(hasAccount ? [ADMIN_LINK] : []), GAMES_LINK];
-
-  // Close burger menu on page change
-  useEffect(() => {
-    setIsOpen(false);
-  }, [pathname]);
 
   useEffect(() => {
     const fetchUser = async () => {
