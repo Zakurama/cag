@@ -6,7 +6,7 @@
  * and re-run `payload generate:db-schema` to regenerate this file.
  */
 
-import type {} from "@payloadcms/db-sqlite";
+import type {} from '@payloadcms/db-sqlite';
 import {
   sqliteTable,
   index,
@@ -15,603 +15,524 @@ import {
   integer,
   text,
   numeric,
-} from "@payloadcms/db-sqlite/drizzle/sqlite-core";
-import { sql, relations } from "@payloadcms/db-sqlite/drizzle";
+} from '@payloadcms/db-sqlite/drizzle/sqlite-core';
+import { sql, relations } from '@payloadcms/db-sqlite/drizzle';
 
 export const users_sessions = sqliteTable(
-  "users_sessions",
+  'users_sessions',
   {
-    _order: integer("_order").notNull(),
-    _parentID: integer("_parent_id").notNull(),
-    id: text("id").primaryKey(),
-    createdAt: text("created_at").default(
-      sql`(strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))`,
-    ),
-    expiresAt: text("expires_at")
+    _order: integer('_order').notNull(),
+    _parentID: integer('_parent_id').notNull(),
+    id: text('id').primaryKey(),
+    createdAt: text('created_at').default(sql`(strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))`),
+    expiresAt: text('expires_at')
       .notNull()
       .default(sql`(strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))`),
   },
-  (columns) => ({
-    _orderIdx: index("users_sessions_order_idx").on(columns._order),
-    _parentIDIdx: index("users_sessions_parent_id_idx").on(columns._parentID),
-    _parentIDFk: foreignKey({
-      columns: [columns["_parentID"]],
+  (columns) => [
+    index('users_sessions_order_idx').on(columns._order),
+    index('users_sessions_parent_id_idx').on(columns._parentID),
+    foreignKey({
+      columns: [columns['_parentID']],
       foreignColumns: [users.id],
-      name: "users_sessions_parent_id_fk",
-    }).onDelete("cascade"),
-  }),
+      name: 'users_sessions_parent_id_fk',
+    }).onDelete('cascade'),
+  ],
 );
 
 export const users = sqliteTable(
-  "users",
+  'users',
   {
-    id: integer("id").primaryKey(),
-    role: text("role", { enum: ["bureau", "passePartout"] })
+    id: integer('id').primaryKey(),
+    role: text('role', { enum: ['bureau', 'passePartout'] })
       .notNull()
-      .default("passePartout"),
-    updatedAt: text("updated_at")
-      .notNull()
-      .default(sql`(strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))`),
-    createdAt: text("created_at")
+      .default('passePartout'),
+    updatedAt: text('updated_at')
       .notNull()
       .default(sql`(strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))`),
-    email: text("email").notNull(),
-    resetPasswordToken: text("reset_password_token"),
-    resetPasswordExpiration: text("reset_password_expiration").default(
+    createdAt: text('created_at')
+      .notNull()
+      .default(sql`(strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))`),
+    email: text('email').notNull(),
+    resetPasswordToken: text('reset_password_token'),
+    resetPasswordExpiration: text('reset_password_expiration').default(
       sql`(strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))`,
     ),
-    salt: text("salt"),
-    hash: text("hash"),
-    _verified: integer("_verified", { mode: "boolean" }),
-    _verificationToken: text("_verificationtoken"),
-    loginAttempts: numeric("login_attempts").default("0"),
-    lockUntil: text("lock_until").default(
+    salt: text('salt'),
+    hash: text('hash'),
+    resetPasswordRequestedAt: text('reset_password_requested_at').default(
       sql`(strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))`,
     ),
+    _verified: integer('_verified', { mode: 'boolean' }),
+    _verificationToken: text('_verificationtoken'),
+    loginAttempts: numeric('login_attempts', { mode: 'number' }).default(0),
+    lockUntil: text('lock_until').default(sql`(strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))`),
   },
-  (columns) => ({
-    users_updated_at_idx: index("users_updated_at_idx").on(columns.updatedAt),
-    users_created_at_idx: index("users_created_at_idx").on(columns.createdAt),
-    users_email_idx: uniqueIndex("users_email_idx").on(columns.email),
-  }),
+  (columns) => [
+    index('users_updated_at_idx').on(columns.updatedAt),
+    index('users_created_at_idx').on(columns.createdAt),
+    uniqueIndex('users_email_idx').on(columns.email),
+  ],
 );
 
 export const games = sqliteTable(
-  "games",
+  'games',
   {
-    id: integer("id").primaryKey(),
-    name: text("name").notNull(),
-    ruleUrl: text("rule_url"),
-    deposit: numeric("deposit"),
-    acquisitionDate: text("acquisition_date").default(
-      sql`(strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))`,
-    ),
-    minPlayingTime: numeric("min_playing_time"),
-    maxPlayingTime: numeric("max_playing_time"),
-    minPlayers: numeric("min_players"),
-    maxPlayers: numeric("max_players"),
-    copies: numeric("copies").notNull().default("1"),
-    availableCopies: numeric("available_copies").notNull().default("-1"),
-    updatedAt: text("updated_at")
+    id: integer('id').primaryKey(),
+    name: text('name').notNull(),
+    ruleUrl: text('rule_url'),
+    deposit: numeric('deposit', { mode: 'number' }),
+    acquisitionDate: text('acquisition_date').default(sql`(strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))`),
+    minPlayingTime: numeric('min_playing_time', { mode: 'number' }),
+    maxPlayingTime: numeric('max_playing_time', { mode: 'number' }),
+    minPlayers: numeric('min_players', { mode: 'number' }),
+    maxPlayers: numeric('max_players', { mode: 'number' }),
+    copies: numeric('copies', { mode: 'number' }).notNull().default(1),
+    availableCopies: numeric('available_copies', { mode: 'number' }).notNull().default(-1),
+    updatedAt: text('updated_at')
       .notNull()
       .default(sql`(strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))`),
-    createdAt: text("created_at")
+    createdAt: text('created_at')
       .notNull()
       .default(sql`(strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))`),
   },
-  (columns) => ({
-    games_updated_at_idx: index("games_updated_at_idx").on(columns.updatedAt),
-    games_created_at_idx: index("games_created_at_idx").on(columns.createdAt),
-  }),
+  (columns) => [
+    index('games_updated_at_idx').on(columns.updatedAt),
+    index('games_created_at_idx').on(columns.createdAt),
+  ],
 );
 
 export const games_rels = sqliteTable(
-  "games_rels",
+  'games_rels',
   {
-    id: integer("id").primaryKey(),
-    order: integer("order"),
-    parent: integer("parent_id").notNull(),
-    path: text("path").notNull(),
-    gameCategoriesID: integer("game_categories_id"),
+    id: integer('id').primaryKey(),
+    order: integer('order'),
+    parent: integer('parent_id').notNull(),
+    path: text('path').notNull(),
+    gameCategoriesID: integer('game_categories_id'),
   },
-  (columns) => ({
-    order: index("games_rels_order_idx").on(columns.order),
-    parentIdx: index("games_rels_parent_idx").on(columns.parent),
-    pathIdx: index("games_rels_path_idx").on(columns.path),
-    games_rels_game_categories_id_idx: index(
-      "games_rels_game_categories_id_idx",
-    ).on(columns.gameCategoriesID),
-    parentFk: foreignKey({
-      columns: [columns["parent"]],
+  (columns) => [
+    index('games_rels_order_idx').on(columns.order),
+    index('games_rels_parent_idx').on(columns.parent),
+    index('games_rels_path_idx').on(columns.path),
+    index('games_rels_game_categories_id_idx').on(columns.gameCategoriesID),
+    foreignKey({
+      columns: [columns['parent']],
       foreignColumns: [games.id],
-      name: "games_rels_parent_fk",
-    }).onDelete("cascade"),
-    gameCategoriesIdFk: foreignKey({
-      columns: [columns["gameCategoriesID"]],
+      name: 'games_rels_parent_fk',
+    }).onDelete('cascade'),
+    foreignKey({
+      columns: [columns['gameCategoriesID']],
       foreignColumns: [game_categories.id],
-      name: "games_rels_game_categories_fk",
-    }).onDelete("cascade"),
-  }),
+      name: 'games_rels_game_categories_fk',
+    }).onDelete('cascade'),
+  ],
 );
 
 export const game_categories = sqliteTable(
-  "game_categories",
+  'game_categories',
   {
-    id: integer("id").primaryKey(),
-    name: text("name").notNull(),
-    updatedAt: text("updated_at")
+    id: integer('id').primaryKey(),
+    name: text('name').notNull(),
+    updatedAt: text('updated_at')
       .notNull()
       .default(sql`(strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))`),
-    createdAt: text("created_at")
+    createdAt: text('created_at')
       .notNull()
       .default(sql`(strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))`),
   },
-  (columns) => ({
-    game_categories_updated_at_idx: index("game_categories_updated_at_idx").on(
-      columns.updatedAt,
-    ),
-    game_categories_created_at_idx: index("game_categories_created_at_idx").on(
-      columns.createdAt,
-    ),
-  }),
+  (columns) => [
+    index('game_categories_updated_at_idx').on(columns.updatedAt),
+    index('game_categories_created_at_idx').on(columns.createdAt),
+  ],
 );
 
 export const loans = sqliteTable(
-  "loans",
+  'loans',
   {
-    id: integer("id").primaryKey(),
-    borrowerName: text("borrower_name").notNull(),
-    borrowerEmail: text("borrower_email"),
-    returnDate: text("return_date")
+    id: integer('id').primaryKey(),
+    borrowerName: text('borrower_name').notNull(),
+    borrowerEmail: text('borrower_email'),
+    returnDate: text('return_date')
       .notNull()
       .default(sql`(strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))`),
-    createdBy: integer("created_by_id").references(() => users.id, {
-      onDelete: "set null",
+    createdBy: integer('created_by_id').references(() => users.id, {
+      onDelete: 'set null',
     }),
-    updatedAt: text("updated_at")
+    updatedAt: text('updated_at')
       .notNull()
       .default(sql`(strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))`),
-    createdAt: text("created_at")
+    createdAt: text('created_at')
       .notNull()
       .default(sql`(strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))`),
   },
-  (columns) => ({
-    loans_created_by_idx: index("loans_created_by_idx").on(columns.createdBy),
-    loans_updated_at_idx: index("loans_updated_at_idx").on(columns.updatedAt),
-    loans_created_at_idx: index("loans_created_at_idx").on(columns.createdAt),
-  }),
+  (columns) => [
+    index('loans_created_by_idx').on(columns.createdBy),
+    index('loans_updated_at_idx').on(columns.updatedAt),
+    index('loans_created_at_idx').on(columns.createdAt),
+  ],
 );
 
 export const loans_numbers = sqliteTable(
-  "loans_numbers",
+  'loans_numbers',
   {
-    id: integer("id").primaryKey(),
-    number: numeric("number"),
-    order: integer("order").notNull(),
-    parent: integer("parent_id").notNull(),
-    path: text("path").notNull(),
+    id: integer('id').primaryKey(),
+    number: numeric('number', { mode: 'number' }),
+    order: integer('order').notNull(),
+    parent: integer('parent_id').notNull(),
+    path: text('path').notNull(),
   },
-  (columns) => ({
-    orderParentIdx: index("loans_numbers_order_parent_idx").on(
-      columns.order,
-      columns.parent,
-    ),
-    parentFk: foreignKey({
-      columns: [columns["parent"]],
+  (columns) => [
+    index('loans_numbers_order_parent_idx').on(columns.order, columns.parent),
+    foreignKey({
+      columns: [columns['parent']],
       foreignColumns: [loans.id],
-      name: "loans_numbers_parent_fk",
-    }).onDelete("cascade"),
-  }),
+      name: 'loans_numbers_parent_fk',
+    }).onDelete('cascade'),
+  ],
 );
 
 export const loans_rels = sqliteTable(
-  "loans_rels",
+  'loans_rels',
   {
-    id: integer("id").primaryKey(),
-    order: integer("order"),
-    parent: integer("parent_id").notNull(),
-    path: text("path").notNull(),
-    gamesID: integer("games_id"),
+    id: integer('id').primaryKey(),
+    order: integer('order'),
+    parent: integer('parent_id').notNull(),
+    path: text('path').notNull(),
+    gamesID: integer('games_id'),
   },
-  (columns) => ({
-    order: index("loans_rels_order_idx").on(columns.order),
-    parentIdx: index("loans_rels_parent_idx").on(columns.parent),
-    pathIdx: index("loans_rels_path_idx").on(columns.path),
-    loans_rels_games_id_idx: index("loans_rels_games_id_idx").on(
-      columns.gamesID,
-    ),
-    parentFk: foreignKey({
-      columns: [columns["parent"]],
+  (columns) => [
+    index('loans_rels_order_idx').on(columns.order),
+    index('loans_rels_parent_idx').on(columns.parent),
+    index('loans_rels_path_idx').on(columns.path),
+    index('loans_rels_games_id_idx').on(columns.gamesID),
+    foreignKey({
+      columns: [columns['parent']],
       foreignColumns: [loans.id],
-      name: "loans_rels_parent_fk",
-    }).onDelete("cascade"),
-    gamesIdFk: foreignKey({
-      columns: [columns["gamesID"]],
+      name: 'loans_rels_parent_fk',
+    }).onDelete('cascade'),
+    foreignKey({
+      columns: [columns['gamesID']],
       foreignColumns: [games.id],
-      name: "loans_rels_games_fk",
-    }).onDelete("cascade"),
-  }),
+      name: 'loans_rels_games_fk',
+    }).onDelete('cascade'),
+  ],
 );
 
 export const loan_history = sqliteTable(
-  "loan_history",
+  'loan_history',
   {
-    id: integer("id").primaryKey(),
-    borrowerName: text("borrower_name").notNull(),
-    borrowerEmail: text("borrower_email"),
-    returnDate: text("return_date")
+    id: integer('id').primaryKey(),
+    borrowerName: text('borrower_name').notNull(),
+    borrowerEmail: text('borrower_email'),
+    returnDate: text('return_date')
       .notNull()
       .default(sql`(strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))`),
-    createdBy: integer("created_by_id").references(() => users.id, {
-      onDelete: "set null",
+    createdBy: integer('created_by_id').references(() => users.id, {
+      onDelete: 'set null',
     }),
-    updatedAt: text("updated_at")
+    updatedAt: text('updated_at')
       .notNull()
       .default(sql`(strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))`),
-    createdAt: text("created_at")
+    createdAt: text('created_at')
       .notNull()
       .default(sql`(strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))`),
   },
-  (columns) => ({
-    loan_history_created_by_idx: index("loan_history_created_by_idx").on(
-      columns.createdBy,
-    ),
-    loan_history_updated_at_idx: index("loan_history_updated_at_idx").on(
-      columns.updatedAt,
-    ),
-    loan_history_created_at_idx: index("loan_history_created_at_idx").on(
-      columns.createdAt,
-    ),
-  }),
+  (columns) => [
+    index('loan_history_created_by_idx').on(columns.createdBy),
+    index('loan_history_updated_at_idx').on(columns.updatedAt),
+    index('loan_history_created_at_idx').on(columns.createdAt),
+  ],
 );
 
 export const loan_history_numbers = sqliteTable(
-  "loan_history_numbers",
+  'loan_history_numbers',
   {
-    id: integer("id").primaryKey(),
-    number: numeric("number"),
-    order: integer("order").notNull(),
-    parent: integer("parent_id").notNull(),
-    path: text("path").notNull(),
+    id: integer('id').primaryKey(),
+    number: numeric('number', { mode: 'number' }),
+    order: integer('order').notNull(),
+    parent: integer('parent_id').notNull(),
+    path: text('path').notNull(),
   },
-  (columns) => ({
-    orderParentIdx: index("loan_history_numbers_order_parent_idx").on(
-      columns.order,
-      columns.parent,
-    ),
-    parentFk: foreignKey({
-      columns: [columns["parent"]],
+  (columns) => [
+    index('loan_history_numbers_order_parent_idx').on(columns.order, columns.parent),
+    foreignKey({
+      columns: [columns['parent']],
       foreignColumns: [loan_history.id],
-      name: "loan_history_numbers_parent_fk",
-    }).onDelete("cascade"),
-  }),
+      name: 'loan_history_numbers_parent_fk',
+    }).onDelete('cascade'),
+  ],
 );
 
 export const loan_history_rels = sqliteTable(
-  "loan_history_rels",
+  'loan_history_rels',
   {
-    id: integer("id").primaryKey(),
-    order: integer("order"),
-    parent: integer("parent_id").notNull(),
-    path: text("path").notNull(),
-    gamesID: integer("games_id"),
+    id: integer('id').primaryKey(),
+    order: integer('order'),
+    parent: integer('parent_id').notNull(),
+    path: text('path').notNull(),
+    gamesID: integer('games_id'),
   },
-  (columns) => ({
-    order: index("loan_history_rels_order_idx").on(columns.order),
-    parentIdx: index("loan_history_rels_parent_idx").on(columns.parent),
-    pathIdx: index("loan_history_rels_path_idx").on(columns.path),
-    loan_history_rels_games_id_idx: index("loan_history_rels_games_id_idx").on(
-      columns.gamesID,
-    ),
-    parentFk: foreignKey({
-      columns: [columns["parent"]],
+  (columns) => [
+    index('loan_history_rels_order_idx').on(columns.order),
+    index('loan_history_rels_parent_idx').on(columns.parent),
+    index('loan_history_rels_path_idx').on(columns.path),
+    index('loan_history_rels_games_id_idx').on(columns.gamesID),
+    foreignKey({
+      columns: [columns['parent']],
       foreignColumns: [loan_history.id],
-      name: "loan_history_rels_parent_fk",
-    }).onDelete("cascade"),
-    gamesIdFk: foreignKey({
-      columns: [columns["gamesID"]],
+      name: 'loan_history_rels_parent_fk',
+    }).onDelete('cascade'),
+    foreignKey({
+      columns: [columns['gamesID']],
       foreignColumns: [games.id],
-      name: "loan_history_rels_games_fk",
-    }).onDelete("cascade"),
-  }),
+      name: 'loan_history_rels_games_fk',
+    }).onDelete('cascade'),
+  ],
+);
+
+export const payload_kv = sqliteTable(
+  'payload_kv',
+  {
+    id: integer('id').primaryKey(),
+    key: text('key').notNull(),
+    data: text('data', { mode: 'json' }).notNull(),
+  },
+  (columns) => [uniqueIndex('payload_kv_key_idx').on(columns.key)],
 );
 
 export const payload_jobs_log = sqliteTable(
-  "payload_jobs_log",
+  'payload_jobs_log',
   {
-    _order: integer("_order").notNull(),
-    _parentID: integer("_parent_id").notNull(),
-    id: text("id").primaryKey(),
-    executedAt: text("executed_at")
+    _order: integer('_order').notNull(),
+    _parentID: integer('_parent_id').notNull(),
+    id: text('id').primaryKey(),
+    executedAt: text('executed_at')
       .notNull()
       .default(sql`(strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))`),
-    completedAt: text("completed_at")
+    completedAt: text('completed_at')
       .notNull()
       .default(sql`(strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))`),
-    taskSlug: text("task_slug", {
-      enum: ["inline", "sendBorrowerReminder", "sendMemberReminder"],
+    taskSlug: text('task_slug', {
+      enum: ['inline', 'sendBorrowerReminder', 'sendMemberReminder'],
     }).notNull(),
-    taskID: text("task_i_d").notNull(),
-    input: text("input", { mode: "json" }),
-    output: text("output", { mode: "json" }),
-    state: text("state", { enum: ["failed", "succeeded"] }).notNull(),
-    error: text("error", { mode: "json" }),
+    taskID: text('task_i_d').notNull(),
+    input: text('input', { mode: 'json' }),
+    output: text('output', { mode: 'json' }),
+    state: text('state', { enum: ['failed', 'succeeded'] }).notNull(),
+    error: text('error', { mode: 'json' }),
   },
-  (columns) => ({
-    _orderIdx: index("payload_jobs_log_order_idx").on(columns._order),
-    _parentIDIdx: index("payload_jobs_log_parent_id_idx").on(columns._parentID),
-    _parentIDFk: foreignKey({
-      columns: [columns["_parentID"]],
+  (columns) => [
+    index('payload_jobs_log_order_idx').on(columns._order),
+    index('payload_jobs_log_parent_id_idx').on(columns._parentID),
+    foreignKey({
+      columns: [columns['_parentID']],
       foreignColumns: [payload_jobs.id],
-      name: "payload_jobs_log_parent_id_fk",
-    }).onDelete("cascade"),
-  }),
+      name: 'payload_jobs_log_parent_id_fk',
+    }).onDelete('cascade'),
+  ],
 );
 
 export const payload_jobs = sqliteTable(
-  "payload_jobs",
+  'payload_jobs',
   {
-    id: integer("id").primaryKey(),
-    input: text("input", { mode: "json" }),
-    completedAt: text("completed_at").default(
-      sql`(strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))`,
-    ),
-    totalTried: numeric("total_tried").default("0"),
-    hasError: integer("has_error", { mode: "boolean" }).default(false),
-    error: text("error", { mode: "json" }),
-    taskSlug: text("task_slug", {
-      enum: ["inline", "sendBorrowerReminder", "sendMemberReminder"],
-    }),
-    queue: text("queue").default("default"),
-    waitUntil: text("wait_until").default(
-      sql`(strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))`,
-    ),
-    processing: integer("processing", { mode: "boolean" }).default(false),
-    updatedAt: text("updated_at")
+    id: integer('id').primaryKey(),
+    input: text('input', { mode: 'json' }),
+    completedAt: text('completed_at').default(sql`(strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))`),
+    totalTried: numeric('total_tried', { mode: 'number' }).default(0),
+    hasError: integer('has_error', { mode: 'boolean' }).default(false),
+    error: text('error', { mode: 'json' }),
+    taskSlug: text('task_slug', { enum: ['inline', 'sendBorrowerReminder', 'sendMemberReminder'] }),
+    queue: text('queue').default('default'),
+    waitUntil: text('wait_until').default(sql`(strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))`),
+    processing: integer('processing', { mode: 'boolean' }).default(false),
+    updatedAt: text('updated_at')
       .notNull()
       .default(sql`(strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))`),
-    createdAt: text("created_at")
+    createdAt: text('created_at')
       .notNull()
       .default(sql`(strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))`),
   },
-  (columns) => ({
-    payload_jobs_completed_at_idx: index("payload_jobs_completed_at_idx").on(
-      columns.completedAt,
-    ),
-    payload_jobs_total_tried_idx: index("payload_jobs_total_tried_idx").on(
-      columns.totalTried,
-    ),
-    payload_jobs_has_error_idx: index("payload_jobs_has_error_idx").on(
-      columns.hasError,
-    ),
-    payload_jobs_task_slug_idx: index("payload_jobs_task_slug_idx").on(
-      columns.taskSlug,
-    ),
-    payload_jobs_queue_idx: index("payload_jobs_queue_idx").on(columns.queue),
-    payload_jobs_wait_until_idx: index("payload_jobs_wait_until_idx").on(
-      columns.waitUntil,
-    ),
-    payload_jobs_processing_idx: index("payload_jobs_processing_idx").on(
-      columns.processing,
-    ),
-    payload_jobs_updated_at_idx: index("payload_jobs_updated_at_idx").on(
-      columns.updatedAt,
-    ),
-    payload_jobs_created_at_idx: index("payload_jobs_created_at_idx").on(
-      columns.createdAt,
-    ),
-  }),
+  (columns) => [
+    index('payload_jobs_completed_at_idx').on(columns.completedAt),
+    index('payload_jobs_total_tried_idx').on(columns.totalTried),
+    index('payload_jobs_has_error_idx').on(columns.hasError),
+    index('payload_jobs_task_slug_idx').on(columns.taskSlug),
+    index('payload_jobs_queue_idx').on(columns.queue),
+    index('payload_jobs_wait_until_idx').on(columns.waitUntil),
+    index('payload_jobs_processing_idx').on(columns.processing),
+    index('payload_jobs_updated_at_idx').on(columns.updatedAt),
+    index('payload_jobs_created_at_idx').on(columns.createdAt),
+  ],
 );
 
 export const payload_locked_documents = sqliteTable(
-  "payload_locked_documents",
+  'payload_locked_documents',
   {
-    id: integer("id").primaryKey(),
-    globalSlug: text("global_slug"),
-    updatedAt: text("updated_at")
+    id: integer('id').primaryKey(),
+    globalSlug: text('global_slug'),
+    updatedAt: text('updated_at')
       .notNull()
       .default(sql`(strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))`),
-    createdAt: text("created_at")
+    createdAt: text('created_at')
       .notNull()
       .default(sql`(strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))`),
   },
-  (columns) => ({
-    payload_locked_documents_global_slug_idx: index(
-      "payload_locked_documents_global_slug_idx",
-    ).on(columns.globalSlug),
-    payload_locked_documents_updated_at_idx: index(
-      "payload_locked_documents_updated_at_idx",
-    ).on(columns.updatedAt),
-    payload_locked_documents_created_at_idx: index(
-      "payload_locked_documents_created_at_idx",
-    ).on(columns.createdAt),
-  }),
+  (columns) => [
+    index('payload_locked_documents_global_slug_idx').on(columns.globalSlug),
+    index('payload_locked_documents_updated_at_idx').on(columns.updatedAt),
+    index('payload_locked_documents_created_at_idx').on(columns.createdAt),
+  ],
 );
 
 export const payload_locked_documents_rels = sqliteTable(
-  "payload_locked_documents_rels",
+  'payload_locked_documents_rels',
   {
-    id: integer("id").primaryKey(),
-    order: integer("order"),
-    parent: integer("parent_id").notNull(),
-    path: text("path").notNull(),
-    usersID: integer("users_id"),
-    gamesID: integer("games_id"),
-    gameCategoriesID: integer("game_categories_id"),
-    loansID: integer("loans_id"),
-    loanHistoryID: integer("loan_history_id"),
-    "payload-jobsID": integer("payload_jobs_id"),
+    id: integer('id').primaryKey(),
+    order: integer('order'),
+    parent: integer('parent_id').notNull(),
+    path: text('path').notNull(),
+    usersID: integer('users_id'),
+    gamesID: integer('games_id'),
+    gameCategoriesID: integer('game_categories_id'),
+    loansID: integer('loans_id'),
+    loanHistoryID: integer('loan_history_id'),
   },
-  (columns) => ({
-    order: index("payload_locked_documents_rels_order_idx").on(columns.order),
-    parentIdx: index("payload_locked_documents_rels_parent_idx").on(
-      columns.parent,
-    ),
-    pathIdx: index("payload_locked_documents_rels_path_idx").on(columns.path),
-    payload_locked_documents_rels_users_id_idx: index(
-      "payload_locked_documents_rels_users_id_idx",
-    ).on(columns.usersID),
-    payload_locked_documents_rels_games_id_idx: index(
-      "payload_locked_documents_rels_games_id_idx",
-    ).on(columns.gamesID),
-    payload_locked_documents_rels_game_categories_id_idx: index(
-      "payload_locked_documents_rels_game_categories_id_idx",
-    ).on(columns.gameCategoriesID),
-    payload_locked_documents_rels_loans_id_idx: index(
-      "payload_locked_documents_rels_loans_id_idx",
-    ).on(columns.loansID),
-    payload_locked_documents_rels_loan_history_id_idx: index(
-      "payload_locked_documents_rels_loan_history_id_idx",
-    ).on(columns.loanHistoryID),
-    payload_locked_documents_rels_payload_jobs_id_idx: index(
-      "payload_locked_documents_rels_payload_jobs_id_idx",
-    ).on(columns["payload-jobsID"]),
-    parentFk: foreignKey({
-      columns: [columns["parent"]],
+  (columns) => [
+    index('payload_locked_documents_rels_order_idx').on(columns.order),
+    index('payload_locked_documents_rels_parent_idx').on(columns.parent),
+    index('payload_locked_documents_rels_path_idx').on(columns.path),
+    index('payload_locked_documents_rels_users_id_idx').on(columns.usersID),
+    index('payload_locked_documents_rels_games_id_idx').on(columns.gamesID),
+    index('payload_locked_documents_rels_game_categories_id_idx').on(columns.gameCategoriesID),
+    index('payload_locked_documents_rels_loans_id_idx').on(columns.loansID),
+    index('payload_locked_documents_rels_loan_history_id_idx').on(columns.loanHistoryID),
+    foreignKey({
+      columns: [columns['parent']],
       foreignColumns: [payload_locked_documents.id],
-      name: "payload_locked_documents_rels_parent_fk",
-    }).onDelete("cascade"),
-    usersIdFk: foreignKey({
-      columns: [columns["usersID"]],
+      name: 'payload_locked_documents_rels_parent_fk',
+    }).onDelete('cascade'),
+    foreignKey({
+      columns: [columns['usersID']],
       foreignColumns: [users.id],
-      name: "payload_locked_documents_rels_users_fk",
-    }).onDelete("cascade"),
-    gamesIdFk: foreignKey({
-      columns: [columns["gamesID"]],
+      name: 'payload_locked_documents_rels_users_fk',
+    }).onDelete('cascade'),
+    foreignKey({
+      columns: [columns['gamesID']],
       foreignColumns: [games.id],
-      name: "payload_locked_documents_rels_games_fk",
-    }).onDelete("cascade"),
-    gameCategoriesIdFk: foreignKey({
-      columns: [columns["gameCategoriesID"]],
+      name: 'payload_locked_documents_rels_games_fk',
+    }).onDelete('cascade'),
+    foreignKey({
+      columns: [columns['gameCategoriesID']],
       foreignColumns: [game_categories.id],
-      name: "payload_locked_documents_rels_game_categories_fk",
-    }).onDelete("cascade"),
-    loansIdFk: foreignKey({
-      columns: [columns["loansID"]],
+      name: 'payload_locked_documents_rels_game_categories_fk',
+    }).onDelete('cascade'),
+    foreignKey({
+      columns: [columns['loansID']],
       foreignColumns: [loans.id],
-      name: "payload_locked_documents_rels_loans_fk",
-    }).onDelete("cascade"),
-    loanHistoryIdFk: foreignKey({
-      columns: [columns["loanHistoryID"]],
+      name: 'payload_locked_documents_rels_loans_fk',
+    }).onDelete('cascade'),
+    foreignKey({
+      columns: [columns['loanHistoryID']],
       foreignColumns: [loan_history.id],
-      name: "payload_locked_documents_rels_loan_history_fk",
-    }).onDelete("cascade"),
-    "payload-jobsIdFk": foreignKey({
-      columns: [columns["payload-jobsID"]],
-      foreignColumns: [payload_jobs.id],
-      name: "payload_locked_documents_rels_payload_jobs_fk",
-    }).onDelete("cascade"),
-  }),
+      name: 'payload_locked_documents_rels_loan_history_fk',
+    }).onDelete('cascade'),
+  ],
 );
 
 export const payload_preferences = sqliteTable(
-  "payload_preferences",
+  'payload_preferences',
   {
-    id: integer("id").primaryKey(),
-    key: text("key"),
-    value: text("value", { mode: "json" }),
-    updatedAt: text("updated_at")
+    id: integer('id').primaryKey(),
+    key: text('key'),
+    value: text('value', { mode: 'json' }),
+    updatedAt: text('updated_at')
       .notNull()
       .default(sql`(strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))`),
-    createdAt: text("created_at")
+    createdAt: text('created_at')
       .notNull()
       .default(sql`(strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))`),
   },
-  (columns) => ({
-    payload_preferences_key_idx: index("payload_preferences_key_idx").on(
-      columns.key,
-    ),
-    payload_preferences_updated_at_idx: index(
-      "payload_preferences_updated_at_idx",
-    ).on(columns.updatedAt),
-    payload_preferences_created_at_idx: index(
-      "payload_preferences_created_at_idx",
-    ).on(columns.createdAt),
-  }),
+  (columns) => [
+    index('payload_preferences_key_idx').on(columns.key),
+    index('payload_preferences_updated_at_idx').on(columns.updatedAt),
+    index('payload_preferences_created_at_idx').on(columns.createdAt),
+  ],
 );
 
 export const payload_preferences_rels = sqliteTable(
-  "payload_preferences_rels",
+  'payload_preferences_rels',
   {
-    id: integer("id").primaryKey(),
-    order: integer("order"),
-    parent: integer("parent_id").notNull(),
-    path: text("path").notNull(),
-    usersID: integer("users_id"),
+    id: integer('id').primaryKey(),
+    order: integer('order'),
+    parent: integer('parent_id').notNull(),
+    path: text('path').notNull(),
+    usersID: integer('users_id'),
   },
-  (columns) => ({
-    order: index("payload_preferences_rels_order_idx").on(columns.order),
-    parentIdx: index("payload_preferences_rels_parent_idx").on(columns.parent),
-    pathIdx: index("payload_preferences_rels_path_idx").on(columns.path),
-    payload_preferences_rels_users_id_idx: index(
-      "payload_preferences_rels_users_id_idx",
-    ).on(columns.usersID),
-    parentFk: foreignKey({
-      columns: [columns["parent"]],
+  (columns) => [
+    index('payload_preferences_rels_order_idx').on(columns.order),
+    index('payload_preferences_rels_parent_idx').on(columns.parent),
+    index('payload_preferences_rels_path_idx').on(columns.path),
+    index('payload_preferences_rels_users_id_idx').on(columns.usersID),
+    foreignKey({
+      columns: [columns['parent']],
       foreignColumns: [payload_preferences.id],
-      name: "payload_preferences_rels_parent_fk",
-    }).onDelete("cascade"),
-    usersIdFk: foreignKey({
-      columns: [columns["usersID"]],
+      name: 'payload_preferences_rels_parent_fk',
+    }).onDelete('cascade'),
+    foreignKey({
+      columns: [columns['usersID']],
       foreignColumns: [users.id],
-      name: "payload_preferences_rels_users_fk",
-    }).onDelete("cascade"),
-  }),
+      name: 'payload_preferences_rels_users_fk',
+    }).onDelete('cascade'),
+  ],
 );
 
 export const payload_migrations = sqliteTable(
-  "payload_migrations",
+  'payload_migrations',
   {
-    id: integer("id").primaryKey(),
-    name: text("name"),
-    batch: numeric("batch"),
-    updatedAt: text("updated_at")
+    id: integer('id').primaryKey(),
+    name: text('name'),
+    batch: numeric('batch', { mode: 'number' }),
+    updatedAt: text('updated_at')
       .notNull()
       .default(sql`(strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))`),
-    createdAt: text("created_at")
+    createdAt: text('created_at')
       .notNull()
       .default(sql`(strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))`),
   },
-  (columns) => ({
-    payload_migrations_updated_at_idx: index(
-      "payload_migrations_updated_at_idx",
-    ).on(columns.updatedAt),
-    payload_migrations_created_at_idx: index(
-      "payload_migrations_created_at_idx",
-    ).on(columns.createdAt),
-  }),
+  (columns) => [
+    index('payload_migrations_updated_at_idx').on(columns.updatedAt),
+    index('payload_migrations_created_at_idx').on(columns.createdAt),
+  ],
 );
 
-export const relations_users_sessions = relations(
-  users_sessions,
-  ({ one }) => ({
-    _parentID: one(users, {
-      fields: [users_sessions._parentID],
-      references: [users.id],
-      relationName: "sessions",
-    }),
+export const relations_users_sessions = relations(users_sessions, ({ one }) => ({
+  _parentID: one(users, {
+    fields: [users_sessions._parentID],
+    references: [users.id],
+    relationName: 'sessions',
   }),
-);
+}));
 export const relations_users = relations(users, ({ many }) => ({
   sessions: many(users_sessions, {
-    relationName: "sessions",
+    relationName: 'sessions',
   }),
 }));
 export const relations_games_rels = relations(games_rels, ({ one }) => ({
   parent: one(games, {
     fields: [games_rels.parent],
     references: [games.id],
-    relationName: "_rels",
+    relationName: '_rels',
   }),
   gameCategoriesID: one(game_categories, {
     fields: [games_rels.gameCategoriesID],
     references: [game_categories.id],
-    relationName: "gameCategories",
+    relationName: 'gameCategories',
   }),
 }));
 export const relations_games = relations(games, ({ many }) => ({
   _rels: many(games_rels, {
-    relationName: "_rels",
+    relationName: '_rels',
   }),
 }));
 export const relations_game_categories = relations(game_categories, () => ({}));
@@ -619,88 +540,77 @@ export const relations_loans_numbers = relations(loans_numbers, ({ one }) => ({
   parent: one(loans, {
     fields: [loans_numbers.parent],
     references: [loans.id],
-    relationName: "_numbers",
+    relationName: '_numbers',
   }),
 }));
 export const relations_loans_rels = relations(loans_rels, ({ one }) => ({
   parent: one(loans, {
     fields: [loans_rels.parent],
     references: [loans.id],
-    relationName: "_rels",
+    relationName: '_rels',
   }),
   gamesID: one(games, {
     fields: [loans_rels.gamesID],
     references: [games.id],
-    relationName: "games",
+    relationName: 'games',
   }),
 }));
 export const relations_loans = relations(loans, ({ one, many }) => ({
   createdBy: one(users, {
     fields: [loans.createdBy],
     references: [users.id],
-    relationName: "createdBy",
+    relationName: 'createdBy',
   }),
   _numbers: many(loans_numbers, {
-    relationName: "_numbers",
+    relationName: '_numbers',
   }),
   _rels: many(loans_rels, {
-    relationName: "_rels",
+    relationName: '_rels',
   }),
 }));
-export const relations_loan_history_numbers = relations(
-  loan_history_numbers,
-  ({ one }) => ({
-    parent: one(loan_history, {
-      fields: [loan_history_numbers.parent],
-      references: [loan_history.id],
-      relationName: "_numbers",
-    }),
+export const relations_loan_history_numbers = relations(loan_history_numbers, ({ one }) => ({
+  parent: one(loan_history, {
+    fields: [loan_history_numbers.parent],
+    references: [loan_history.id],
+    relationName: '_numbers',
   }),
-);
-export const relations_loan_history_rels = relations(
-  loan_history_rels,
-  ({ one }) => ({
-    parent: one(loan_history, {
-      fields: [loan_history_rels.parent],
-      references: [loan_history.id],
-      relationName: "_rels",
-    }),
-    gamesID: one(games, {
-      fields: [loan_history_rels.gamesID],
-      references: [games.id],
-      relationName: "games",
-    }),
+}));
+export const relations_loan_history_rels = relations(loan_history_rels, ({ one }) => ({
+  parent: one(loan_history, {
+    fields: [loan_history_rels.parent],
+    references: [loan_history.id],
+    relationName: '_rels',
   }),
-);
-export const relations_loan_history = relations(
-  loan_history,
-  ({ one, many }) => ({
-    createdBy: one(users, {
-      fields: [loan_history.createdBy],
-      references: [users.id],
-      relationName: "createdBy",
-    }),
-    _numbers: many(loan_history_numbers, {
-      relationName: "_numbers",
-    }),
-    _rels: many(loan_history_rels, {
-      relationName: "_rels",
-    }),
+  gamesID: one(games, {
+    fields: [loan_history_rels.gamesID],
+    references: [games.id],
+    relationName: 'games',
   }),
-);
-export const relations_payload_jobs_log = relations(
-  payload_jobs_log,
-  ({ one }) => ({
-    _parentID: one(payload_jobs, {
-      fields: [payload_jobs_log._parentID],
-      references: [payload_jobs.id],
-      relationName: "log",
-    }),
+}));
+export const relations_loan_history = relations(loan_history, ({ one, many }) => ({
+  createdBy: one(users, {
+    fields: [loan_history.createdBy],
+    references: [users.id],
+    relationName: 'createdBy',
   }),
-);
+  _numbers: many(loan_history_numbers, {
+    relationName: '_numbers',
+  }),
+  _rels: many(loan_history_rels, {
+    relationName: '_rels',
+  }),
+}));
+export const relations_payload_kv = relations(payload_kv, () => ({}));
+export const relations_payload_jobs_log = relations(payload_jobs_log, ({ one }) => ({
+  _parentID: one(payload_jobs, {
+    fields: [payload_jobs_log._parentID],
+    references: [payload_jobs.id],
+    relationName: 'log',
+  }),
+}));
 export const relations_payload_jobs = relations(payload_jobs, ({ many }) => ({
   log: many(payload_jobs_log, {
-    relationName: "log",
+    relationName: 'log',
   }),
 }));
 export const relations_payload_locked_documents_rels = relations(
@@ -709,37 +619,32 @@ export const relations_payload_locked_documents_rels = relations(
     parent: one(payload_locked_documents, {
       fields: [payload_locked_documents_rels.parent],
       references: [payload_locked_documents.id],
-      relationName: "_rels",
+      relationName: '_rels',
     }),
     usersID: one(users, {
       fields: [payload_locked_documents_rels.usersID],
       references: [users.id],
-      relationName: "users",
+      relationName: 'users',
     }),
     gamesID: one(games, {
       fields: [payload_locked_documents_rels.gamesID],
       references: [games.id],
-      relationName: "games",
+      relationName: 'games',
     }),
     gameCategoriesID: one(game_categories, {
       fields: [payload_locked_documents_rels.gameCategoriesID],
       references: [game_categories.id],
-      relationName: "gameCategories",
+      relationName: 'gameCategories',
     }),
     loansID: one(loans, {
       fields: [payload_locked_documents_rels.loansID],
       references: [loans.id],
-      relationName: "loans",
+      relationName: 'loans',
     }),
     loanHistoryID: one(loan_history, {
       fields: [payload_locked_documents_rels.loanHistoryID],
       references: [loan_history.id],
-      relationName: "loanHistory",
-    }),
-    "payload-jobsID": one(payload_jobs, {
-      fields: [payload_locked_documents_rels["payload-jobsID"]],
-      references: [payload_jobs.id],
-      relationName: "payload-jobs",
+      relationName: 'loanHistory',
     }),
   }),
 );
@@ -747,7 +652,7 @@ export const relations_payload_locked_documents = relations(
   payload_locked_documents,
   ({ many }) => ({
     _rels: many(payload_locked_documents_rels, {
-      relationName: "_rels",
+      relationName: '_rels',
     }),
   }),
 );
@@ -757,27 +662,21 @@ export const relations_payload_preferences_rels = relations(
     parent: one(payload_preferences, {
       fields: [payload_preferences_rels.parent],
       references: [payload_preferences.id],
-      relationName: "_rels",
+      relationName: '_rels',
     }),
     usersID: one(users, {
       fields: [payload_preferences_rels.usersID],
       references: [users.id],
-      relationName: "users",
+      relationName: 'users',
     }),
   }),
 );
-export const relations_payload_preferences = relations(
-  payload_preferences,
-  ({ many }) => ({
-    _rels: many(payload_preferences_rels, {
-      relationName: "_rels",
-    }),
+export const relations_payload_preferences = relations(payload_preferences, ({ many }) => ({
+  _rels: many(payload_preferences_rels, {
+    relationName: '_rels',
   }),
-);
-export const relations_payload_migrations = relations(
-  payload_migrations,
-  () => ({}),
-);
+}));
+export const relations_payload_migrations = relations(payload_migrations, () => ({}));
 
 type DatabaseSchema = {
   users_sessions: typeof users_sessions;
@@ -791,6 +690,7 @@ type DatabaseSchema = {
   loan_history: typeof loan_history;
   loan_history_numbers: typeof loan_history_numbers;
   loan_history_rels: typeof loan_history_rels;
+  payload_kv: typeof payload_kv;
   payload_jobs_log: typeof payload_jobs_log;
   payload_jobs: typeof payload_jobs;
   payload_locked_documents: typeof payload_locked_documents;
@@ -809,6 +709,7 @@ type DatabaseSchema = {
   relations_loan_history_numbers: typeof relations_loan_history_numbers;
   relations_loan_history_rels: typeof relations_loan_history_rels;
   relations_loan_history: typeof relations_loan_history;
+  relations_payload_kv: typeof relations_payload_kv;
   relations_payload_jobs_log: typeof relations_payload_jobs_log;
   relations_payload_jobs: typeof relations_payload_jobs;
   relations_payload_locked_documents_rels: typeof relations_payload_locked_documents_rels;
@@ -818,7 +719,7 @@ type DatabaseSchema = {
   relations_payload_migrations: typeof relations_payload_migrations;
 };
 
-declare module "@payloadcms/db-sqlite" {
+declare module '@payloadcms/db-sqlite' {
   export interface GeneratedDatabaseSchema {
     schema: DatabaseSchema;
   }
