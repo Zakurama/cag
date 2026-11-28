@@ -1,15 +1,5 @@
-type SpriteMap = {
-  socials: 'facebook' | 'linkedin' | 'instagram';
-  chevron: 'chevron-right' | 'chevron-left' | 'chevron-up' | 'chevron-down';
-  table:
-    | 'book'
-    | 'bookmark'
-    | 'clock'
-    | 'group'
-    | 'warehouse'
-    | 'euro'
-    | 'external-link';
-};
+import { DEFAULT_ICON_SIZE } from './constants';
+import type { SpriteMap } from './types';
 
 export type IconProps<T extends keyof SpriteMap = keyof SpriteMap> = {
   sprite: T;
@@ -24,8 +14,8 @@ function Icon<T extends keyof SpriteMap>({
   sprite,
   id,
   hoverColor,
-  width = 25,
-  height = 25,
+  width = DEFAULT_ICON_SIZE,
+  height = DEFAULT_ICON_SIZE,
   className,
 }: IconProps<T>) {
   const handleMouseEnter = (e: React.MouseEvent<SVGSVGElement, MouseEvent>) => {
