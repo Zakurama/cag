@@ -22,8 +22,10 @@ const dirname = path.dirname(filename);
 /**
  * Raw Payload options, exported so integration tests can build an isolated instance
  * (in-memory database, captured emails, no cron) from the exact same collections and hooks.
+ * A factory, because buildConfig mutates what it is given (it appends Payload's own
+ * collections): every instance needs fresh options.
  */
-export const payloadOptions: Config = {
+export const createPayloadOptions = (): Config => ({
   admin: {
     components: {
       header: ['./components/payload/Header/index.tsx'],
@@ -79,6 +81,6 @@ export const payloadOptions: Config = {
     ],
     tasks: [sendClientReminderTask, sendAdminReminderTask],
   },
-};
+});
 
-export default buildConfig(payloadOptions);
+export default buildConfig(createPayloadOptions());

@@ -2,7 +2,7 @@ import { sqliteAdapter } from '@payloadcms/db-sqlite';
 import { randomUUID } from 'node:crypto';
 import { buildConfig, getPayload, type EmailAdapter, type Payload } from 'payload';
 import type { User } from '@/payload-types';
-import { payloadOptions } from '@/payload.config';
+import { createPayloadOptions } from '@/payload.config';
 
 export interface SentEmail {
   to: string;
@@ -39,6 +39,7 @@ export interface TestPayload {
  */
 export async function createTestPayload(): Promise<TestPayload> {
   const outbox: SentEmail[] = [];
+  const payloadOptions = createPayloadOptions();
   const config = await buildConfig({
     ...payloadOptions,
     secret: 'test-secret',
