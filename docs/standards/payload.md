@@ -41,7 +41,9 @@ Names in code are English and follow [GLOSSARY.md](../../GLOSSARY.md) (slugs, fi
 - **Jobs**: reminder emails are Payload tasks in `src/tasks/`, queued with `waitUntil` and
   auto-run hourly (`payload.config.ts`). Store queued job IDs on the document (`jobIds`) so they
   can be cancelled when the document is deleted. A field the hooks must read is hidden with
-  `admin: { hidden: true }`, never `hidden: true`, which strips it from hook documents too.
+  `admin: { hidden: true, disableListColumn: true, disableListFilter: true, disableBulkEdit: true }`
+  (form, list, filters, bulk edit), never `hidden: true`, which strips it from hook documents
+  too.
 - **Emails** are HTML templates in `src/service/email/`. User-facing text is French.
 
 ## Testing

@@ -47,9 +47,15 @@ export const Loans: CollectionConfig = {
       name: 'jobIds',
       type: 'number',
       label: "IDs des jobs d'envoi de mails (interne)",
-      // Hidden from the admin UI only: `hidden: true` would also strip it from the documents
-      // the hooks receive, and the reminders could no longer be cancelled.
-      admin: { hidden: true },
+      // Hidden from the admin UI only (form, list columns, filters, bulk edit): `hidden: true`
+      // would also strip it from the documents the hooks receive, and the reminders could no
+      // longer be cancelled.
+      admin: {
+        hidden: true,
+        disableListColumn: true,
+        disableListFilter: true,
+        disableBulkEdit: true,
+      },
       hasMany: true,
     },
     {
