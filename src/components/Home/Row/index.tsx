@@ -1,15 +1,9 @@
 import Image from 'next/image';
 import TextBubble from '../TextBubble';
-
-interface ImageProps {
-  src: string;
-  alt: string;
-  width: number;
-  height: number;
-}
+import type { RowImage } from './types';
 
 interface RowProps {
-  imageProperties: ImageProps;
+  imageProperties: RowImage;
   children: React.ReactNode;
   title: string;
   reverse?: boolean;

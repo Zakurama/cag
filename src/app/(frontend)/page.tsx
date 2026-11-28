@@ -1,4 +1,11 @@
 import Row from '@/components/Home/Row';
+import {
+  CLUB_ROOM_MAP,
+  GAMES_PHOTO,
+  LILLE_AUX_JEUX_POSTER,
+  LILLE_AUX_JEUX_URL,
+  MEMBERS_PHOTO,
+} from '@/components/Home/constants';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import React from 'react';
@@ -9,12 +16,7 @@ export default async function HomePage() {
       <div className='container max-w-[1000px]'>
         <h1 className='text-3xl font-bold mb-6'>Accueil</h1>
         <Row
-          imageProperties={{
-            src: '/personnes.jpg',
-            alt: "Ensemble des membres de l'association lors de Lille aux Jeux",
-            width: 5770,
-            height: 3847,
-          }}
+          imageProperties={MEMBERS_PHOTO}
           title='Qui sommes nous ?'
           reverse={false}
         >
@@ -27,12 +29,7 @@ export default async function HomePage() {
           </p>
         </Row>
         <Row
-          imageProperties={{
-            src: '/local-cag.png',
-            alt: "Image satellite de la résidence léonard de Vinci avec entouré en rouge le local Centr'AllGames",
-            width: 496,
-            height: 474,
-          }}
+          imageProperties={CLUB_ROOM_MAP}
           title='Où nous trouver ?'
           reverse={true}
         >
@@ -50,12 +47,7 @@ export default async function HomePage() {
           </p>
         </Row>
         <Row
-          imageProperties={{
-            src: '/jeux.jpg',
-            alt: 'Ensemble de jeux de sociétés disposés sur une table',
-            width: 1606,
-            height: 1498,
-          }}
+          imageProperties={GAMES_PHOTO}
           title='Jeux et emprunts'
           reverse={false}
         >
@@ -76,12 +68,7 @@ export default async function HomePage() {
           </Link>
         </Row>
         <Row
-          imageProperties={{
-            src: '/lille-aux-jeux-2025.jpg',
-            alt: "Affiche de Lille aux Jeux 2025 avec le logo de l'association, des informations sur les horaires, l'endroit et les activités proposées",
-            width: 1920,
-            height: 1080,
-          }}
+          imageProperties={LILLE_AUX_JEUX_POSTER}
           title='Lille aux Jeux'
           reverse={true}
         >
@@ -93,7 +80,7 @@ export default async function HomePage() {
             jouer à une vaste sélection de jeux. Pour en savoir plus sur
             l&apos;évènement, vous pouvez directement accéder au site{' '}
             <a
-              href='https://laj.centrallgames.fr'
+              href={LILLE_AUX_JEUX_URL}
               target='_blank'
               rel='noopener noreferrer'
               className='link underline'
