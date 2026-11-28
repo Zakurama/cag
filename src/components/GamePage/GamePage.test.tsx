@@ -1,7 +1,14 @@
 import { aCategory, aGame } from '@tests/fixtures/jeux';
 import { render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import GamePageRender from '.';
+
+const listedGames = () =>
+  screen
+    .getAllByRole('row')
+    .slice(1)
+    .map((row) => within(row).getAllByRole('cell')[0].textContent);
 
 const rowOf = (gameName: string) => screen.getByRole('cell', { name: gameName }).closest('tr')!;
 const cellsOf = (gameName: string) =>
@@ -73,5 +80,63 @@ describe('games catalogue', () => {
     render(<GamePageRender games={[aGame({ name: 'Uno', nbGamesAvailable: 0 })]} />);
 
     expect(cellsOf('Uno')).toEqual(['Uno', '', '-', '-', 'Emprunté', '-', '-']);
+  });
+});
+
+describe('searching the catalogue', () => {
+  const games = [aGame({ name: 'Catan' }), aGame({ name: 'Codenames' }), aGame({ name: 'Dixit' })];
+
+  it('keeps only the games whose name matches, ignoring case', async () => {
+    render(<GamePageRender games={games} />);
+
+    await userEvent.type(screen.getByRole('textbox', { name: 'Recherche de jeu' }), 'cO');
+
+    expect(listedGames()).toEqual(['Codenames']);
+  });
+});
+
+describe('sorting the catalogue', () => {
+  const sortBy = (column: string, order: 'croissant' | 'décroissant') =>
+    userEvent.click(screen.getByRole('button', { name: `Trier les ${column} par ordre ${order}` }));
+
+  it.each([
+    ['Noms de jeux', 'croissant', ['Azul', 'Bang', 'Carcassonne']],
+    ['Noms de jeux', 'décroissant', ['Carcassonne', 'Bang', 'Azul']],
+    ['Durées', 'croissant', ['Bang', 'Azul', 'Carcassonne']],
+    ['Durées', 'décroissant', ['Azul', 'Bang', 'Carcassonne']],
+    ['Disponibilités', 'croissant', ['Carcassonne', 'Azul', 'Bang']],
+    ['Disponibilités', 'décroissant', ['Bang', 'Azul', 'Carcassonne']],
+    ['Cautions', 'croissant', ['Carcassonne', 'Bang', 'Azul']],
+    ['Cautions', 'décroissant', ['Azul', 'Bang', 'Carcassonne']],
+  ] as const)('sorts by %s in %s order', async (column, order, expected) => {
+    render(
+      <GamePageRender
+        games={[
+          // Azul: 30-120 min, 2 copies free, 30 €
+          aGame({ name: 'Azul', minPlayingTime: 30, maxPlayingTime: 120, nbGamesAvailable: 2, deposit: 30 }),
+          // Carcassonne: no duration, borrowed, no deposit
+          aGame({ name: 'Carcassonne', nbGamesAvailable: 0 }),
+          // Bang: 20-40 min, 3 copies free, 10 €
+          aGame({ name: 'Bang', minPlayingTime: 20, maxPlayingTime: 40, nbGamesAvailable: 3, deposit: 10 }),
+        ]}
+      />,
+    );
+
+    await sortBy(column, order);
+
+    expect(listedGames()).toEqual(expected);
+  });
+
+  it('goes back to the original order when the active sort is clicked again', async () => {
+    render(
+      <GamePageRender
+        games={[aGame({ name: 'Bang' }), aGame({ name: 'Azul' }), aGame({ name: 'Catan' })]}
+      />,
+    );
+
+    await sortBy('Noms de jeux', 'croissant');
+    await sortBy('Noms de jeux', 'croissant');
+
+    expect(listedGames()).toEqual(['Bang', 'Azul', 'Catan']);
   });
 });
