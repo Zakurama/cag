@@ -1,4 +1,10 @@
 import { isBureau } from '@/service/accessControl';
+import {
+  AVAILABILITY_NOT_SET,
+  DEFAULT_COPIES,
+  MIN_COPIES,
+  UNLIMITED_PLAYERS,
+} from '@/service/games/constants';
 import { maintainAvailability } from '@/service/games/hooks';
 import type { CollectionConfig } from 'payload';
 
@@ -77,7 +83,7 @@ export const Games: CollectionConfig = {
         {
           name: 'maxPlayers',
           type: 'number',
-          label: 'Nombre maximum de joueurs (si infini mettre plus de 100)',
+          label: `Nombre maximum de joueurs (si infini, mettre ${UNLIMITED_PLAYERS} ou plus)`,
           required: false,
         },
       ],
@@ -86,16 +92,16 @@ export const Games: CollectionConfig = {
       name: 'copies',
       type: 'number',
       label: "Nombre d'exemplaires",
-      defaultValue: 1,
+      defaultValue: DEFAULT_COPIES,
       required: true,
-      min: 1,
+      min: MIN_COPIES,
     },
     {
       name: 'availableCopies',
       type: 'number',
       required: true,
       label: 'Nombre de jeux disponibles actuellement',
-      defaultValue: -1, // Set by the maintainAvailability hook
+      defaultValue: AVAILABILITY_NOT_SET,
       access: {
         update: () => false,
         create: () => false,

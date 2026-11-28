@@ -1,8 +1,6 @@
 import type { Game } from '@/payload-types';
 import type { CollectionBeforeChangeHook } from 'payload';
-
-/** Marker the admin form sends for a game that has no availability yet. */
-const UNSET = -1;
+import { AVAILABILITY_NOT_SET } from './constants';
 
 /**
  * Keeps `availableCopies` in step with the number of copies: a new game starts with every
@@ -14,13 +12,13 @@ export const maintainAvailability: CollectionBeforeChangeHook<Game> = ({ data, o
     originalDoc !== undefined &&
     data.copies !== undefined &&
     originalDoc.copies !== data.copies &&
-    data.availableCopies !== UNSET;
+    data.availableCopies !== AVAILABILITY_NOT_SET;
 
-  let available = data.availableCopies ?? UNSET;
+  let available = data.availableCopies ?? AVAILABILITY_NOT_SET;
   if (copiesChanged) {
     available = originalDoc.availableCopies + (data.copies! - originalDoc.copies);
-  } else if (available === UNSET) {
-    available = data.copies ?? UNSET;
+  } else if (available === AVAILABILITY_NOT_SET) {
+    available = data.copies ?? AVAILABILITY_NOT_SET;
   }
 
   if (available < 0) {

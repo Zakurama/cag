@@ -1,4 +1,6 @@
 import { Game } from '@/payload-types';
+import { UNLIMITED_PLAYERS } from '@/service/games/constants';
+import { MINUTES_PER_HOUR, ROW_SEPARATOR_COLOR } from './constants';
 
 export const TR: React.FC<{
   children: React.ReactNode;
@@ -33,7 +35,7 @@ export const TD: React.FC<{
 }> = ({ children, className }) => (
   <td
     className={`py-2 px-4 border-t-2 ${className ?? ''}`}
-    style={{ borderTopColor: 'rgba(255, 125, 0, 0.3)' }}
+    style={{ borderTopColor: ROW_SEPARATOR_COLOR }}
   >
     {children}
   </td>
@@ -42,7 +44,7 @@ export const TD: React.FC<{
 export function getPlayerFormatFromGame(game: Game): string {
   if (!game.minPlayers) return '-';
   else if (!game.maxPlayers) return `${game.minPlayers}`;
-  else if (game.maxPlayers >= 100) return `${game.minPlayers}+`;
+  else if (game.maxPlayers >= UNLIMITED_PLAYERS) return `${game.minPlayers}+`;
   else if (game.minPlayers === game.maxPlayers)
     return `${game.minPlayers}`;
   else return `${game.minPlayers}-${game.maxPlayers}`;
@@ -52,8 +54,8 @@ export function getHourMinFromMinutes(totalMinutes: number): {
   hours: number;
   minutes: number;
 } {
-  const hours = Math.floor(totalMinutes / 60);
-  const minutes = totalMinutes % 60;
+  const hours = Math.floor(totalMinutes / MINUTES_PER_HOUR);
+  const minutes = totalMinutes % MINUTES_PER_HOUR;
   return { hours, minutes };
 }
 
