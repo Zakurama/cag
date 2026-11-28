@@ -1,4 +1,4 @@
-export default function adminMailTemplate(name: string, gamesName: string[]) {
+export default function memberReminderEmail(name: string, gamesName: string[]) {
   return `
     <div>
       <h1>Rappel d'emprunt de jeu</h1>

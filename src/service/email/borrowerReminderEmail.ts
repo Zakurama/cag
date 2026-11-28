@@ -1,4 +1,4 @@
-export default function clientMailTemplate(name: string, gamesName: string[]) {
+export default function borrowerReminderEmail(name: string, gamesName: string[]) {
   return `
     <div>
       <h1>Bonjour ${name},</h1>

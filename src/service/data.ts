@@ -5,7 +5,7 @@ import { getPayload } from 'payload';
 export async function getGames() {
   const payload = await getPayload({ config });
   const jeux = await payload.find({
-    collection: 'jeux',
+    collection: 'games',
     pagination: false,
     sort: 'name',
   });

@@ -1,7 +1,7 @@
-import adminMailTemplate from '@/service/email/adminMailTemplate';
+import memberReminderEmail from '@/service/email/memberReminderEmail';
 import { TaskConfig, TaskHandler } from 'payload';
 
-export const sendAdminReminder: TaskHandler<'sendAdminReminder'> = async ({
+export const sendMemberReminder: TaskHandler<'sendMemberReminder'> = async ({
   input,
   req,
 }) => {
@@ -10,7 +10,7 @@ export const sendAdminReminder: TaskHandler<'sendAdminReminder'> = async ({
   await req.payload.sendEmail({
     to: email,
     subject: 'Emprunt Jeux de Société - Rappel',
-    html: adminMailTemplate(name, gamesName),
+    html: memberReminderEmail(name, gamesName),
   });
 
   return {
@@ -18,8 +18,8 @@ export const sendAdminReminder: TaskHandler<'sendAdminReminder'> = async ({
   };
 };
 
-export const sendAdminReminderTask: TaskConfig<'sendAdminReminder'> = {
-  slug: 'sendAdminReminder',
+export const sendMemberReminderTask: TaskConfig<'sendMemberReminder'> = {
+  slug: 'sendMemberReminder',
   inputSchema: [
     {
       type: 'text',
@@ -38,5 +38,5 @@ export const sendAdminReminderTask: TaskConfig<'sendAdminReminder'> = {
       hasMany: true,
     },
   ],
-  handler: sendAdminReminder,
+  handler: sendMemberReminder,
 };

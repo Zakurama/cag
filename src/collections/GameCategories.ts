@@ -1,8 +1,8 @@
 import { isBureau } from '@/service/accessControl';
 import type { CollectionConfig } from 'payload';
 
-export const CategorieJeux: CollectionConfig = {
-  slug: 'categoriesJeux',
+export const GameCategories: CollectionConfig = {
+  slug: 'gameCategories',
   admin: {
     useAsTitle: 'name',
   },

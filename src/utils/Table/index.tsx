@@ -1,4 +1,4 @@
-import { Jeux } from '@/payload-types';
+import { Game } from '@/payload-types';
 
 export const TR: React.FC<{
   children: React.ReactNode;
@@ -39,13 +39,13 @@ export const TD: React.FC<{
   </td>
 );
 
-export function getPlayerFormatFromGame(game: Jeux): string {
-  if (!game.nbMinPlayers) return '-';
-  else if (!game.nbMaxPlayers) return `${game.nbMinPlayers}`;
-  else if (game.nbMaxPlayers >= 100) return `${game.nbMinPlayers}+`;
-  else if (game.nbMinPlayers === game.nbMaxPlayers)
-    return `${game.nbMinPlayers}`;
-  else return `${game.nbMinPlayers}-${game.nbMaxPlayers}`;
+export function getPlayerFormatFromGame(game: Game): string {
+  if (!game.minPlayers) return '-';
+  else if (!game.maxPlayers) return `${game.minPlayers}`;
+  else if (game.maxPlayers >= 100) return `${game.minPlayers}+`;
+  else if (game.minPlayers === game.maxPlayers)
+    return `${game.minPlayers}`;
+  else return `${game.minPlayers}-${game.maxPlayers}`;
 }
 
 export function getHourMinFromMinutes(totalMinutes: number): {
@@ -57,7 +57,7 @@ export function getHourMinFromMinutes(totalMinutes: number): {
   return { hours, minutes };
 }
 
-export function getGameTimeFormatFromGame(game: Jeux): string {
+export function getGameTimeFormatFromGame(game: Game): string {
   if (!game.minPlayingTime) return '-';
   const { hours: minHours, minutes: minMinutes } = getHourMinFromMinutes(
     game.minPlayingTime

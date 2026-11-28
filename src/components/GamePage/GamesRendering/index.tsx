@@ -1,11 +1,11 @@
-import { Jeux } from '@/payload-types';
+import { Game } from '@/payload-types';
 import TableHeader from './TableHeader';
 import TableBody from './TableBody';
 import { useMemo, useState } from 'react';
 import { Column, SortStateFactory } from '@/utils/Table/Sort';
 
 interface GamesRenderingProps {
-  games: Jeux[];
+  games: Game[];
 }
 
 type SortDirection = 'asc' | 'desc' | null;

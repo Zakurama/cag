@@ -1,4 +1,4 @@
-import type { Jeux, User } from '@/payload-types';
+import type { Game, User } from '@/payload-types';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { createTestPayload, type TestPayload } from './harness';
 
@@ -10,7 +10,7 @@ beforeAll(async () => {
   t = await createTestPayload();
   member = await t.createUser('passePartout');
   const category = await t.payload.create({
-    collection: 'categoriesJeux',
+    collection: 'gameCategories',
     data: { name: 'Ambiance' },
   });
   categoryId = category.id;
@@ -20,24 +20,24 @@ afterAll(async () => {
   await t.destroy();
 });
 
-const createGame = (name: string, nbGames = 1) =>
+const createGame = (name: string, copies = 1) =>
   t.payload.create({
-    collection: 'jeux',
-    data: { name, categorie: [categoryId], nbGames, nbGamesAvailable: -1 },
+    collection: 'games',
+    data: { name, categories: [categoryId], copies, availableCopies: -1 },
   });
 
-const availability = async (game: Jeux) =>
-  (await t.payload.findByID({ collection: 'jeux', id: game.id })).nbGamesAvailable;
+const availability = async (game: Game) =>
+  (await t.payload.findByID({ collection: 'games', id: game.id })).availableCopies;
 
 const inDays = (days: number) => new Date(Date.now() + days * 24 * 60 * 60 * 1000).toISOString();
 
-const borrow = (games: Jeux[], extra: { borrower?: string } = {}) =>
+const borrow = (games: Game[], extra: { borrowerEmail?: string } = {}) =>
   t.payload.create({
-    collection: 'emprunts',
+    collection: 'loans',
     data: {
       games: games.map((g) => g.id),
       borrowerName: 'Alice',
-      dateRetour: inDays(7),
+      returnDate: inDays(7),
       ...extra,
     },
     user: member,
@@ -61,14 +61,14 @@ describe('borrowing games', () => {
     expect(await availability(skyjo)).toBe(0);
   });
 
-  it('reserves added games and frees removed ones when the borrow is edited', async () => {
+  it('reserves added games and frees removed ones when the loan is edited', async () => {
     const azul = await createGame('Azul', 1);
     const splendor = await createGame('Splendor', 1);
-    const emprunt = await borrow([azul]);
+    const loan = await borrow([azul]);
 
     await t.payload.update({
-      collection: 'emprunts',
-      id: emprunt.id,
+      collection: 'loans',
+      id: loan.id,
       data: { games: [splendor.id] },
       user: member,
     });
@@ -77,32 +77,32 @@ describe('borrowing games', () => {
   });
 
 
-  it('can extend the return date of a borrow whose games have no copy left', async () => {
+  it('can extend the return date of a loan whose games have no copy left', async () => {
     const patchwork = await createGame('Patchwork', 1);
-    const emprunt = await borrow([patchwork]);
+    const loan = await borrow([patchwork]);
     const newReturnDate = inDays(14);
 
     const extended = await t.payload.update({
-      collection: 'emprunts',
-      id: emprunt.id,
-      data: { dateRetour: newReturnDate },
+      collection: 'loans',
+      id: loan.id,
+      data: { returnDate: newReturnDate },
       user: member,
     });
 
-    expect(extended.dateRetour).toBe(newReturnDate);
+    expect(extended.returnDate).toBe(newReturnDate);
     expect(await availability(patchwork)).toBe(0);
   });
 
-  it('still refuses adding a game with no copy left while editing a borrow', async () => {
+  it('still refuses adding a game with no copy left while editing a loan', async () => {
     const hanabi = await createGame('Hanabi', 1);
     const kingdomino = await createGame('Kingdomino', 1);
-    const emprunt = await borrow([hanabi]);
+    const loan = await borrow([hanabi]);
     await borrow([kingdomino]);
 
     await expect(
       t.payload.update({
-        collection: 'emprunts',
-        id: emprunt.id,
+        collection: 'loans',
+        id: loan.id,
         data: { games: [hanabi.id, kingdomino.id] },
         user: member,
       }),
@@ -110,37 +110,37 @@ describe('borrowing games', () => {
   });
 });
 
-describe('returning a borrow', () => {
+describe('returning a loan', () => {
   const returnBorrow = (id: number) =>
-    t.payload.delete({ collection: 'emprunts', id, user: member });
+    t.payload.delete({ collection: 'loans', id, user: member });
 
-  it('frees every game of the borrow', async () => {
+  it('frees every game of the loan', async () => {
     const carcassonne = await createGame('Carcassonne', 1);
     const takenoko = await createGame('Takenoko', 2);
-    const emprunt = await borrow([carcassonne, takenoko]);
+    const loan = await borrow([carcassonne, takenoko]);
 
-    await returnBorrow(emprunt.id);
+    await returnBorrow(loan.id);
 
     expect([await availability(carcassonne), await availability(takenoko)]).toEqual([1, 2]);
   });
 
-  it('archives the borrow in the history', async () => {
+  it('archives the loan in the history', async () => {
     const quarto = await createGame('Quarto', 1);
-    const emprunt = await t.payload.create({
-      collection: 'emprunts',
-      data: { games: [quarto.id], borrowerName: 'Bob', dateRetour: inDays(3) },
+    const loan = await t.payload.create({
+      collection: 'loans',
+      data: { games: [quarto.id], borrowerName: 'Bob', returnDate: inDays(3) },
       user: member,
     });
 
-    await returnBorrow(emprunt.id);
+    await returnBorrow(loan.id);
 
     const history = await t.payload.find({
-      collection: 'historiqueEmprunt',
+      collection: 'loanHistory',
       where: { borrowerName: { equals: 'Bob' } },
       depth: 0,
     });
     expect(history.docs).toEqual([
-      expect.objectContaining({ games: [quarto.id], dateRetour: emprunt.dateRetour, createdBy: member.id }),
+      expect.objectContaining({ games: [quarto.id], returnDate: loan.returnDate, createdBy: member.id }),
     ]);
   });
 });

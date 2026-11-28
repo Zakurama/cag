@@ -12,11 +12,11 @@ beforeAll(async () => {
   t = await createTestPayload();
   bureau = await t.createUser('bureau');
   passePartout = await t.createUser('passePartout');
-  const category = await t.payload.create({ collection: 'categoriesJeux', data: { name: 'Duo' } });
+  const category = await t.payload.create({ collection: 'gameCategories', data: { name: 'Duo' } });
   categoryId = category.id;
   const game = await t.payload.create({
-    collection: 'jeux',
-    data: { name: '7 Wonders Duel', categorie: [categoryId], nbGames: 5, nbGamesAvailable: -1 },
+    collection: 'games',
+    data: { name: '7 Wonders Duel', categories: [categoryId], copies: 5, availableCopies: -1 },
   });
   gameId = game.id;
 });
@@ -42,8 +42,8 @@ const allowed = async (action: () => Promise<unknown>) =>
 
 describe('public catalogue', () => {
   it.each<Role>(['anonymous', 'passePartout', 'bureau'])('can be browsed by %s', async (role) => {
-    const games = await t.payload.find({ collection: 'jeux', ...as(role) });
-    const categories = await t.payload.find({ collection: 'categoriesJeux', ...as(role) });
+    const games = await t.payload.find({ collection: 'games', ...as(role) });
+    const categories = await t.payload.find({ collection: 'gameCategories', ...as(role) });
 
     expect([games.totalDocs, categories.totalDocs]).toEqual([1, 1]);
   });
@@ -54,15 +54,15 @@ describe('public catalogue', () => {
     ['bureau', true],
   ])('can be edited by %s: %s', async (role, expected) => {
     const editGame = () =>
-      t.payload.update({ collection: 'jeux', id: gameId, data: { deposit: 10 }, ...as(role) });
+      t.payload.update({ collection: 'games', id: gameId, data: { deposit: 10 }, ...as(role) });
     const addCategory = () =>
-      t.payload.create({ collection: 'categoriesJeux', data: { name: `Cat ${role}` }, ...as(role) });
+      t.payload.create({ collection: 'gameCategories', data: { name: `Cat ${role}` }, ...as(role) });
 
     expect([await allowed(editGame), await allowed(addCategory)]).toEqual([expected, expected]);
   });
 });
 
-describe('borrows', () => {
+describe('loans', () => {
   it.each<[Role, boolean]>([
     ['anonymous', false],
     ['passePartout', true],
@@ -70,8 +70,8 @@ describe('borrows', () => {
   ])('can be recorded by %s: %s', async (role, expected) => {
     const record = () =>
       t.payload.create({
-        collection: 'emprunts',
-        data: { games: [gameId], borrowerName: role, dateRetour: '2099-01-01T00:00:00.000Z' },
+        collection: 'loans',
+        data: { games: [gameId], borrowerName: role, returnDate: '2099-01-01T00:00:00.000Z' },
         ...as(role),
       });
 
@@ -79,18 +79,18 @@ describe('borrows', () => {
   });
 
   it('are hidden from anonymous visitors', async () => {
-    expect(await allowed(() => t.payload.find({ collection: 'emprunts', ...as('anonymous') }))).toBe(
+    expect(await allowed(() => t.payload.find({ collection: 'loans', ...as('anonymous') }))).toBe(
       false,
     );
   });
 });
 
-describe('borrow history', () => {
+describe('loan history', () => {
   it('cannot be rewritten, even by the bureau', async () => {
     const write = () =>
       t.payload.create({
-        collection: 'historiqueEmprunt',
-        data: { games: [gameId], borrowerName: 'X', dateRetour: '2099-01-01T00:00:00.000Z' },
+        collection: 'loanHistory',
+        data: { games: [gameId], borrowerName: 'X', returnDate: '2099-01-01T00:00:00.000Z' },
         ...as('bureau'),
       });
 

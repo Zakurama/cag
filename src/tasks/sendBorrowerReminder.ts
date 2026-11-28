@@ -1,7 +1,7 @@
-import clientMailTemplate from '@/service/email/clientMailTemplate';
+import borrowerReminderEmail from '@/service/email/borrowerReminderEmail';
 import { TaskConfig, TaskHandler } from 'payload';
 
-export const sendClientReminder: TaskHandler<'sendClientReminder'> = async ({
+export const sendBorrowerReminder: TaskHandler<'sendBorrowerReminder'> = async ({
   input,
   req,
 }) => {
@@ -10,7 +10,7 @@ export const sendClientReminder: TaskHandler<'sendClientReminder'> = async ({
   await req.payload.sendEmail({
     to: email,
     subject: 'Emprunt Jeux de Société - Rappel',
-    html: clientMailTemplate(name, gamesName),
+    html: borrowerReminderEmail(name, gamesName),
   });
 
   return {
@@ -18,8 +18,8 @@ export const sendClientReminder: TaskHandler<'sendClientReminder'> = async ({
   };
 };
 
-export const sendClientReminderTask: TaskConfig<'sendClientReminder'> = {
-  slug: 'sendClientReminder',
+export const sendBorrowerReminderTask: TaskConfig<'sendBorrowerReminder'> = {
+  slug: 'sendBorrowerReminder',
   inputSchema: [
     {
       type: 'text',
@@ -38,5 +38,5 @@ export const sendClientReminderTask: TaskConfig<'sendClientReminder'> = {
       hasMany: true,
     },
   ],
-  handler: sendClientReminder,
+  handler: sendBorrowerReminder,
 };

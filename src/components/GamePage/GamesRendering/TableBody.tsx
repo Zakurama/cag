@@ -1,4 +1,4 @@
-import { Jeux } from '@/payload-types';
+import { Game } from '@/payload-types';
 import {
   getGameTimeFormatFromGame,
   getPlayerFormatFromGame,
@@ -7,7 +7,7 @@ import {
 } from '@/utils/Table';
 
 interface TableBodyProps {
-  games: Jeux[];
+  games: Game[];
 }
 
 const TableBody: React.FC<TableBodyProps> = ({ games }) => {
@@ -15,14 +15,14 @@ const TableBody: React.FC<TableBodyProps> = ({ games }) => {
     <tbody>
       {games.map((game) => {
         const name = game.name;
-        const category = game.categorie
+        const category = game.categories
           .filter((cat) => typeof cat === 'object')
           .map((cat) => cat.name)
           .join(', ');
 
         const players = getPlayerFormatFromGame(game);
         const time = getGameTimeFormatFromGame(game);
-        const available = game.nbGamesAvailable > 0;
+        const available = game.availableCopies > 0;
         const deposit = game.deposit ? `${game.deposit} €` : '-';
 
         return (

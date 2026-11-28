@@ -1,4 +1,4 @@
-import { Jeux } from '@/payload-types';
+import { Game } from '@/payload-types';
 
 type SortDirection = 'asc' | 'desc' | null;
 export type Column =
@@ -20,7 +20,7 @@ export const indexToColumn: Record<number, Column> = {
 
 export interface SortState {
   direction: SortDirection;
-  compare: (a: Jeux, b: Jeux) => number;
+  compare: (a: Game, b: Game) => number;
 }
 
 export class NameColumn implements SortState {
@@ -30,7 +30,7 @@ export class NameColumn implements SortState {
     this.direction = direction;
   }
 
-  compare(a: Jeux, b: Jeux) {
+  compare(a: Game, b: Game) {
     return this.direction === 'asc'
       ? a.name.localeCompare(b.name)
       : b.name.localeCompare(a.name);
@@ -45,9 +45,9 @@ export class CategoryColumn implements SortState {
   }
 
   // compare the alphabetically sorted, comma-joined category names
-  compare(a: Jeux, b: Jeux) {
-    const categories = (game: Jeux) =>
-      game.categorie
+  compare(a: Game, b: Game) {
+    const categories = (game: Game) =>
+      game.categories
         .filter((c) => typeof c === 'object')
         .map((c) => c.name)
         .sort((x, y) => x.localeCompare(y))
@@ -68,7 +68,7 @@ export class DurationColumn implements SortState {
     this.direction = direction;
   }
 
-  compare(a: Jeux, b: Jeux) {
+  compare(a: Game, b: Game) {
     // Time
     const valA =
       this.direction === 'desc' ? a.maxPlayingTime : a.minPlayingTime;
@@ -93,11 +93,11 @@ export class PlayersColumn implements SortState {
   }
 
   // Like durations: ascending by minimum players, descending by maximum players
-  compare(a: Jeux, b: Jeux) {
-    const players = (game: Jeux) =>
+  compare(a: Game, b: Game) {
+    const players = (game: Game) =>
       this.direction === 'asc'
-        ? (game.nbMinPlayers ?? game.nbMaxPlayers)
-        : (game.nbMaxPlayers ?? game.nbMinPlayers);
+        ? (game.minPlayers ?? game.maxPlayers)
+        : (game.maxPlayers ?? game.minPlayers);
     const valA = players(a);
     const valB = players(b);
 
@@ -117,10 +117,10 @@ export class AvailabilityColumn implements SortState {
     this.direction = direction;
   }
 
-  compare(a: Jeux, b: Jeux) {
+  compare(a: Game, b: Game) {
     return this.direction === 'asc'
-      ? a.nbGamesAvailable - b.nbGamesAvailable
-      : b.nbGamesAvailable - a.nbGamesAvailable;
+      ? a.availableCopies - b.availableCopies
+      : b.availableCopies - a.availableCopies;
   }
 }
 
@@ -131,7 +131,7 @@ export class DepositColumn implements SortState {
     this.direction = direction;
   }
 
-  compare(a: Jeux, b: Jeux) {
+  compare(a: Game, b: Game) {
     const valA = a.deposit ?? 0;
     const valB = b.deposit ?? 0;
 

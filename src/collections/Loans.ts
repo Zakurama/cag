@@ -1,14 +1,14 @@
 import { isUser } from '@/service/accessControl';
 import {
-  closeBorrow,
+  closeLoan,
   recordCreator,
   selectableGames,
   syncReservations,
-} from '@/service/emprunts/hooks';
+} from '@/service/loans/hooks';
 import type { CollectionConfig } from 'payload';
 
-export const Emprunts: CollectionConfig = {
-  slug: 'emprunts',
+export const Loans: CollectionConfig = {
+  slug: 'loans',
   access: {
     read: isUser,
     update: isUser,
@@ -26,7 +26,7 @@ export const Emprunts: CollectionConfig = {
     {
       name: 'games',
       type: 'relationship',
-      relationTo: 'jeux',
+      relationTo: 'games',
       required: true,
       hasMany: true,
       label: 'Jeu',
@@ -39,7 +39,7 @@ export const Emprunts: CollectionConfig = {
       required: true,
     },
     {
-      name: 'borrower',
+      name: 'borrowerEmail',
       type: 'email',
       label: "Mail de l'emprunteur (si présent, un rappel sera envoyé)",
     },
@@ -53,7 +53,7 @@ export const Emprunts: CollectionConfig = {
       hasMany: true,
     },
     {
-      name: 'dateRetour',
+      name: 'returnDate',
       type: 'date',
       label: 'Date de retour',
       required: true,
@@ -78,6 +78,6 @@ export const Emprunts: CollectionConfig = {
   hooks: {
     beforeChange: [recordCreator],
     afterChange: [syncReservations],
-    afterDelete: [closeBorrow],
+    afterDelete: [closeLoan],
   },
 };

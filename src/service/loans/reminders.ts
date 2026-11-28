@@ -1,4 +1,4 @@
-import type { Emprunt, Jeux } from '@/payload-types';
+import type { Loan, Game } from '@/payload-types';
 import type { PayloadRequest } from 'payload';
 
 const REMINDER_HOUR = 9;
@@ -11,25 +11,25 @@ const atReminderHour = (returnDate: Date, dayOffset: number) => {
 };
 
 /**
- * Queues the reminders of a new borrow and returns their job ids:
+ * Queues the reminders of a new loan and returns their job ids:
  * the borrower (when they left an email) at 9:00 the day before the return date,
  * and the member who recorded it at 9:00 the day after. Past dates are skipped.
  */
 export async function scheduleReminders(
-  emprunt: Emprunt,
-  games: Jeux[],
+  loan: Loan,
+  games: Game[],
   req: PayloadRequest,
 ): Promise<number[]> {
   const now = new Date();
-  const returnDate = new Date(emprunt.dateRetour);
-  const input = { gamesName: games.map((g) => g.name), name: emprunt.borrowerName };
+  const returnDate = new Date(loan.returnDate);
+  const input = { gamesName: games.map((g) => g.name), name: loan.borrowerName };
   const jobIds: number[] = [];
 
   const borrowerReminder = atReminderHour(returnDate, -1);
-  if (emprunt.borrower && borrowerReminder > now) {
+  if (loan.borrowerEmail && borrowerReminder > now) {
     const job = await req.payload.jobs.queue({
-      task: 'sendClientReminder',
-      input: { ...input, email: emprunt.borrower },
+      task: 'sendBorrowerReminder',
+      input: { ...input, email: loan.borrowerEmail },
       waitUntil: borrowerReminder,
       req,
     });
@@ -38,7 +38,7 @@ export async function scheduleReminders(
 
   if (req.user?.email && returnDate > now) {
     const job = await req.payload.jobs.queue({
-      task: 'sendAdminReminder',
+      task: 'sendMemberReminder',
       input: { ...input, email: req.user.email },
       waitUntil: atReminderHour(returnDate, 1),
       req,
@@ -50,7 +50,7 @@ export async function scheduleReminders(
 }
 
 /** Cancels the given reminder jobs. An empty list cancels nothing. */
-export async function cancelReminders(jobIds: Emprunt['jobIds'], req: PayloadRequest) {
+export async function cancelReminders(jobIds: Loan['jobIds'], req: PayloadRequest) {
   if (!jobIds?.length) return;
   await req.payload.jobs.cancel({ where: { id: { in: jobIds } }, req });
 }

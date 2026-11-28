@@ -1,4 +1,4 @@
-import { aCategory, aGame } from '@tests/fixtures/jeux';
+import { aCategory, aGame } from '@tests/fixtures/games';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
@@ -23,12 +23,12 @@ describe('games catalogue', () => {
         games={[
           aGame({
             name: 'Catan',
-            categorie: [aCategory('Stratégie'), aCategory('Famille')],
+            categories: [aCategory('Stratégie'), aCategory('Famille')],
             minPlayingTime: 60,
             maxPlayingTime: 120,
-            nbMinPlayers: 3,
-            nbMaxPlayers: 4,
-            nbGamesAvailable: 1,
+            minPlayers: 3,
+            maxPlayers: 4,
+            availableCopies: 1,
             deposit: 20,
             ruleUrl: 'https://example.com/catan.pdf',
           }),
@@ -50,10 +50,10 @@ describe('games catalogue', () => {
   const PLAYERS = 3;
   it.each([
     [{}, '-'],
-    [{ nbMinPlayers: 3 }, '3'],
-    [{ nbMinPlayers: 2, nbMaxPlayers: 2 }, '2'],
-    [{ nbMinPlayers: 2, nbMaxPlayers: 5 }, '2-5'],
-    [{ nbMinPlayers: 4, nbMaxPlayers: 100 }, '4+'],
+    [{ minPlayers: 3 }, '3'],
+    [{ minPlayers: 2, maxPlayers: 2 }, '2'],
+    [{ minPlayers: 2, maxPlayers: 5 }, '2-5'],
+    [{ minPlayers: 4, maxPlayers: 100 }, '4+'],
   ])('shows players %o as "%s"', (players, expected) => {
     render(<GamePageRender games={[aGame({ name: 'Jeu', ...players })]} />);
 
@@ -77,7 +77,7 @@ describe('games catalogue', () => {
   });
 
   it('marks a game with no copy left as borrowed, and missing details with a dash', () => {
-    render(<GamePageRender games={[aGame({ name: 'Uno', nbGamesAvailable: 0 })]} />);
+    render(<GamePageRender games={[aGame({ name: 'Uno', availableCopies: 0 })]} />);
 
     expect(cellsOf('Uno')).toEqual(['Uno', '', '-', '-', 'Emprunté', '-', '-']);
   });
@@ -113,11 +113,11 @@ describe('sorting the catalogue', () => {
       <GamePageRender
         games={[
           // Azul: 30-120 min, 2 copies free, 30 €
-          aGame({ name: 'Azul', minPlayingTime: 30, maxPlayingTime: 120, nbGamesAvailable: 2, deposit: 30 }),
+          aGame({ name: 'Azul', minPlayingTime: 30, maxPlayingTime: 120, availableCopies: 2, deposit: 30 }),
           // Carcassonne: no duration, borrowed, no deposit
-          aGame({ name: 'Carcassonne', nbGamesAvailable: 0 }),
+          aGame({ name: 'Carcassonne', availableCopies: 0 }),
           // Bang: 20-40 min, 3 copies free, 10 €
-          aGame({ name: 'Bang', minPlayingTime: 20, maxPlayingTime: 40, nbGamesAvailable: 3, deposit: 10 }),
+          aGame({ name: 'Bang', minPlayingTime: 20, maxPlayingTime: 40, availableCopies: 3, deposit: 10 }),
         ]}
       />,
     );
@@ -150,11 +150,11 @@ describe('sorting the catalogue', () => {
       <GamePageRender
         games={[
           // Bang: Ambiance, 4-7 players
-          aGame({ name: 'Bang', categorie: [aCategory('Ambiance')], nbMinPlayers: 4, nbMaxPlayers: 7 }),
+          aGame({ name: 'Bang', categories: [aCategory('Ambiance')], minPlayers: 4, maxPlayers: 7 }),
           // Carcassonne: Placement, players unknown
-          aGame({ name: 'Carcassonne', categorie: [aCategory('Placement')] }),
+          aGame({ name: 'Carcassonne', categories: [aCategory('Placement')] }),
           // Azul: Abstrait, 2-4 players
-          aGame({ name: 'Azul', categorie: [aCategory('Abstrait')], nbMinPlayers: 2, nbMaxPlayers: 4 }),
+          aGame({ name: 'Azul', categories: [aCategory('Abstrait')], minPlayers: 2, maxPlayers: 4 }),
         ]}
       />,
     );

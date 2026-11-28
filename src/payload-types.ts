@@ -68,10 +68,10 @@ export interface Config {
   blocks: {};
   collections: {
     users: User;
-    jeux: Jeux;
-    categoriesJeux: CategoriesJeux;
-    emprunts: Emprunt;
-    historiqueEmprunt: HistoriqueEmprunt;
+    games: Game;
+    gameCategories: GameCategory;
+    loans: Loan;
+    loanHistory: LoanHistory;
     'payload-jobs': PayloadJob;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -80,10 +80,10 @@ export interface Config {
   collectionsJoins: {};
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
-    jeux: JeuxSelect<false> | JeuxSelect<true>;
-    categoriesJeux: CategoriesJeuxSelect<false> | CategoriesJeuxSelect<true>;
-    emprunts: EmpruntsSelect<false> | EmpruntsSelect<true>;
-    historiqueEmprunt: HistoriqueEmpruntSelect<false> | HistoriqueEmpruntSelect<true>;
+    games: GamesSelect<false> | GamesSelect<true>;
+    gameCategories: GameCategoriesSelect<false> | GameCategoriesSelect<true>;
+    loans: LoansSelect<false> | LoansSelect<true>;
+    loanHistory: LoanHistorySelect<false> | LoanHistorySelect<true>;
     'payload-jobs': PayloadJobsSelect<false> | PayloadJobsSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -100,8 +100,8 @@ export interface Config {
   };
   jobs: {
     tasks: {
-      sendClientReminder: TaskSendClientReminder;
-      sendAdminReminder: TaskSendAdminReminder;
+      sendBorrowerReminder: TaskSendBorrowerReminder;
+      sendMemberReminder: TaskSendMemberReminder;
       inline: {
         input: unknown;
         output: unknown;
@@ -157,29 +157,29 @@ export interface User {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "jeux".
+ * via the `definition` "games".
  */
-export interface Jeux {
+export interface Game {
   id: number;
   name: string;
-  categorie: (number | CategoriesJeux)[];
+  categories: (number | GameCategory)[];
   ruleUrl?: string | null;
   deposit?: number | null;
-  aquisitionDate?: string | null;
+  acquisitionDate?: string | null;
   minPlayingTime?: number | null;
   maxPlayingTime?: number | null;
-  nbMinPlayers?: number | null;
-  nbMaxPlayers?: number | null;
-  nbGames: number;
-  nbGamesAvailable: number;
+  minPlayers?: number | null;
+  maxPlayers?: number | null;
+  copies: number;
+  availableCopies: number;
   updatedAt: string;
   createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "categoriesJeux".
+ * via the `definition` "gameCategories".
  */
-export interface CategoriesJeux {
+export interface GameCategory {
   id: number;
   name: string;
   updatedAt: string;
@@ -187,30 +187,30 @@ export interface CategoriesJeux {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "emprunts".
+ * via the `definition` "loans".
  */
-export interface Emprunt {
+export interface Loan {
   id: number;
-  games: (number | Jeux)[];
+  games: (number | Game)[];
   borrowerName: string;
-  borrower?: string | null;
+  borrowerEmail?: string | null;
   jobIds?: number[] | null;
-  dateRetour: string;
+  returnDate: string;
   createdBy?: (number | null) | User;
   updatedAt: string;
   createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "historiqueEmprunt".
+ * via the `definition` "loanHistory".
  */
-export interface HistoriqueEmprunt {
+export interface LoanHistory {
   id: number;
-  games: (number | Jeux)[];
+  games: (number | Game)[];
   borrowerName: string;
-  borrower?: string | null;
+  borrowerEmail?: string | null;
   jobIds?: number[] | null;
-  dateRetour: string;
+  returnDate: string;
   createdBy?: (number | null) | User;
   updatedAt: string;
   createdAt: string;
@@ -267,7 +267,7 @@ export interface PayloadJob {
     | {
         executedAt: string;
         completedAt: string;
-        taskSlug: 'inline' | 'sendClientReminder' | 'sendAdminReminder';
+        taskSlug: 'inline' | 'sendBorrowerReminder' | 'sendMemberReminder';
         taskID: string;
         input?:
           | {
@@ -300,7 +300,7 @@ export interface PayloadJob {
         id?: string | null;
       }[]
     | null;
-  taskSlug?: ('inline' | 'sendClientReminder' | 'sendAdminReminder') | null;
+  taskSlug?: ('inline' | 'sendBorrowerReminder' | 'sendMemberReminder') | null;
   queue?: string | null;
   waitUntil?: string | null;
   processing?: boolean | null;
@@ -319,20 +319,20 @@ export interface PayloadLockedDocument {
         value: number | User;
       } | null)
     | ({
-        relationTo: 'jeux';
-        value: number | Jeux;
+        relationTo: 'games';
+        value: number | Game;
       } | null)
     | ({
-        relationTo: 'categoriesJeux';
-        value: number | CategoriesJeux;
+        relationTo: 'gameCategories';
+        value: number | GameCategory;
       } | null)
     | ({
-        relationTo: 'emprunts';
-        value: number | Emprunt;
+        relationTo: 'loans';
+        value: number | Loan;
       } | null)
     | ({
-        relationTo: 'historiqueEmprunt';
-        value: number | HistoriqueEmprunt;
+        relationTo: 'loanHistory';
+        value: number | LoanHistory;
       } | null)
     | ({
         relationTo: 'payload-jobs';
@@ -407,56 +407,56 @@ export interface UsersSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "jeux_select".
+ * via the `definition` "games_select".
  */
-export interface JeuxSelect<T extends boolean = true> {
+export interface GamesSelect<T extends boolean = true> {
   name?: T;
-  categorie?: T;
+  categories?: T;
   ruleUrl?: T;
   deposit?: T;
-  aquisitionDate?: T;
+  acquisitionDate?: T;
   minPlayingTime?: T;
   maxPlayingTime?: T;
-  nbMinPlayers?: T;
-  nbMaxPlayers?: T;
-  nbGames?: T;
-  nbGamesAvailable?: T;
+  minPlayers?: T;
+  maxPlayers?: T;
+  copies?: T;
+  availableCopies?: T;
   updatedAt?: T;
   createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "categoriesJeux_select".
+ * via the `definition` "gameCategories_select".
  */
-export interface CategoriesJeuxSelect<T extends boolean = true> {
+export interface GameCategoriesSelect<T extends boolean = true> {
   name?: T;
   updatedAt?: T;
   createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "emprunts_select".
+ * via the `definition` "loans_select".
  */
-export interface EmpruntsSelect<T extends boolean = true> {
+export interface LoansSelect<T extends boolean = true> {
   games?: T;
   borrowerName?: T;
-  borrower?: T;
+  borrowerEmail?: T;
   jobIds?: T;
-  dateRetour?: T;
+  returnDate?: T;
   createdBy?: T;
   updatedAt?: T;
   createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "historiqueEmprunt_select".
+ * via the `definition` "loanHistory_select".
  */
-export interface HistoriqueEmpruntSelect<T extends boolean = true> {
+export interface LoanHistorySelect<T extends boolean = true> {
   games?: T;
   borrowerName?: T;
-  borrower?: T;
+  borrowerEmail?: T;
   jobIds?: T;
-  dateRetour?: T;
+  returnDate?: T;
   createdBy?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -526,9 +526,9 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "TaskSendClientReminder".
+ * via the `definition` "TaskSendBorrowerReminder".
  */
-export interface TaskSendClientReminder {
+export interface TaskSendBorrowerReminder {
   input: {
     email: string;
     name: string;
@@ -538,9 +538,9 @@ export interface TaskSendClientReminder {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "TaskSendAdminReminder".
+ * via the `definition` "TaskSendMemberReminder".
  */
-export interface TaskSendAdminReminder {
+export interface TaskSendMemberReminder {
   input: {
     email: string;
     name: string;

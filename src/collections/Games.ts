@@ -1,9 +1,9 @@
 import { isBureau } from '@/service/accessControl';
-import { maintainAvailability } from '@/service/jeux/hooks';
+import { maintainAvailability } from '@/service/games/hooks';
 import type { CollectionConfig } from 'payload';
 
-export const Jeux: CollectionConfig = {
-  slug: 'jeux',
+export const Games: CollectionConfig = {
+  slug: 'games',
   admin: {
     useAsTitle: 'name',
   },
@@ -25,9 +25,9 @@ export const Jeux: CollectionConfig = {
       required: true,
     },
     {
-      name: 'categorie',
+      name: 'categories',
       type: 'relationship',
-      relationTo: 'categoriesJeux',
+      relationTo: 'gameCategories',
       required: true,
       label: 'Catégorie',
       hasMany: true,
@@ -44,7 +44,7 @@ export const Jeux: CollectionConfig = {
       min: 0,
     },
     {
-      name: 'aquisitionDate',
+      name: 'acquisitionDate',
       type: 'date',
       label: "Date d'acquisition",
     },
@@ -69,13 +69,13 @@ export const Jeux: CollectionConfig = {
       type: 'row',
       fields: [
         {
-          name: 'nbMinPlayers',
+          name: 'minPlayers',
           type: 'number',
           label: 'Nombre minimum de joueurs',
           required: false,
         },
         {
-          name: 'nbMaxPlayers',
+          name: 'maxPlayers',
           type: 'number',
           label: 'Nombre maximum de joueurs (si infini mettre plus de 100)',
           required: false,
@@ -83,7 +83,7 @@ export const Jeux: CollectionConfig = {
       ],
     },
     {
-      name: 'nbGames',
+      name: 'copies',
       type: 'number',
       label: "Nombre d'exemplaires",
       defaultValue: 1,
@@ -91,7 +91,7 @@ export const Jeux: CollectionConfig = {
       min: 1,
     },
     {
-      name: 'nbGamesAvailable',
+      name: 'availableCopies',
       type: 'number',
       required: true,
       label: 'Nombre de jeux disponibles actuellement',

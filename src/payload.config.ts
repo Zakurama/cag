@@ -9,12 +9,12 @@ import { fr } from '@payloadcms/translations/languages/fr';
 import { en } from '@payloadcms/translations/languages/en';
 
 import { Users } from './collections/Users';
-import { Jeux } from './collections/Jeux';
-import { CategorieJeux } from './collections/CategoriesJeux';
-import { Emprunts } from './collections/Emprunts';
-import { HistoriqueEmprunt } from './collections/HistoriqueEmprunt';
-import { sendClientReminderTask } from './tasks/sendClientReminder';
-import { sendAdminReminderTask } from './tasks/sendAdminReminder';
+import { Games } from './collections/Games';
+import { GameCategories } from './collections/GameCategories';
+import { Loans } from './collections/Loans';
+import { LoanHistory } from './collections/LoanHistory';
+import { sendBorrowerReminderTask } from './tasks/sendBorrowerReminder';
+import { sendMemberReminderTask } from './tasks/sendMemberReminder';
 
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
@@ -37,7 +37,7 @@ export const createPayloadOptions = (): Config => ({
     },
     dateFormat: 'dd/mm/yyyy hh:mm',
   },
-  collections: [Users, Jeux, CategorieJeux, Emprunts, HistoriqueEmprunt],
+  collections: [Users, Games, GameCategories, Loans, LoanHistory],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {
@@ -79,7 +79,7 @@ export const createPayloadOptions = (): Config => ({
         cron: '0 * * * *', // Runs every hour
       },
     ],
-    tasks: [sendClientReminderTask, sendAdminReminderTask],
+    tasks: [sendBorrowerReminderTask, sendMemberReminderTask],
   },
 });
 

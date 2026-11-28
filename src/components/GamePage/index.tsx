@@ -1,12 +1,12 @@
 'use client';
 
-import { Jeux } from '@/payload-types';
+import { Game } from '@/payload-types';
 import Input from './Input';
 import { useState } from 'react';
 import GamesRendering from './GamesRendering';
 
 interface GamePageRenderProps {
-  games: Jeux[];
+  games: Game[];
 }
 
 const GamePageRender: React.FC<GamePageRenderProps> = ({ games }) => {
