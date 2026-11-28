@@ -1,0 +1,15 @@
+name: cag
+version: 1.0.0
+description: Agent configuration for the Centr'All Games website (Next.js + Payload CMS)
+author: Zaku
+# Agent platforms to deploy to. Resolution order: --target flag > this field > auto-detect.
+targets:
+  - claude
+  - copilot
+dependencies:
+  apm: []
+  mcp: []
+# This repo's own agent primitives live in ./.apm and are discovered automatically:
+# apm treats the project root as a local package.
+includes: auto
+scripts: {}

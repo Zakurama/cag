@@ -44,3 +44,6 @@ next-env.d.ts
 
 cag.db
 src/migrations
+
+# APM dependencies (deployed primitives in .claude/, .github/, .agents/ are committed)
+apm_modules/
