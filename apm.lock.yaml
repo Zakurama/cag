@@ -749,6 +749,15 @@ deployments:
   content_hash: sha256:a437ecb2302a3190bb5510cdb3fa5d1caf57ed2396d1c0aac0c73c0d27ddf005
 - kind: project-relative
   target: claude
+  value: .claude/rules/testing.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:8c5da87a9430102c749366ec768c9ff7755e18f16c52622afd38b24d8be829d4
+- kind: project-relative
+  target: claude
   value: .claude/skills/domain-modeling
   runtime: null
   scope: project
@@ -3420,17 +3429,30 @@ deployments:
   - .
   active_owner: .
   content_hash: sha256:fa64f2de53dcf5c6961c95689894ed6409827b6dcc3c19080ac857728c921c85
+- kind: project-relative
+  target: copilot
+  value: .github/instructions/testing.instructions.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:f4aa24946a1d008324d88df9bfe0cf3dd97520fc3e80512a3b733f71d91b7328
 local_deployed_files:
 - .claude/rules/components.md
 - .claude/rules/nextjs.md
 - .claude/rules/payload.md
+- .claude/rules/testing.md
 - .github/instructions/components.instructions.md
 - .github/instructions/nextjs.instructions.md
 - .github/instructions/payload.instructions.md
+- .github/instructions/testing.instructions.md
 local_deployed_file_hashes:
   .claude/rules/components.md: sha256:809048472cf24c4d97caba2d966b6f05041002c0530139626bca183adfd6b6fd
   .claude/rules/nextjs.md: sha256:2381b7f7a840a852d75c828e18e3657cbef9d1f13d0394163b7c9986ef8fa8ea
   .claude/rules/payload.md: sha256:a437ecb2302a3190bb5510cdb3fa5d1caf57ed2396d1c0aac0c73c0d27ddf005
+  .claude/rules/testing.md: sha256:8c5da87a9430102c749366ec768c9ff7755e18f16c52622afd38b24d8be829d4
   .github/instructions/components.instructions.md: sha256:d028a11416c180c73b0607c7a094fed3f95d981c10224a4f32f67c3725b9ce86
   .github/instructions/nextjs.instructions.md: sha256:20315c3317f5c58cc0381928ee146aeb26c02b4d54e14d8d26505fc144081b9b
   .github/instructions/payload.instructions.md: sha256:fa64f2de53dcf5c6961c95689894ed6409827b6dcc3c19080ac857728c921c85
+  .github/instructions/testing.instructions.md: sha256:f4aa24946a1d008324d88df9bfe0cf3dd97520fc3e80512a3b733f71d91b7328

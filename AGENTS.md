@@ -16,6 +16,7 @@ emails before and after the return date.
 - **Database:** SQLite (`@payloadcms/db-sqlite`, file set by `DATABASE_URI`)
 - **Styling:** Tailwind CSS 4, class-based dark mode
 - **Email:** Nodemailer through Payload, sent by Payload jobs
+- **Tests:** Vitest + Testing Library (jsdom), Payload integration tests on in-memory SQLite
 - **Deploy:** Docker image (`output: 'standalone'`) published to GHCR on push to `main`
 - **Package manager:** npm (`package-lock.json`, `.npmrc` sets `legacy-peer-deps`)
 - **Language:** UI copy, admin labels, emails and domain names are **French**. Code
@@ -29,11 +30,15 @@ src/
 ├── app/(payload)/      Payload admin + API routes (generated, do not hand-edit)
 ├── collections/        Payload collections: Users, Jeux, CategoriesJeux, Emprunts, HistoriqueEmprunt
 ├── components/         React components, one folder per component (index.tsx)
-├── service/            access control, borrow/return logic, data loaders, email templates
+├── service/            access control, borrow (emprunts/) and stock (jeux/) logic, data, emails
 ├── tasks/              Payload job tasks (reminder emails)
 ├── utils/              table primitives, sorting strategies, helpers
 ├── payload.config.ts   Payload configuration
 └── payload-types.ts    generated, run `npm run generate:types`
+tests/
+├── int/                Payload integration tests + harness (in-memory SQLite, email outbox)
+├── fixtures/           test data factories
+└── setup/              Vitest setup files
 ```
 
 ## Golden rules
@@ -46,18 +51,21 @@ src/
      hooks, stock invariant, jobs, type generation
    - [docs/standards/components.md](docs/standards/components.md): component structure,
      Tailwind, theming, accessibility
+   - [docs/standards/testing.md](docs/standards/testing.md): Vitest projects, test-first,
+     public seams, what may be mocked
 2. **Use the version-matched Next.js docs, not memory.** Next 16 changed many APIs. Before
    writing Next.js code, look the topic up in the docs index below. If `.next-docs/` is missing,
    run `npm run agents:next-docs`.
-3. **After every change**, run `npx tsc --noEmit` and `npm run lint`, then fix what they report
-   and re-run until type-check passes and lint shows **no errors and no new warnings** in the
-   files you touched. Existing warnings in generated files (`src/migrations/`,
+3. **After every change**, run `npx tsc --noEmit`, `npm run lint` and `npm test`, then fix
+   what they report and re-run until type-check and tests pass and lint shows **no errors and
+   no new warnings** in the files you touched. Existing warnings in generated files (`src/migrations/`,
    `payload-generated-schema.ts`) are known.
 4. **After a Payload schema change**, run `npm run generate:types` (and
    `npm run generate:importmap` if an admin component changed) and commit the regenerated files.
-5. There is **no automated test suite yet**. Do not claim a behaviour change is tested. Verify
-   UI changes in the running app (`npm run dev`, see the `next-dev-loop` skill) and say what you
-   checked. When adding tests, write them test-first.
+5. **Work test-first and keep `npm test` green.** Every bug fix starts with a failing test
+   that reproduces it, and every behaviour change with a failing test that describes it. Follow
+   [docs/standards/testing.md](docs/standards/testing.md). For UI changes, also check the
+   running app (`npm run dev`, see the `next-dev-loop` skill) and say what you checked.
 6. Never commit secrets, `.env*` files, `cag.db` or `src/migrations/` (all gitignored).
 
 ## Agent skills
@@ -94,6 +102,9 @@ deployed to `.claude/skills/` (Claude Code) and `.agents/skills/` (Copilot and o
 | Production build             | `npm run build`               |
 | Type-check                   | `npx tsc --noEmit`            |
 | Lint                         | `npm run lint`                |
+| All tests                    | `npm test`                    |
+| Unit / integration tests     | `npm run test:unit` / `npm run test:int` |
+| Tests in watch mode          | `npm run test:watch`          |
 | Regenerate Payload types     | `npm run generate:types`      |
 | Regenerate admin import map  | `npm run generate:importmap`  |
 | Fetch Next.js docs for agents| `npm run agents:next-docs`    |
