@@ -3,19 +3,19 @@ import { Jeux } from '@/payload-types';
 type SortDirection = 'asc' | 'desc' | null;
 export type Column =
   | 'name'
-  | 'categorie'
-  | 'duree'
-  | 'joueurs'
-  | 'disponibilite'
-  | 'caution';
+  | 'categories'
+  | 'duration'
+  | 'players'
+  | 'availability'
+  | 'deposit';
 
 export const indexToColumn: Record<number, Column> = {
   0: 'name',
-  1: 'categorie',
-  2: 'duree',
-  3: 'joueurs',
-  4: 'disponibilite',
-  5: 'caution',
+  1: 'categories',
+  2: 'duration',
+  3: 'players',
+  4: 'availability',
+  5: 'deposit',
 };
 
 export interface SortState {
@@ -144,15 +144,15 @@ export class SortStateFactory {
     switch (column) {
       case 'name':
         return new NameColumn(direction);
-      case 'categorie':
+      case 'categories':
         return new CategoryColumn(direction);
-      case 'duree':
+      case 'duration':
         return new DurationColumn(direction);
-      case 'joueurs':
+      case 'players':
         return new PlayersColumn(direction);
-      case 'disponibilite':
+      case 'availability':
         return new AvailabilityColumn(direction);
-      case 'caution':
+      case 'deposit':
         return new DepositColumn(direction);
       default:
         // Return a default SortState that doesn't change order

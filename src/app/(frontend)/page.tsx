@@ -1,4 +1,4 @@
-import Row from '@/components/Accueil/Row';
+import Row from '@/components/Home/Row';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import React from 'react';
