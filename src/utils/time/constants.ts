@@ -5,4 +5,4 @@ export const MILLISECONDS_PER_SECOND = 1000;
 
 /** Admin display formats (date-fns tokens: MM = month, mm = minutes, HH = 24-hour). */
 export const DATE_FORMAT = 'dd/MM/yyyy';
-export const DATE_TIME_FORMAT = 'dd/mm/yyyy hh:mm';
+export const DATE_TIME_FORMAT = 'dd/MM/yyyy HH:mm';
