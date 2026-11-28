@@ -2,28 +2,37 @@
 
 import { useEffect, useState } from 'react';
 import { Moon, Sun } from 'lucide-react';
+import {
+  DARK_THEME,
+  DARK_THEME_CLASS,
+  LIGHT_THEME,
+  PREFERS_DARK_QUERY,
+  THEME_COOKIE,
+  THEME_COOKIE_MAX_AGE_SECONDS,
+} from '@/utils/theme/constants';
+import type { Theme } from '@/utils/theme/types';
 
 function getThemeCookie(): string | undefined {
   return document.cookie
     .split('; ')
-    .find((row) => row.startsWith('theme='))
+    .find((row) => row.startsWith(`${THEME_COOKIE}=`))
     ?.split('=')[1];
 }
 
-function setThemeCookie(theme: 'dark' | 'light') {
-  document.cookie = `theme=${theme}; path=/; max-age=31536000; SameSite=Lax`;
+function setThemeCookie(theme: Theme) {
+  document.cookie = `${THEME_COOKIE}=${theme}; path=/; max-age=${THEME_COOKIE_MAX_AGE_SECONDS}; SameSite=Lax`;
 }
+
+const themeOf = (isDark: boolean): Theme => (isDark ? DARK_THEME : LIGHT_THEME);
 
 function adoptSystemThemeOnFirstVisit(serverIsDark: boolean): boolean {
   if (getThemeCookie()) return serverIsDark;
 
-  const prefersDark = window.matchMedia(
-    '(prefers-color-scheme: dark)',
-  ).matches;
+  const prefersDark = window.matchMedia(PREFERS_DARK_QUERY).matches;
   if (prefersDark !== serverIsDark) {
-    document.documentElement.classList.toggle('dark', prefersDark);
+    document.documentElement.classList.toggle(DARK_THEME_CLASS, prefersDark);
   }
-  setThemeCookie(prefersDark ? 'dark' : 'light');
+  setThemeCookie(themeOf(prefersDark));
   return prefersDark;
 }
 
@@ -39,9 +48,9 @@ const ThemeToggle: React.FC<ThemeToggleProps> = ({ initialIsDark }) => {
   }, [initialIsDark]);
 
   const toggleTheme = () => {
-    const nextIsDark = !document.documentElement.classList.contains('dark');
-    document.documentElement.classList.toggle('dark', nextIsDark);
-    setThemeCookie(nextIsDark ? 'dark' : 'light');
+    const nextIsDark = !document.documentElement.classList.contains(DARK_THEME_CLASS);
+    document.documentElement.classList.toggle(DARK_THEME_CLASS, nextIsDark);
+    setThemeCookie(themeOf(nextIsDark));
     setIsDark(nextIsDark);
   };
 

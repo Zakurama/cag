@@ -7,6 +7,8 @@ import Links from './Links';
 import { Menu, X } from 'lucide-react';
 import SocialButtons from './SocialButtons';
 import ThemeToggle from './ThemeToggle';
+import { ADMIN_LINK, CURRENT_USER_ENDPOINT, GAMES_LINK, HOME_LINK } from './constants';
+import type { NavLink } from './types';
 
 interface HeaderProps {
   initialIsDark: boolean;
@@ -17,11 +19,7 @@ export default function Header({ initialIsDark }: HeaderProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [hasAccount, setHasAccount] = useState(false);
 
-  const links: { href: string; label: string }[] = [
-    { href: '/', label: 'Accueil' },
-    ...(hasAccount ? [{ href: '/admin', label: 'Admin' }] : []),
-    { href: '/games', label: 'Jeux' },
-  ];
+  const links: NavLink[] = [HOME_LINK, ...(hasAccount ? [ADMIN_LINK] : []), GAMES_LINK];
 
   // Close burger menu on page change
   useEffect(() => {
@@ -30,7 +28,7 @@ export default function Header({ initialIsDark }: HeaderProps) {
 
   useEffect(() => {
     const fetchUser = async () => {
-      const req = await fetch('/api/users/me');
+      const req = await fetch(CURRENT_USER_ENDPOINT);
       const data = await req.json();
       if (data.user) {
         setHasAccount(true);

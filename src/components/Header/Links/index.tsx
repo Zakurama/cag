@@ -1,7 +1,8 @@
 import Link from 'next/link';
+import type { NavLink } from '../types';
 
 interface LinksProps {
-  links: { href: string; label: string }[];
+  links: NavLink[];
 }
 
 const Links: React.FC<LinksProps> = ({ links }) => {
