@@ -9,29 +9,30 @@ shows is missing, check `node_modules/payload` for the installed version.
 | Collection (`slug`)  | Purpose                                                  | Access                       |
 | -------------------- | -------------------------------------------------------- | ---------------------------- |
 | `users`              | Admin accounts, `role`: `bureau` or `passePartout`       | bureau, or self for read     |
-| `jeux`               | Board games, with stock (`nbGames` / `nbGamesAvailable`) | public read, bureau write    |
-| `categoriesJeux`     | Game categories                                          | public read, bureau write    |
-| `emprunts`           | Active borrows: games, borrower and return date          | any logged-in user           |
-| `historiqueEmprunt`  | Read-only archive of deleted (returned) borrows          | read: user, delete: bureau   |
+| `games`              | Board games, with stock (`copies` / `availableCopies`)   | public read, bureau write    |
+| `gameCategories`     | Game categories                                          | public read, bureau write    |
+| `loans`              | Open loans: games, borrower and return date              | any logged-in user           |
+| `loanHistory`        | Read-only archive of returned loans                      | read: user, delete: bureau   |
 
-Domain vocabulary is French (slugs, field names, labels). Keep new collections and fields
-consistent: French `labels`/`label` for the admin UI, camelCase `name`s.
+Names in code are English and follow [GLOSSARY.md](../../GLOSSARY.md) (slugs, field names);
+`labels`/`label` shown in the admin are French. Use camelCase `name`s. The role values
+`bureau` and `passePartout` are domain names and stay French.
 
 ## Rules
 
 - **Access control** comes from the reusable functions in `src/service/accessControl.ts`
   (`isUser`, `isBureau`, `isBureauOrMe`, ...). Every collection declares all four operations
   explicitly. Add a named function there rather than an inline lambda when a rule is reused.
-- **Stock invariant**: `jeux.nbGamesAvailable` is never set by an admin. It is only changed by
-  `reserveGames` / `releaseGames` (`src/service/emprunts/stock.ts`) from `emprunts` hooks, and
-  by `maintainAvailability` (`src/service/jeux/hooks.ts`) when copies change. It must stay
-  within `0..nbGames`. Any new borrow or return path goes through those functions.
+- **Stock invariant**: `games.availableCopies` is never set by an admin. It is only changed by
+  `reserveGames` / `releaseGames` (`src/service/loans/stock.ts`) from `loans` hooks, and
+  by `maintainAvailability` (`src/service/games/hooks.ts`) when copies change. It must stay
+  within `0..copies`. Any new loan or return path goes through those functions.
 - **Hooks** receive `req`. Nested Local API calls inside a hook must pass it as an option,
   `req.payload.update({ collection, id, data, req })`, so they join the hook's transaction and
   roll back with it. Never call `getPayload` inside a hook.
 - **Collections declare, services decide.** A collection file holds its schema, access and the
   list of its hooks. The hook logic lives in `src/service/<collection>/` as named hooks
-  (`src/service/emprunts/hooks.ts`), so the collection reads as a schema and the rules stay
+  (`src/service/loans/hooks.ts`), so the collection reads as a schema and the rules stay
   in one place.
 - **Local API outside hooks** (Server Components, server actions): get the instance with
   `getPayload({ config })` from `@/payload.config`, as in `src/service/data.ts`. The Local API
@@ -52,5 +53,7 @@ Behaviour is covered by the integration tests in `tests/int/` (see
 
 1. `npm run generate:types` regenerates `src/payload-types.ts` (never edit it by hand).
 2. `npm run generate:importmap` if admin components were added or moved.
-3. Migrations (`src/migrations/`) are gitignored and generated per environment: do not commit
-   them.
+3. `npm run payload migrate:create <name>` writes a migration to `src/migrations/`. Drizzle
+   turns renames into drop + create (data loss): rewrite them as `ALTER TABLE ... RENAME`.
+   Commit the migration with the change. Production is migrated offline, see
+   [../operations/database-migrations.md](../operations/database-migrations.md).

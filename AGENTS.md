@@ -7,7 +7,7 @@ instructions conflict with it, follow this file.
 
 The website of **Centr'All Games**, the board-game association of École Centrale de Lille.
 It presents the association, lists the game catalogue with live availability, and lets members
-of the association manage game borrows (emprunts) from the Payload admin panel, with reminder
+of the association record game loans from the Payload admin panel, with reminder
 emails before and after the return date.
 
 - **Framework:** Next.js 15.3 App Router + React 19, **about to be upgraded to Next 16**.
@@ -19,8 +19,10 @@ emails before and after the return date.
 - **Tests:** Vitest + Testing Library (jsdom), Payload integration tests on in-memory SQLite
 - **Deploy:** Docker image (`output: 'standalone'`) published to GHCR on push to `main`
 - **Package manager:** npm (`package-lock.json`, `.npmrc` sets `legacy-peer-deps`)
-- **Language:** UI copy, admin labels, emails and domain names are **French**. Code
-  identifiers and comments are English, apart from domain nouns (`jeux`, `emprunts`).
+- **Language:** everything in the code is **English**: identifiers, slugs, fields, comments,
+  docs. Everything shown to people (pages, admin labels, emails, error messages) is
+  **French**. [GLOSSARY.md](GLOSSARY.md) maps each domain term to its French wording. The
+  roles **Bureau** and **Passe-partout** are domain names and stay French everywhere.
 
 ## Layout
 
@@ -28,9 +30,10 @@ emails before and after the return date.
 src/
 ├── app/(frontend)/     public site: layout, pages, Tailwind styles.css
 ├── app/(payload)/      Payload admin + API routes (generated, do not hand-edit)
-├── collections/        Payload collections: Users, Jeux, CategoriesJeux, Emprunts, HistoriqueEmprunt
+├── collections/        Payload collections: Users, Games, GameCategories, Loans, LoanHistory
 ├── components/         React components, one folder per component (index.tsx)
-├── service/            access control, borrow (emprunts/) and stock (jeux/) logic, data, emails
+├── migrations/         versioned database migrations (see docs/operations/)
+├── service/            access control, loan (loans/) and stock (games/) logic, data, emails
 ├── tasks/              Payload job tasks (reminder emails)
 ├── utils/              table primitives, sorting strategies, helpers
 ├── payload.config.ts   Payload configuration
@@ -43,7 +46,8 @@ tests/
 
 ## Golden rules
 
-1. **Read the relevant standard before editing.** Rules live only in these files. Path-scoped
+1. **Use the domain vocabulary of [GLOSSARY.md](GLOSSARY.md)** in code, tests and docs.
+2. **Read the relevant standard before editing.** Rules live only in these files. Path-scoped
    agent instructions point to them automatically, but read them yourself as well:
    - [docs/standards/nextjs.md](docs/standards/nextjs.md): routes, server/client
      boundaries, metadata, Next 16 readiness
@@ -53,20 +57,23 @@ tests/
      Tailwind, theming, accessibility
    - [docs/standards/testing.md](docs/standards/testing.md): Vitest projects, test-first,
      public seams, what may be mocked
-2. **Use the version-matched Next.js docs, not memory.** Next 16 changed many APIs. Before
+3. **Use the version-matched Next.js docs, not memory.** Next 16 changed many APIs. Before
    writing Next.js code, look the topic up in the docs index below. If `.next-docs/` is missing,
    run `npm run agents:next-docs`.
-3. **After every change**, run `npx tsc --noEmit`, `npm run lint` and `npm test`, then fix
+4. **After every change**, run `npx tsc --noEmit`, `npm run lint` and `npm test`, then fix
    what they report and re-run until type-check and tests pass and lint shows **no errors and
-   no new warnings** in the files you touched. Existing warnings in generated files (`src/migrations/`,
-   `payload-generated-schema.ts`) are known.
-4. **After a Payload schema change**, run `npm run generate:types` (and
-   `npm run generate:importmap` if an admin component changed) and commit the regenerated files.
-5. **Work test-first and keep `npm test` green.** Every bug fix starts with a failing test
+   no new warnings** in the files you touched. The existing warning in
+   `payload-generated-schema.ts` is known.
+5. **After a Payload schema change**, run `npm run generate:types` (and
+   `npm run generate:importmap` if an admin component changed), create a migration
+   (`npm run payload migrate:create <name>`, renames rewritten as `ALTER TABLE ... RENAME`)
+   and commit it all. Production is migrated with
+   [docs/operations/database-migrations.md](docs/operations/database-migrations.md).
+6. **Work test-first and keep `npm test` green.** Every bug fix starts with a failing test
    that reproduces it, and every behaviour change with a failing test that describes it. Follow
    [docs/standards/testing.md](docs/standards/testing.md). For UI changes, also check the
    running app (`npm run dev`, see the `next-dev-loop` skill) and say what you checked.
-6. Never commit secrets, `.env*` files, `cag.db` or `src/migrations/` (all gitignored).
+7. Never commit secrets, `.env*` files or database files (`cag.db`, `prod.db`).
 
 ## Agent skills
 

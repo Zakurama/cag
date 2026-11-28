@@ -6,7 +6,7 @@ this repository's conventions.
 ## Structure
 
 - One component per folder: `src/components/<Area>/<Component>/index.tsx`, with sub-components
-  nested inside (`GamePage/GamesRendering/TableHeader/`). Areas map to pages (`Accueil`,
+  nested inside (`GamePage/GamesRendering/TableHeader/`). Areas map to pages (`Home`,
   `GamePage`) or shared chrome (`Header`).
 - Admin-panel customisations live in `src/components/payload/` and are registered by path in
   `payload.config.ts`. Run `npm run generate:importmap` after adding one.
@@ -16,7 +16,7 @@ this repository's conventions.
   factory case, not as a branch inside an existing comparator.
 - Import with the `@/` alias (`@/components/...`, `@/payload-types`), not with long relative
   paths.
-- Type data with the generated Payload types (`Jeux`, `Emprunt`, ...) from `@/payload-types`.
+- Type data with the generated Payload types (`Game`, `Loan`, ...) from `@/payload-types`.
 
 ## Components
 

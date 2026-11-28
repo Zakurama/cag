@@ -30,6 +30,8 @@ When pushing on main, a github workflow pushes the application's image to this r
 
 This project uses SQLite for simplicity.
 
+Schema changes ship as migrations in `src/migrations/`. To apply them to the production database, follow [docs/operations/database-migrations.md](docs/operations/database-migrations.md).
+
 If you wish to switch to another database, refer to the Payload documentation: https://payloadcms.com/docs/database/overview
 After changing the database adapter, remember to update:
 

@@ -43,8 +43,11 @@ next-env.d.ts
 /media
 
 cag.db
-# Old local migrations from before migrations were versioned (superseded by english_names)
-src/migrations/20260403_*
+# Production database copy used while migrating (docs/operations/database-migrations.md)
+/prod.db
+# Old local migrations from before migrations were versioned (superseded by english_names).
+# They must not sit in src/migrations: `payload migrate` runs every file found there.
+/.migrations-legacy/
 
 # APM dependencies (deployed primitives in .claude/, .github/, .agents/ are committed)
 apm_modules/
