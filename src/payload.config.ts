@@ -54,6 +54,8 @@ export const payloadOptions: Config = {
   email: nodemailerAdapter({
     defaultFromAddress: 'cag@rezoleo.fr',
     defaultFromName: 'CAG',
+    // Tests replace this adapter; don't let importing the config dial the SMTP server.
+    skipVerify: process.env.NODE_ENV === 'test',
     transportOptions: {
       host: process.env.SMTP_HOST || '',
       port: parseInt(process.env.SMTP_PORT || '587', 10),

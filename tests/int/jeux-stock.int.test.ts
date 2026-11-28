@@ -29,4 +29,16 @@ describe('game stock', () => {
 
     expect(game.nbGamesAvailable).toBe(3);
   });
+
+  it('shifts availability by the change in copies', async () => {
+    const game = await createGame(3);
+
+    const updated = await t.payload.update({
+      collection: 'jeux',
+      id: game.id,
+      data: { nbGames: 5 },
+    });
+
+    expect(updated.nbGamesAvailable).toBe(5);
+  });
 });
