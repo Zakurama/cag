@@ -1,10 +1,10 @@
+import { SECONDS_PER_DAY } from '@/utils/time/constants';
 import type { Theme } from './types';
 
 /** Cookie holding the visitor's theme, read by the server layout and set by the toggle. */
 export const THEME_COOKIE = 'theme';
 
-const ONE_YEAR_IN_SECONDS = 365 * 24 * 60 * 60;
-export const THEME_COOKIE_MAX_AGE_SECONDS = ONE_YEAR_IN_SECONDS;
+export const THEME_COOKIE_MAX_AGE_SECONDS = 365 * SECONDS_PER_DAY;
 
 export const DARK_THEME: Theme = 'dark';
 export const LIGHT_THEME: Theme = 'light';

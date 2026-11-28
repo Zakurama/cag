@@ -1,5 +1,15 @@
 import { isBureau, isBureauOrMe } from '@/service/accessControl';
+import { BUREAU, PASSE_PARTOUT } from '@/service/users/constants';
+import {
+  MILLISECONDS_PER_SECOND,
+  SECONDS_PER_HOUR,
+  SECONDS_PER_MINUTE,
+} from '@/utils/time/constants';
 import type { CollectionConfig } from 'payload';
+
+const SESSION_DURATION_SECONDS = 12 * SECONDS_PER_HOUR;
+const MAX_LOGIN_ATTEMPTS_BEFORE_LOCKOUT = 5;
+const LOCKOUT_DURATION_MILLISECONDS = 10 * SECONDS_PER_MINUTE * MILLISECONDS_PER_SECOND;
 
 export const Users: CollectionConfig = {
   slug: 'users',
@@ -11,10 +21,10 @@ export const Users: CollectionConfig = {
     plural: 'Utilisateurs',
   },
   auth: {
-    tokenExpiration: 60 * 60 * 12, // 12 hours
+    tokenExpiration: SESSION_DURATION_SECONDS,
     verify: true,
-    maxLoginAttempts: 5, // Allow 5 login attempts before lockout
-    lockTime: 600 * 1000, // 10 minutes
+    maxLoginAttempts: MAX_LOGIN_ATTEMPTS_BEFORE_LOCKOUT,
+    lockTime: LOCKOUT_DURATION_MILLISECONDS,
   },
   access: {
     read: isBureauOrMe,
@@ -27,10 +37,10 @@ export const Users: CollectionConfig = {
       name: 'role',
       type: 'select',
       options: [
-        { label: 'Bureau', value: 'bureau' },
-        { label: 'Passe-partout', value: 'passePartout' },
+        { label: 'Bureau', value: BUREAU },
+        { label: 'Passe-partout', value: PASSE_PARTOUT },
       ],
-      defaultValue: 'passePartout',
+      defaultValue: PASSE_PARTOUT,
       required: true,
       saveToJWT: true,
     },
