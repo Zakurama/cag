@@ -1,7 +1,7 @@
 import { sqliteAdapter } from '@payloadcms/db-sqlite';
 import { lexicalEditor } from '@payloadcms/richtext-lexical';
 import path from 'path';
-import { buildConfig } from 'payload';
+import { buildConfig, type Config } from 'payload';
 import { fileURLToPath } from 'url';
 import sharp from 'sharp';
 import { nodemailerAdapter } from '@payloadcms/email-nodemailer';
@@ -19,7 +19,11 @@ import { sendAdminReminderTask } from './tasks/sendAdminReminder';
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
 
-export default buildConfig({
+/**
+ * Raw Payload options, exported so integration tests can build an isolated instance
+ * (in-memory database, captured emails, no cron) from the exact same collections and hooks.
+ */
+export const payloadOptions: Config = {
   admin: {
     components: {
       header: ['./components/payload/Header/index.tsx'],
@@ -73,4 +77,6 @@ export default buildConfig({
     ],
     tasks: [sendClientReminderTask, sendAdminReminderTask],
   },
-});
+};
+
+export default buildConfig(payloadOptions);

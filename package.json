@@ -13,7 +13,11 @@
     "lint": "cross-env NODE_OPTIONS=--no-deprecation next lint",
     "payload": "cross-env NODE_OPTIONS=--no-deprecation payload",
     "start": "cross-env NODE_OPTIONS=--no-deprecation next start",
-    "agents:next-docs": "npx @next/codemod@16.4.6 agents-md --version 16.4.6 --output AGENTS.md"
+    "agents:next-docs": "npx @next/codemod@16.4.6 agents-md --version 16.4.6 --output AGENTS.md",
+    "test": "vitest run",
+    "test:unit": "vitest run --project unit",
+    "test:int": "vitest run --project int",
+    "test:watch": "vitest"
   },
   "dependencies": {
     "@payloadcms/db-sqlite": "3.58.0",
@@ -38,13 +42,21 @@
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.1",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.13",
     "@types/node": "^22.18.8",
     "@types/react": "19.1.0",
     "@types/react-dom": "19.1.2",
+    "@vitejs/plugin-react": "^6.3.0",
     "eslint": "^9.37.0",
     "eslint-config-next": "15.3.0",
+    "jsdom": "^31.0.1",
     "prettier": "^3.6.2",
-    "typescript": "5.7.3"
+    "typescript": "5.7.3",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
   },
   "engines": {
     "node": "^18.20.2 || >=20.9.0",
