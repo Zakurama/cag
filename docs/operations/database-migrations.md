@@ -20,11 +20,11 @@ the schema must change together. That's why the site is stopped for the whole pr
 
 In the commands below, replace:
 
-| Placeholder        | Meaning                                                     |
-| ------------------ | ----------------------------------------------------------- |
-| `server`           | your SSH login, e.g. `me@my-server`                         |
-| `/srv/cag`         | the folder holding `docker-compose-production.yml`          |
-| `/srv/cag/cag.db`  | the database path on the server (left side of `volumes:`)   |
+| Placeholder       | Meaning                                                   |
+| ----------------- | --------------------------------------------------------- |
+| `server`          | your SSH login, e.g. `me@my-server`                       |
+| `/srv/cag`        | the folder holding `docker-compose-production.yml`        |
+| `/srv/cag/cag.db` | the database path on the server (left side of `volumes:`) |
 
 ## Procedure
 

@@ -9,9 +9,7 @@ export class NameColumn implements GameComparator {
   }
 
   compare(a: Game, b: Game) {
-    return this.direction === 'asc'
-      ? a.name.localeCompare(b.name)
-      : b.name.localeCompare(a.name);
+    return this.direction === 'asc' ? a.name.localeCompare(b.name) : b.name.localeCompare(a.name);
   }
 }
 
@@ -33,9 +31,7 @@ export class CategoryColumn implements GameComparator {
     const catA = categories(a);
     const catB = categories(b);
 
-    return this.direction === 'asc'
-      ? catA.localeCompare(catB)
-      : catB.localeCompare(catA);
+    return this.direction === 'asc' ? catA.localeCompare(catB) : catB.localeCompare(catA);
   }
 }
 
@@ -48,10 +44,8 @@ export class DurationColumn implements GameComparator {
 
   compare(a: Game, b: Game) {
     // Time
-    const valA =
-      this.direction === 'desc' ? a.maxPlayingTime : a.minPlayingTime;
-    const valB =
-      this.direction === 'desc' ? b.maxPlayingTime : b.minPlayingTime;
+    const valA = this.direction === 'desc' ? a.maxPlayingTime : a.minPlayingTime;
+    const valB = this.direction === 'desc' ? b.maxPlayingTime : b.minPlayingTime;
 
     // Handle null/undefined -> push to bottom
     if (valA == null && valB == null) return 0;

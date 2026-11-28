@@ -1,10 +1,5 @@
 import { isUser } from '@/service/accessControl';
-import {
-  closeLoan,
-  recordCreator,
-  selectableGames,
-  syncReservations,
-} from '@/service/loans/hooks';
+import { closeLoan, recordCreator, selectableGames, syncReservations } from '@/service/loans/hooks';
 import { DATE_FORMAT } from '@/utils/time/constants';
 import type { CollectionConfig } from 'payload';
 

@@ -76,7 +76,6 @@ describe('borrowing games', () => {
     expect([await availability(azul), await availability(splendor)]).toEqual([1, 0]);
   });
 
-
   it('can extend the return date of a loan whose games have no copy left', async () => {
     const patchwork = await createGame('Patchwork', 1);
     const loan = await borrow([patchwork]);
@@ -111,8 +110,7 @@ describe('borrowing games', () => {
 });
 
 describe('returning a loan', () => {
-  const returnBorrow = (id: number) =>
-    t.payload.delete({ collection: 'loans', id, user: member });
+  const returnBorrow = (id: number) => t.payload.delete({ collection: 'loans', id, user: member });
 
   it('frees every game of the loan', async () => {
     const carcassonne = await createGame('Carcassonne', 1);
@@ -140,7 +138,11 @@ describe('returning a loan', () => {
       depth: 0,
     });
     expect(history.docs).toEqual([
-      expect.objectContaining({ games: [quarto.id], returnDate: loan.returnDate, createdBy: member.id }),
+      expect.objectContaining({
+        games: [quarto.id],
+        returnDate: loan.returnDate,
+        createdBy: member.id,
+      }),
     ]);
   });
 });

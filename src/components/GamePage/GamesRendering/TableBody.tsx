@@ -1,10 +1,5 @@
 import { Game } from '@/payload-types';
-import {
-  getGameTimeFormatFromGame,
-  getPlayerFormatFromGame,
-  TD,
-  TR,
-} from '@/utils/Table';
+import { getGameTimeFormatFromGame, getPlayerFormatFromGame, TD, TR } from '@/utils/Table';
 
 interface TableBodyProps {
   games: Game[];

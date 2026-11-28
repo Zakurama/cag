@@ -113,11 +113,23 @@ describe('sorting the catalogue', () => {
       <GamePageRender
         games={[
           // Azul: 30-120 min, 2 copies free, 30 €
-          aGame({ name: 'Azul', minPlayingTime: 30, maxPlayingTime: 120, availableCopies: 2, deposit: 30 }),
+          aGame({
+            name: 'Azul',
+            minPlayingTime: 30,
+            maxPlayingTime: 120,
+            availableCopies: 2,
+            deposit: 30,
+          }),
           // Carcassonne: no duration, borrowed, no deposit
           aGame({ name: 'Carcassonne', availableCopies: 0 }),
           // Bang: 20-40 min, 3 copies free, 10 €
-          aGame({ name: 'Bang', minPlayingTime: 20, maxPlayingTime: 40, availableCopies: 3, deposit: 10 }),
+          aGame({
+            name: 'Bang',
+            minPlayingTime: 20,
+            maxPlayingTime: 40,
+            availableCopies: 3,
+            deposit: 10,
+          }),
         ]}
       />,
     );
@@ -150,11 +162,21 @@ describe('sorting the catalogue', () => {
       <GamePageRender
         games={[
           // Bang: Ambiance, 4-7 players
-          aGame({ name: 'Bang', categories: [aCategory('Ambiance')], minPlayers: 4, maxPlayers: 7 }),
+          aGame({
+            name: 'Bang',
+            categories: [aCategory('Ambiance')],
+            minPlayers: 4,
+            maxPlayers: 7,
+          }),
           // Carcassonne: Placement, players unknown
           aGame({ name: 'Carcassonne', categories: [aCategory('Placement')] }),
           // Azul: Abstrait, 2-4 players
-          aGame({ name: 'Azul', categories: [aCategory('Abstrait')], minPlayers: 2, maxPlayers: 4 }),
+          aGame({
+            name: 'Azul',
+            categories: [aCategory('Abstrait')],
+            minPlayers: 2,
+            maxPlayers: 4,
+          }),
         ]}
       />,
     );

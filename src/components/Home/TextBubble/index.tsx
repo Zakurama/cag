@@ -17,9 +17,7 @@ const TextBubble: React.FC<TextBubbleProps> = ({
     <div
       className={`backdrop-blur-xs bg-black/10 dark:bg-white/10 shadow-sm rounded-lg p-6 border border-black/10 dark:border-white/20 ${className}`}
     >
-      <Heading className='text-balance text-left text-3xl font-semibold mb-2'>
-        {title}
-      </Heading>
+      <Heading className='text-balance text-left text-3xl font-semibold mb-2'>{title}</Heading>
       {children}
     </div>
   );

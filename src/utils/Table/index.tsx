@@ -33,17 +33,14 @@ export const TD: React.FC<{
   children: React.ReactNode;
   className?: string;
 }> = ({ children, className }) => (
-  <td className={`py-2 px-4 border-t-2 border-t-brand/30 ${className ?? ''}`}>
-    {children}
-  </td>
+  <td className={`py-2 px-4 border-t-2 border-t-brand/30 ${className ?? ''}`}>{children}</td>
 );
 
 export function getPlayerFormatFromGame(game: Game): string {
   if (!game.minPlayers) return '-';
   else if (!game.maxPlayers) return `${game.minPlayers}`;
   else if (game.maxPlayers >= UNLIMITED_PLAYERS) return `${game.minPlayers}+`;
-  else if (game.minPlayers === game.maxPlayers)
-    return `${game.minPlayers}`;
+  else if (game.minPlayers === game.maxPlayers) return `${game.minPlayers}`;
   else return `${game.minPlayers}-${game.maxPlayers}`;
 }
 
@@ -58,9 +55,7 @@ export function getHourMinFromMinutes(totalMinutes: number): {
 
 export function getGameTimeFormatFromGame(game: Game): string {
   if (!game.minPlayingTime) return '-';
-  const { hours: minHours, minutes: minMinutes } = getHourMinFromMinutes(
-    game.minPlayingTime
-  );
+  const { hours: minHours, minutes: minMinutes } = getHourMinFromMinutes(game.minPlayingTime);
   if (!game.maxPlayingTime) {
     if (minHours === 0) {
       return `${minMinutes} min`;
@@ -68,11 +63,8 @@ export function getGameTimeFormatFromGame(game: Game): string {
     return `${minHours}h${minMinutes === 0 ? '' : minMinutes}`;
   }
 
-  const { hours: maxHours, minutes: maxMinutes } = getHourMinFromMinutes(
-    game.maxPlayingTime
-  );
-  if (minHours === 0 && maxHours === 0)
-    return `${minMinutes}-${maxMinutes} min`;
+  const { hours: maxHours, minutes: maxMinutes } = getHourMinFromMinutes(game.maxPlayingTime);
+  if (minHours === 0 && maxHours === 0) return `${minMinutes}-${maxMinutes} min`;
   else if (minHours === 0) {
     return `${minMinutes}min-${maxHours}h${maxMinutes === 0 ? '' : maxMinutes}`;
   }

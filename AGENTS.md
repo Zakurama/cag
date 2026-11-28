@@ -80,16 +80,16 @@ tests/
 Skills are managed by [APM](https://github.com/microsoft/apm) and declared in `apm.yml`. They are
 deployed to `.claude/skills/` (Claude Code) and `.agents/skills/` (Copilot and other agents).
 
-| Skill                                                    | Use it when                                                             |
-| -------------------------------------------------------- | ----------------------------------------------------------------------- |
-| `grilling`, `grill-me`                                   | stress-testing a plan or design before building it                      |
-| `grill-with-docs`, `domain-modeling`                     | the same, while recording terms in `GLOSSARY.md` and decisions in `docs/adr/` |
-| `next-best-practices`                                    | writing or reviewing any Next.js code                                   |
-| `react-best-practices`                                   | React performance: waterfalls, bundle size, re-renders                  |
-| `next-dev-loop`                                          | verifying a change in the running dev server                            |
-| `next-bundle-optimizer`                                  | slow first load, oversized client bundles                               |
-| `next-cache-components-*`, `next-partial-prefetching-*`  | adopting Next 16 Cache Components / Partial Prefetching (after the upgrade) |
-| `payload`                                                | collections, fields, hooks, access control, Local API                   |
+| Skill                                                   | Use it when                                                                   |
+| ------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| `grilling`, `grill-me`                                  | stress-testing a plan or design before building it                            |
+| `grill-with-docs`, `domain-modeling`                    | the same, while recording terms in `GLOSSARY.md` and decisions in `docs/adr/` |
+| `next-best-practices`                                   | writing or reviewing any Next.js code                                         |
+| `react-best-practices`                                  | React performance: waterfalls, bundle size, re-renders                        |
+| `next-dev-loop`                                         | verifying a change in the running dev server                                  |
+| `next-bundle-optimizer`                                 | slow first load, oversized client bundles                                     |
+| `next-cache-components-*`, `next-partial-prefetching-*` | adopting Next 16 Cache Components / Partial Prefetching (after the upgrade)   |
+| `payload`                                               | collections, fields, hooks, access control, Local API                         |
 
 ### Managing agent configuration
 
@@ -102,19 +102,19 @@ deployed to `.claude/skills/` (Claude Code) and `.agents/skills/` (Copilot and o
 
 ## Common commands
 
-| Task                         | Command                       |
-| ---------------------------- | ----------------------------- |
-| Dev server                   | `npm run dev`                 |
-| Dev server, clean cache      | `npm run devsafe`             |
-| Production build             | `npm run build`               |
-| Type-check                   | `npx tsc --noEmit`            |
-| Lint                         | `npm run lint`                |
-| All tests                    | `npm test`                    |
-| Unit / integration tests     | `npm run test:unit` / `npm run test:int` |
-| Tests in watch mode          | `npm run test:watch`          |
-| Regenerate Payload types     | `npm run generate:types`      |
-| Regenerate admin import map  | `npm run generate:importmap`  |
-| Fetch Next.js docs for agents| `npm run agents:next-docs`    |
-| Deploy agent skills          | `apm install`                 |
+| Task                          | Command                                  |
+| ----------------------------- | ---------------------------------------- |
+| Dev server                    | `npm run dev`                            |
+| Dev server, clean cache       | `npm run devsafe`                        |
+| Production build              | `npm run build`                          |
+| Type-check                    | `npx tsc --noEmit`                       |
+| Lint                          | `npm run lint`                           |
+| All tests                     | `npm test`                               |
+| Unit / integration tests      | `npm run test:unit` / `npm run test:int` |
+| Tests in watch mode           | `npm run test:watch`                     |
+| Regenerate Payload types      | `npm run generate:types`                 |
+| Regenerate admin import map   | `npm run generate:importmap`             |
+| Fetch Next.js docs for agents | `npm run agents:next-docs`               |
+| Deploy agent skills           | `apm install`                            |
 
 Local setup (env vars, SMTP) is described in [README.md](README.md).

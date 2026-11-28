@@ -3,18 +3,18 @@ version: '3'
 services:
   node:
     image: YOUR_IMAGE_NAME:VERSION
-    user: "USER_ID"
-    userns_mode: "host"
+    user: 'USER_ID'
+    userns_mode: 'host'
     restart: always
     networks:
       - proxy
     labels:
-      - "traefik.enable=true"
-      - "traefik.frontend.rule=Host:YOUR_DOMAIN_HERE" # Change this value
-      - "traefik.port=3333"
-      - "traefik.network=proxy"
+      - 'traefik.enable=true'
+      - 'traefik.frontend.rule=Host:YOUR_DOMAIN_HERE' # Change this value
+      - 'traefik.port=3333'
+      - 'traefik.network=proxy'
     volumes:
-      - "PATH_TO_YOUR_DB/cag.db:/app/cag.db" # Adjust the path to your database file
+      - 'PATH_TO_YOUR_DB/cag.db:/app/cag.db' # Adjust the path to your database file
     environment:
       - HOSTNAME=0.0.0.0
       - PORT=3333

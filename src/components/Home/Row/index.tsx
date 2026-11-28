@@ -10,17 +10,9 @@ interface RowProps {
   className?: string;
 }
 
-const Row: React.FC<RowProps> = ({
-  imageProperties,
-  children,
-  title,
-  reverse,
-  className = '',
-}) => {
+const Row: React.FC<RowProps> = ({ imageProperties, children, title, reverse, className = '' }) => {
   return (
-    <div
-      className={`md:flex mb-8 ${reverse ? 'md:flex-row' : 'md:flex-row-reverse'} ${className}`}
-    >
+    <div className={`md:flex mb-8 ${reverse ? 'md:flex-row' : 'md:flex-row-reverse'} ${className}`}>
       <TextBubble className='md:mx-0 mx-8 flex-1 md:mb-0 mb-8' title={title}>
         {children}
       </TextBubble>

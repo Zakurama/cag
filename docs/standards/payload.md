@@ -6,13 +6,13 @@ shows is missing, check `node_modules/payload` for the installed version.
 
 ## Data model
 
-| Collection (`slug`)  | Purpose                                                  | Access                       |
-| -------------------- | -------------------------------------------------------- | ---------------------------- |
-| `users`              | Admin accounts, `role`: `bureau` or `passePartout`       | bureau, or self for read     |
-| `games`              | Board games, with stock (`copies` / `availableCopies`)   | public read, bureau write    |
-| `gameCategories`     | Game categories                                          | public read, bureau write    |
-| `loans`              | Open loans: games, borrower and return date              | any logged-in user           |
-| `loanHistory`        | Read-only archive of returned loans                      | read: user, delete: bureau   |
+| Collection (`slug`) | Purpose                                                | Access                     |
+| ------------------- | ------------------------------------------------------ | -------------------------- |
+| `users`             | Admin accounts, `role`: `bureau` or `passePartout`     | bureau, or self for read   |
+| `games`             | Board games, with stock (`copies` / `availableCopies`) | public read, bureau write  |
+| `gameCategories`    | Game categories                                        | public read, bureau write  |
+| `loans`             | Open loans: games, borrower and return date            | any logged-in user         |
+| `loanHistory`       | Read-only archive of returned loans                    | read: user, delete: bureau |
 
 Collection files don't get `types.ts` / `constants.ts`. Instead, hardcoded values become named
 constants at the top of the file, or in the domain service's `constants.ts` when the hooks or

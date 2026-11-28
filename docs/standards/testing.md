@@ -2,10 +2,10 @@
 
 Vitest runs two projects (`vitest.config.mts`):
 
-| Project | Where                          | Environment | What it covers                                   |
-| ------- | ------------------------------ | ----------- | ------------------------------------------------ |
-| `unit`  | `src/**/*.test.{ts,tsx}`       | jsdom       | React components through Testing Library         |
-| `int`   | `tests/int/**/*.int.test.ts`   | node        | Payload collections, hooks, access and jobs      |
+| Project | Where                        | Environment | What it covers                              |
+| ------- | ---------------------------- | ----------- | ------------------------------------------- |
+| `unit`  | `src/**/*.test.{ts,tsx}`     | jsdom       | React components through Testing Library    |
+| `int`   | `tests/int/**/*.int.test.ts` | node        | Payload collections, hooks, access and jobs |
 
 Run `npm test` (both), `npm run test:unit`, `npm run test:int` or `npm run test:watch`.
 CI (`.github/workflows/ci.yml`) runs type-check, lint and both projects on every PR.

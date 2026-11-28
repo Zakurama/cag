@@ -56,7 +56,11 @@ describe('public catalogue', () => {
     const editGame = () =>
       t.payload.update({ collection: 'games', id: gameId, data: { deposit: 10 }, ...as(role) });
     const addCategory = () =>
-      t.payload.create({ collection: 'gameCategories', data: { name: `Cat ${role}` }, ...as(role) });
+      t.payload.create({
+        collection: 'gameCategories',
+        data: { name: `Cat ${role}` },
+        ...as(role),
+      });
 
     expect([await allowed(editGame), await allowed(addCategory)]).toEqual([expected, expected]);
   });
@@ -99,7 +103,7 @@ describe('loan history', () => {
 });
 
 describe('members', () => {
-  it('a passe-partout can open their own account but not anyone else\'s', async () => {
+  it("a passe-partout can open their own account but not anyone else's", async () => {
     const open = (id: number) => () =>
       t.payload.findByID({ collection: 'users', id, ...as('passePartout') });
 

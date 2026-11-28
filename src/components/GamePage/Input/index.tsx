@@ -5,12 +5,7 @@ interface InputProps {
   className?: string;
 }
 
-const Input: React.FC<InputProps> = ({
-  value,
-  onChange,
-  placeholder,
-  className,
-}) => {
+const Input: React.FC<InputProps> = ({ value, onChange, placeholder, className }) => {
   return (
     <input
       type='text'
