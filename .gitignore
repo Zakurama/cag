@@ -47,3 +47,6 @@ src/migrations
 
 # APM dependencies (deployed primitives in .claude/, .github/, .agents/ are committed)
 apm_modules/
+
+# Next.js docs pulled for AI agents (npm run agents:next-docs)
+.next-docs/
