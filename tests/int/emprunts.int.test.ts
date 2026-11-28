@@ -109,3 +109,38 @@ describe('borrowing games', () => {
     ).rejects.toMatchObject({ name: 'ValidationError' });
   });
 });
+
+describe('returning a borrow', () => {
+  const returnBorrow = (id: number) =>
+    t.payload.delete({ collection: 'emprunts', id, user: member });
+
+  it('frees every game of the borrow', async () => {
+    const carcassonne = await createGame('Carcassonne', 1);
+    const takenoko = await createGame('Takenoko', 2);
+    const emprunt = await borrow([carcassonne, takenoko]);
+
+    await returnBorrow(emprunt.id);
+
+    expect([await availability(carcassonne), await availability(takenoko)]).toEqual([1, 2]);
+  });
+
+  it('archives the borrow in the history', async () => {
+    const quarto = await createGame('Quarto', 1);
+    const emprunt = await t.payload.create({
+      collection: 'emprunts',
+      data: { games: [quarto.id], borrowerName: 'Bob', dateRetour: inDays(3) },
+      user: member,
+    });
+
+    await returnBorrow(emprunt.id);
+
+    const history = await t.payload.find({
+      collection: 'historiqueEmprunt',
+      where: { borrowerName: { equals: 'Bob' } },
+      depth: 0,
+    });
+    expect(history.docs).toEqual([
+      expect.objectContaining({ games: [quarto.id], dateRetour: emprunt.dateRetour, createdBy: member.id }),
+    ]);
+  });
+});
