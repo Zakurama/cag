@@ -160,6 +160,16 @@ Anything written between step 7 and the rollback is lost.
   bookmarks. The column and sort preferences of these admin lists go back to their defaults.
 - Accounts, roles and sessions are unchanged: nobody needs to sign in again.
 
+## Release notes: Payload 3.94 and Next.js 16 (`20261128_150111_payload_3_94`)
+
+- Payload's own tables change: a new `payload_kv` table, a new `users.reset_password_requested_at`
+  column, and the document-locks table loses its column for jobs (jobs can no longer be locked).
+  No application data changes.
+- If production hasn't received the English-names release yet, step 5 runs both migrations in
+  order, in one go.
+- The image now runs Node.js 24 on Debian 13. Payload 3.94 needs Node.js 24.22.3 or newer,
+  which the `node:24` image provides.
+
 ## Creating a new migration (developers)
 
 After changing a collection's fields:

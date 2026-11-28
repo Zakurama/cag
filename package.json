@@ -13,7 +13,6 @@
     "lint": "eslint .",
     "payload": "cross-env NODE_OPTIONS=--no-deprecation payload",
     "start": "cross-env NODE_OPTIONS=--no-deprecation next start",
-    "agents:next-docs": "npx @next/codemod@16.4.6 agents-md --version 16.4.6 --output AGENTS.md",
     "test": "vitest run",
     "test:unit": "vitest run --project unit",
     "test:int": "vitest run --project int",

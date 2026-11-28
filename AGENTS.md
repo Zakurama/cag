@@ -10,8 +10,8 @@ It presents the association, lists the game catalogue with live availability, an
 of the association record game loans from the Payload admin panel, with reminder
 emails before and after the return date.
 
-- **Framework:** Next.js 15.3 App Router + React 19, **about to be upgraded to Next 16**.
-  Write code that is valid on 16 (see the docs index below).
+- **Framework:** Next.js 16 App Router + React 19.3, Turbopack (see the Next.js block at the
+  end of this file)
 - **CMS / backend:** Payload CMS 3.58, mounted inside the Next app (`/admin`, `/api`)
 - **Database:** SQLite (`@payloadcms/db-sqlite`, file set by `DATABASE_URI`)
 - **Styling:** Tailwind CSS 4, class-based dark mode
@@ -19,6 +19,7 @@ emails before and after the return date.
 - **Tests:** Vitest + Testing Library (jsdom), Payload integration tests on in-memory SQLite
 - **Deploy:** Docker image (`output: 'standalone'`) published to GHCR on push to `main`
 - **Formatting:** Prettier, shared config in `.prettierrc.json`
+- **Runtime:** Node.js `^24.22.3` (or `^22.23.5`), the minimum Payload 3.94 requires
 - **Package manager:** npm (`package-lock.json`, `.npmrc` sets `legacy-peer-deps`)
 - **Language:** everything in the code is **English**: identifiers, slugs, fields, comments,
   docs. Everything shown to people (pages, admin labels, emails, error messages) is
@@ -52,7 +53,7 @@ scripts/seed/           `npm run seed`: edge-case games and loans for a local da
 2. **Read the relevant standard before editing.** Rules live only in these files. Path-scoped
    agent instructions point to them automatically, but read them yourself as well:
    - [docs/standards/nextjs.md](docs/standards/nextjs.md): routes, server/client
-     boundaries, metadata, Next 16 readiness
+     boundaries, metadata, Next 16 conventions
    - [docs/standards/payload.md](docs/standards/payload.md): collections, access control,
      hooks, stock invariant, jobs, type generation
    - [docs/standards/components.md](docs/standards/components.md): component structure,
@@ -60,8 +61,7 @@ scripts/seed/           `npm run seed`: edge-case games and loans for a local da
    - [docs/standards/testing.md](docs/standards/testing.md): Vitest projects, test-first,
      public seams, what may be mocked
 3. **Use the version-matched Next.js docs, not memory.** Next 16 changed many APIs. Before
-   writing Next.js code, look the topic up in the docs index below. If `.next-docs/` is missing,
-   run `npm run agents:next-docs`.
+   writing Next.js code, look the topic up in `node_modules/next/dist/docs/`.
 4. **After every change**, run `npm run format`, `npx tsc --noEmit`, `npm run lint` and
    `npm test`, then fix what they report and re-run until type-check and tests pass and lint
    shows **no errors and no new warnings** in the files you touched. The existing warning in
@@ -91,7 +91,7 @@ deployed to `.claude/skills/` (Claude Code) and `.agents/skills/` (Copilot and o
 | `react-best-practices`                                  | React performance: waterfalls, bundle size, re-renders                        |
 | `next-dev-loop`                                         | verifying a change in the running dev server                                  |
 | `next-bundle-optimizer`                                 | slow first load, oversized client bundles                                     |
-| `next-cache-components-*`, `next-partial-prefetching-*` | adopting Next 16 Cache Components / Partial Prefetching (after the upgrade)   |
+| `next-cache-components-*`, `next-partial-prefetching-*` | adopting Next 16 Cache Components / Partial Prefetching                       |
 | `payload`                                               | collections, fields, hooks, access control, Local API                         |
 
 ### Managing agent configuration
@@ -105,21 +105,30 @@ deployed to `.claude/skills/` (Claude Code) and `.agents/skills/` (Copilot and o
 
 ## Common commands
 
-| Task                          | Command                                   |
-| ----------------------------- | ----------------------------------------- |
-| Dev server                    | `npm run dev`                             |
-| Dev server, clean cache       | `npm run devsafe`                         |
-| Production build              | `npm run build`                           |
-| Type-check                    | `npx tsc --noEmit`                        |
-| Lint                          | `npm run lint`                            |
-| Format / check formatting     | `npm run format` / `npm run format:check` |
-| All tests                     | `npm test`                                |
-| Unit / integration tests      | `npm run test:unit` / `npm run test:int`  |
-| Tests in watch mode           | `npm run test:watch`                      |
-| Seed local edge-case data     | `npm run seed` / `npm run seed:reset`     |
-| Regenerate Payload types      | `npm run generate:types`                  |
-| Regenerate admin import map   | `npm run generate:importmap`              |
-| Fetch Next.js docs for agents | `npm run agents:next-docs`                |
-| Deploy agent skills           | `apm install`                             |
+| Task                        | Command                                   |
+| --------------------------- | ----------------------------------------- |
+| Dev server                  | `npm run dev`                             |
+| Dev server, clean cache     | `npm run devsafe`                         |
+| Production build            | `npm run build`                           |
+| Type-check                  | `npx tsc --noEmit`                        |
+| Lint                        | `npm run lint`                            |
+| Format / check formatting   | `npm run format` / `npm run format:check` |
+| All tests                   | `npm test`                                |
+| Unit / integration tests    | `npm run test:unit` / `npm run test:int`  |
+| Tests in watch mode         | `npm run test:watch`                      |
+| Seed local edge-case data   | `npm run seed` / `npm run seed:reset`     |
+| Regenerate Payload types    | `npm run generate:types`                  |
+| Regenerate admin import map | `npm run generate:importmap`              |
+| Deploy agent skills         | `apm install`                             |
 
 Local setup (env vars, SMTP) is described in [README.md](README.md).
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->

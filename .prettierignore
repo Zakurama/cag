@@ -13,6 +13,5 @@ apm.lock.yaml
 # Lockfile, build output and local data
 package-lock.json
 .next/
-.next-docs/
 .migrations-legacy/
 *.db

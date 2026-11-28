@@ -14,6 +14,8 @@ To spin up this project locally, follow these steps:
 
 ### Development
 
+You need Node.js 24.22.3 or newer (Payload's minimum), with npm.
+
 1. First clone the repo if you have not done so already
 2. `cd cag && cp .env.example .env` to copy the example environment variables. For the `PAYLOAD_SECRET` copy the output of `openssl rand -hex 16 | cut -c1-24`. Also add relevant values for `SMTP_HOST` and `SMTP_PORT`. If your production and development environment need different environment variables, create a `.env.local` for development only variables.
 3. Set up a local smtp server (for example [fake-smtp-server](https://github.com/gessnerfl/fake-smtp-server)) and modify local environment variables according. You can activate SMTP authentication by uncommenting auth related properties in `src/payload.config.ts` and by adding the relevant environment variables

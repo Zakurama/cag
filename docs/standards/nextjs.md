@@ -1,14 +1,14 @@
 # Next.js standards
 
-The app runs **Next.js 15.3** today and is about to be upgraded to **Next.js 16**. Write new code
-the Next 16 way wherever it also works on 15, so the upgrade stays mechanical.
+The app runs **Next.js 16** (App Router, React 19.3, Turbopack for dev and build).
 
 Generic framework rules come from upstream and are not repeated here:
 
 - the `next-best-practices` skill (file conventions, RSC boundaries, async APIs, metadata,
   error handling, route handlers, image/font, bundling, self-hosting);
-- the version-matched Next.js docs indexed in `AGENTS.md` (`.next-docs/`, fetched with
-  `npm run agents:next-docs`). **Prefer them over training data**: Next 16 changed APIs.
+- the version-matched Next.js docs bundled in `node_modules/next/dist/docs/` (pointed to by
+  the block `next dev` maintains in `AGENTS.md`). **Prefer them over training data**: Next 16
+  changed APIs.
 
 This file only records what is specific to this repository.
 
@@ -29,10 +29,12 @@ This file only records what is specific to this repository.
 - Push `'use client'` down to the smallest interactive leaf (search input, sort state, theme
   toggle, burger menu). A client component receives already-loaded, serialisable data as props.
 - Request APIs are async: `await cookies()`, `await headers()`, `await params`,
-  `await searchParams`. Never use the synchronous form (removed in Next 16).
-- Pages that read live stock (`/games`) opt out of static rendering. Keep the intent explicit
-  and revisit it during the Next 16 upgrade (Cache Components, see the
-  `next-cache-components-adoption` skill) rather than silently removing it.
+  `await searchParams`. The synchronous forms no longer exist.
+- Pages that read live stock (`/games`) opt out of static rendering. Keep the intent explicit;
+  moving to Cache Components (`next-cache-components-adoption` skill) is a separate decision.
+- No `setState` directly in an effect (the React hooks lint rule enforces it): derive values
+  while rendering, reset state while rendering when a value changes, and read browser state
+  through `useSyncExternalStore` (see `Header` and `ThemeToggle`).
 
 ## Metadata and SEO
 
@@ -41,15 +43,14 @@ This file only records what is specific to this repository.
 - Static assets live in `public/`. Use `next/image` for images, with explicit `width`/`height`
   or `fill` plus a sized parent, and a meaningful French `alt`.
 
-## Next 16 readiness
+## Next 16 conventions
 
-When writing or touching code, avoid what Next 16 removes or renames:
-
-- `middleware.ts` becomes `proxy.ts`: add any new request interception as `proxy.ts`
-  once on 16. There is none today.
-- No `next lint`: the `lint` script moves to the ESLint CLI during the upgrade.
-- No deprecated `next/image` props (`objectFit`, `layout`, ...): use `className`/`style`.
-- Run `npx @next/codemod@latest upgrade` for the upgrade itself.
+- Request interception goes in `proxy.ts` (formerly `middleware.ts`). There is none today.
+- Lint runs the ESLint CLI (`npm run lint`, flat config in `eslint.config.mjs`); `next lint`
+  no longer exists.
+- No legacy `next/image` props (`objectFit`, `layout`...): use classes (`object-cover`).
+- For the next major, start from the upgrade guide in
+  `node_modules/next/dist/docs/01-app/02-guides/upgrading/`.
 
 ## Build and deploy
 
