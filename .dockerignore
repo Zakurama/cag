@@ -5,3 +5,6 @@ Dockerfile
 .dockerignore
 .git
 .gitignore
+
+# Local databases never go into the image: production mounts its own
+*.db

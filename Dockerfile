@@ -1,7 +1,8 @@
 # To use this Dockerfile, you have to set `output: 'standalone'` in your next.config.mjs file.
 # From https://github.com/vercel/next.js/blob/canary/examples/with-docker/Dockerfile
 
-FROM node:24-bullseye-slim AS base
+# Debian 13 (trixie): bullseye's long-term support ended in August 2026
+FROM node:24-trixie-slim AS base
 
 # Install dependencies only when needed
 FROM base AS deps
