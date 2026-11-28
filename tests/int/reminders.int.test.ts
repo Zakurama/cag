@@ -86,3 +86,22 @@ describe('borrow reminders', () => {
     });
   });
 });
+
+describe('returning a borrow', () => {
+  it('cancels its pending reminders', async () => {
+    const emprunt = await borrow('Eve', 'eve@example.com');
+
+    await t.payload.delete({ collection: 'emprunts', id: emprunt.id, user: member });
+
+    expect(await pendingReminders('Eve')).toEqual([]);
+  });
+
+  it("keeps other borrows' reminders", async () => {
+    await borrow('Fanny', 'fanny@example.com');
+    const returned = await borrow('Gus', 'gus@example.com');
+
+    await t.payload.delete({ collection: 'emprunts', id: returned.id, user: member });
+
+    expect(await pendingReminders('Fanny')).toHaveLength(2);
+  });
+});

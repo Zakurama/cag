@@ -57,7 +57,9 @@ export const Emprunts: CollectionConfig = {
       name: 'jobIds',
       type: 'number',
       label: "IDs des jobs d'envoi de mails (interne)",
-      hidden: true,
+      // Hidden from the admin UI only: `hidden: true` would also strip it from the documents
+      // the hooks receive, and the reminders could no longer be cancelled.
+      admin: { hidden: true },
       hasMany: true,
     },
     {
@@ -195,12 +197,11 @@ export const Emprunts: CollectionConfig = {
             data: doc,
           }),
 
-          // Cancel any pending jobs related to this emprunt
-          req.payload.jobs.cancel({
-            where: {
-              id: { in: doc.jobIds },
-            },
-          }),
+          // Cancel the pending reminders of this emprunt (and only those: an empty `in`
+          // filter would match every job)
+          doc.jobIds?.length
+            ? req.payload.jobs.cancel({ where: { id: { in: doc.jobIds } } })
+            : undefined,
 
           // Mark the games as returned when the emprunt is deleted
           games.map((game) => returnGame(game, req)),
