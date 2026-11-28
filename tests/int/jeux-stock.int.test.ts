@@ -41,4 +41,20 @@ describe('game stock', () => {
 
     expect(updated.nbGamesAvailable).toBe(5);
   });
+
+  it('refuses to remove copies that are currently borrowed', async () => {
+    const member = await t.createUser('passePartout');
+    const game = await createGame(2);
+    for (const borrowerName of ['Alice', 'Bob']) {
+      await t.payload.create({
+        collection: 'emprunts',
+        data: { games: [game.id], borrowerName, dateRetour: '2099-01-01T00:00:00.000Z' },
+        user: member,
+      });
+    }
+
+    await expect(
+      t.payload.update({ collection: 'jeux', id: game.id, data: { nbGames: 1 } }),
+    ).rejects.toThrow('Le nombre de jeux disponibles ne peut pas être négatif.');
+  });
 });
