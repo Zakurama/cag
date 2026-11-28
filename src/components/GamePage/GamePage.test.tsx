@@ -139,4 +139,28 @@ describe('sorting the catalogue', () => {
 
     expect(listedGames()).toEqual(['Bang', 'Azul', 'Catan']);
   });
+
+  it.each([
+    ['Catégories', 'croissant', ['Azul', 'Bang', 'Carcassonne']],
+    ['Catégories', 'décroissant', ['Carcassonne', 'Bang', 'Azul']],
+    ['Joueurs', 'croissant', ['Azul', 'Bang', 'Carcassonne']],
+    ['Joueurs', 'décroissant', ['Bang', 'Azul', 'Carcassonne']],
+  ] as const)('sorts by %s in %s order', async (column, order, expected) => {
+    render(
+      <GamePageRender
+        games={[
+          // Bang: Ambiance, 4-7 players
+          aGame({ name: 'Bang', categorie: [aCategory('Ambiance')], nbMinPlayers: 4, nbMaxPlayers: 7 }),
+          // Carcassonne: Placement, players unknown
+          aGame({ name: 'Carcassonne', categorie: [aCategory('Placement')] }),
+          // Azul: Abstrait, 2-4 players
+          aGame({ name: 'Azul', categorie: [aCategory('Abstrait')], nbMinPlayers: 2, nbMaxPlayers: 4 }),
+        ]}
+      />,
+    );
+
+    await sortBy(column, order);
+
+    expect(listedGames()).toEqual(expected);
+  });
 });

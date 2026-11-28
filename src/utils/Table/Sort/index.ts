@@ -44,18 +44,16 @@ export class CategoryColumn implements SortState {
     this.direction = direction;
   }
 
-  // compare based on first category name alphabetically
+  // compare the alphabetically sorted, comma-joined category names
   compare(a: Jeux, b: Jeux) {
-    const catA = b.categorie
-      .filter((c) => typeof c === 'object')
-      .map((c) => c.name)
-      .sort((a, b) => a.localeCompare(b))
-      .join(', ');
-    const catB = a.categorie
-      .filter((c) => typeof c === 'object')
-      .map((c) => c.name)
-      .sort((a, b) => a.localeCompare(b))
-      .join(', ');
+    const categories = (game: Jeux) =>
+      game.categorie
+        .filter((c) => typeof c === 'object')
+        .map((c) => c.name)
+        .sort((x, y) => x.localeCompare(y))
+        .join(', ');
+    const catA = categories(a);
+    const catB = categories(b);
 
     return this.direction === 'asc'
       ? catA.localeCompare(catB)
@@ -94,23 +92,21 @@ export class PlayersColumn implements SortState {
     this.direction = direction;
   }
 
+  // Like durations: ascending by minimum players, descending by maximum players
   compare(a: Jeux, b: Jeux) {
-    const valA =
+    const players = (game: Jeux) =>
       this.direction === 'asc'
-        ? (a.nbMaxPlayers ?? a.nbMinPlayers)
-        : (a.nbMinPlayers ?? a.nbMaxPlayers);
+        ? (game.nbMinPlayers ?? game.nbMaxPlayers)
+        : (game.nbMaxPlayers ?? game.nbMinPlayers);
+    const valA = players(a);
+    const valB = players(b);
 
-    const valB =
-      this.direction === 'asc'
-        ? (b.nbMaxPlayers ?? b.nbMinPlayers)
-        : (b.nbMinPlayers ?? b.nbMaxPlayers);
-
-    // If both are still null, they go to bottom
+    // Unknown player counts go to the bottom
     if (valA == null && valB == null) return 0;
     if (valA == null) return 1;
     if (valB == null) return -1;
 
-    return this.direction === 'desc' ? valA - valB : valB - valA;
+    return this.direction === 'asc' ? valA - valB : valB - valA;
   }
 }
 
