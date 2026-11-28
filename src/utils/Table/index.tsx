@@ -75,7 +75,7 @@ export function getGameTimeFormatFromGame(game: Jeux): string {
   if (minHours === 0 && maxHours === 0)
     return `${minMinutes}-${maxMinutes} min`;
   else if (minHours === 0) {
-    return `${minMinutes}min-${maxHours}h${minMinutes === 0 ? '' : minMinutes}`;
+    return `${minMinutes}min-${maxHours}h${maxMinutes === 0 ? '' : maxMinutes}`;
   }
 
   return `${minHours}h${minMinutes === 0 ? '' : minMinutes}-${maxHours}h${maxMinutes === 0 ? '' : maxMinutes}`;

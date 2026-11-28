@@ -26,6 +26,9 @@
       "@/*": [
         "./src/*"
       ],
+      "@tests/*": [
+        "./tests/*"
+      ],
       "@payload-config": [
         "./src/payload.config.ts"
       ]
