@@ -25,6 +25,9 @@ dependencies:
     - vercel/next.js/skills/next-partial-prefetching-optimizer#v16.4.6
     # Vercel's React + Next.js performance rules (waterfalls, bundle size, RSC, re-renders)
     - vercel-labs/agent-skills/skills/react-best-practices#5a37a6329fbad3666c3207392a6a7c0110e92efb
+    # Official Payload skill. It first shipped after 3.58 (the version we run); pinned to the last
+    # commit before the breaking Local API change (overrideAccess default -> false, #17869).
+    - payloadcms/payload/packages/payload/skills/payload#82bccd1d37b5eb6eb359aa6537a80ef1dae7e727
   mcp: []
 # This repo's own agent primitives live in ./.apm and are discovered automatically:
 # apm treats the project root as a local package.

@@ -97,6 +97,68 @@ dependencies:
     .claude/skills/grilling/SKILL.md: sha256:a146842ed93ca43d833550fa9adf02e58cb63c83fea9d4b4522995b82242d4e2
     .claude/skills/grilling/agents/openai.yaml: sha256:1411d7df7d99b7e621a1ff8283c8133cc2464be63d064e52d8ce169c6800ee9b
   content_hash: sha256:823f08ad33368a9626991e6782f7ae14b958e39ef8503f6bdb3b98a58d237a58
+- repo_url: payloadcms/payload
+  name: payload
+  host: github.com
+  resolved_commit: 82bccd1d37b5eb6eb359aa6537a80ef1dae7e727
+  resolved_ref: 82bccd1d37b5eb6eb359aa6537a80ef1dae7e727
+  version: unknown
+  virtual_path: packages/payload/skills/payload
+  is_virtual: true
+  package_type: claude_skill
+  deployed_files:
+  - .agents/skills/payload
+  - .agents/skills/payload/SKILL.md
+  - .agents/skills/payload/reference/ACCESS-CONTROL-ADVANCED.md
+  - .agents/skills/payload/reference/ACCESS-CONTROL.md
+  - .agents/skills/payload/reference/ADAPTERS.md
+  - .agents/skills/payload/reference/ADVANCED.md
+  - .agents/skills/payload/reference/COLLECTIONS.md
+  - .agents/skills/payload/reference/ENDPOINTS.md
+  - .agents/skills/payload/reference/FIELD-TYPE-GUARDS.md
+  - .agents/skills/payload/reference/FIELDS.md
+  - .agents/skills/payload/reference/HOOKS.md
+  - .agents/skills/payload/reference/PLUGIN-DEVELOPMENT.md
+  - .agents/skills/payload/reference/QUERIES.md
+  - .claude/skills/payload
+  - .claude/skills/payload/SKILL.md
+  - .claude/skills/payload/reference/ACCESS-CONTROL-ADVANCED.md
+  - .claude/skills/payload/reference/ACCESS-CONTROL.md
+  - .claude/skills/payload/reference/ADAPTERS.md
+  - .claude/skills/payload/reference/ADVANCED.md
+  - .claude/skills/payload/reference/COLLECTIONS.md
+  - .claude/skills/payload/reference/ENDPOINTS.md
+  - .claude/skills/payload/reference/FIELD-TYPE-GUARDS.md
+  - .claude/skills/payload/reference/FIELDS.md
+  - .claude/skills/payload/reference/HOOKS.md
+  - .claude/skills/payload/reference/PLUGIN-DEVELOPMENT.md
+  - .claude/skills/payload/reference/QUERIES.md
+  deployed_file_hashes:
+    .agents/skills/payload/SKILL.md: sha256:9cc34a3b223c54ada4320f67f173ab47c04633fecbd1e371c23ead4b713a7ff3
+    .agents/skills/payload/reference/ACCESS-CONTROL-ADVANCED.md: sha256:d9f8d8dea33afe17cfb060ee2b61bb28917ad366fad0184b8c22013fb37d6609
+    .agents/skills/payload/reference/ACCESS-CONTROL.md: sha256:b2450eae4441a156177215366e9fc49c31966f9d06c7ec8cafd67883f553fbdb
+    .agents/skills/payload/reference/ADAPTERS.md: sha256:e703693930871773b86607546245ad3ea1f174fdb2e4345a405fa615630d378f
+    .agents/skills/payload/reference/ADVANCED.md: sha256:1d05880d9bb88686630aef9489a5d84411ae0aedbbec0d525e68fd66672659e3
+    .agents/skills/payload/reference/COLLECTIONS.md: sha256:33e3d35df5ce2c2ac9f04707123ce58b78a10f7c2f037d890b147dbdb16775cb
+    .agents/skills/payload/reference/ENDPOINTS.md: sha256:126c5bc1d99e794720c21b38b748b85d118a9b6c13fbf7913df7f90ae310f874
+    .agents/skills/payload/reference/FIELD-TYPE-GUARDS.md: sha256:cb8a4eecb78a0cb5eb151345ff8079f33b05a5bb9ce4f182c598416e3bab3951
+    .agents/skills/payload/reference/FIELDS.md: sha256:b2f4c5a909aaf4ed2da86fc451d9b9cef60a1fcf8280bb1a4d2e739eb52cb976
+    .agents/skills/payload/reference/HOOKS.md: sha256:c77dddf075e571818b87e1bd4056c634aae4fbf19bec36624dd11afd91aca6ef
+    .agents/skills/payload/reference/PLUGIN-DEVELOPMENT.md: sha256:cfd8360430e0216328cf07d57fc7722b2a69a257254d9396fc4fd0842342134b
+    .agents/skills/payload/reference/QUERIES.md: sha256:468ca0bb663f3a818ad50072906feafb6b4ee665b4565d93494a89bfe0906ed0
+    .claude/skills/payload/SKILL.md: sha256:9cc34a3b223c54ada4320f67f173ab47c04633fecbd1e371c23ead4b713a7ff3
+    .claude/skills/payload/reference/ACCESS-CONTROL-ADVANCED.md: sha256:d9f8d8dea33afe17cfb060ee2b61bb28917ad366fad0184b8c22013fb37d6609
+    .claude/skills/payload/reference/ACCESS-CONTROL.md: sha256:b2450eae4441a156177215366e9fc49c31966f9d06c7ec8cafd67883f553fbdb
+    .claude/skills/payload/reference/ADAPTERS.md: sha256:e703693930871773b86607546245ad3ea1f174fdb2e4345a405fa615630d378f
+    .claude/skills/payload/reference/ADVANCED.md: sha256:1d05880d9bb88686630aef9489a5d84411ae0aedbbec0d525e68fd66672659e3
+    .claude/skills/payload/reference/COLLECTIONS.md: sha256:33e3d35df5ce2c2ac9f04707123ce58b78a10f7c2f037d890b147dbdb16775cb
+    .claude/skills/payload/reference/ENDPOINTS.md: sha256:126c5bc1d99e794720c21b38b748b85d118a9b6c13fbf7913df7f90ae310f874
+    .claude/skills/payload/reference/FIELD-TYPE-GUARDS.md: sha256:cb8a4eecb78a0cb5eb151345ff8079f33b05a5bb9ce4f182c598416e3bab3951
+    .claude/skills/payload/reference/FIELDS.md: sha256:b2f4c5a909aaf4ed2da86fc451d9b9cef60a1fcf8280bb1a4d2e739eb52cb976
+    .claude/skills/payload/reference/HOOKS.md: sha256:c77dddf075e571818b87e1bd4056c634aae4fbf19bec36624dd11afd91aca6ef
+    .claude/skills/payload/reference/PLUGIN-DEVELOPMENT.md: sha256:cfd8360430e0216328cf07d57fc7722b2a69a257254d9396fc4fd0842342134b
+    .claude/skills/payload/reference/QUERIES.md: sha256:468ca0bb663f3a818ad50072906feafb6b4ee665b4565d93494a89bfe0906ed0
+  content_hash: sha256:fa76f9cbc22773d9f90675767c020b3d70017fdcf50fe022f72e0087599535e6
 - repo_url: vercel-labs/agent-skills
   name: vercel-react-best-practices
   host: github.com
@@ -1171,6 +1233,123 @@ deployments:
   - vercel/next.js/skills/next-partial-prefetching-optimizer
   active_owner: vercel/next.js/skills/next-partial-prefetching-optimizer
   content_hash: sha256:031c73bb10e9fe1966b2eaaa546f421de9b0633dc29979cf43c2d2313b2ea775
+- kind: project-relative
+  target: claude
+  value: .claude/skills/payload
+  runtime: null
+  scope: project
+  owners:
+  - payloadcms/payload/packages/payload/skills/payload
+  active_owner: payloadcms/payload/packages/payload/skills/payload
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/payload/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - payloadcms/payload/packages/payload/skills/payload
+  active_owner: payloadcms/payload/packages/payload/skills/payload
+  content_hash: sha256:9cc34a3b223c54ada4320f67f173ab47c04633fecbd1e371c23ead4b713a7ff3
+- kind: project-relative
+  target: claude
+  value: .claude/skills/payload/reference/ACCESS-CONTROL-ADVANCED.md
+  runtime: null
+  scope: project
+  owners:
+  - payloadcms/payload/packages/payload/skills/payload
+  active_owner: payloadcms/payload/packages/payload/skills/payload
+  content_hash: sha256:d9f8d8dea33afe17cfb060ee2b61bb28917ad366fad0184b8c22013fb37d6609
+- kind: project-relative
+  target: claude
+  value: .claude/skills/payload/reference/ACCESS-CONTROL.md
+  runtime: null
+  scope: project
+  owners:
+  - payloadcms/payload/packages/payload/skills/payload
+  active_owner: payloadcms/payload/packages/payload/skills/payload
+  content_hash: sha256:b2450eae4441a156177215366e9fc49c31966f9d06c7ec8cafd67883f553fbdb
+- kind: project-relative
+  target: claude
+  value: .claude/skills/payload/reference/ADAPTERS.md
+  runtime: null
+  scope: project
+  owners:
+  - payloadcms/payload/packages/payload/skills/payload
+  active_owner: payloadcms/payload/packages/payload/skills/payload
+  content_hash: sha256:e703693930871773b86607546245ad3ea1f174fdb2e4345a405fa615630d378f
+- kind: project-relative
+  target: claude
+  value: .claude/skills/payload/reference/ADVANCED.md
+  runtime: null
+  scope: project
+  owners:
+  - payloadcms/payload/packages/payload/skills/payload
+  active_owner: payloadcms/payload/packages/payload/skills/payload
+  content_hash: sha256:1d05880d9bb88686630aef9489a5d84411ae0aedbbec0d525e68fd66672659e3
+- kind: project-relative
+  target: claude
+  value: .claude/skills/payload/reference/COLLECTIONS.md
+  runtime: null
+  scope: project
+  owners:
+  - payloadcms/payload/packages/payload/skills/payload
+  active_owner: payloadcms/payload/packages/payload/skills/payload
+  content_hash: sha256:33e3d35df5ce2c2ac9f04707123ce58b78a10f7c2f037d890b147dbdb16775cb
+- kind: project-relative
+  target: claude
+  value: .claude/skills/payload/reference/ENDPOINTS.md
+  runtime: null
+  scope: project
+  owners:
+  - payloadcms/payload/packages/payload/skills/payload
+  active_owner: payloadcms/payload/packages/payload/skills/payload
+  content_hash: sha256:126c5bc1d99e794720c21b38b748b85d118a9b6c13fbf7913df7f90ae310f874
+- kind: project-relative
+  target: claude
+  value: .claude/skills/payload/reference/FIELD-TYPE-GUARDS.md
+  runtime: null
+  scope: project
+  owners:
+  - payloadcms/payload/packages/payload/skills/payload
+  active_owner: payloadcms/payload/packages/payload/skills/payload
+  content_hash: sha256:cb8a4eecb78a0cb5eb151345ff8079f33b05a5bb9ce4f182c598416e3bab3951
+- kind: project-relative
+  target: claude
+  value: .claude/skills/payload/reference/FIELDS.md
+  runtime: null
+  scope: project
+  owners:
+  - payloadcms/payload/packages/payload/skills/payload
+  active_owner: payloadcms/payload/packages/payload/skills/payload
+  content_hash: sha256:b2f4c5a909aaf4ed2da86fc451d9b9cef60a1fcf8280bb1a4d2e739eb52cb976
+- kind: project-relative
+  target: claude
+  value: .claude/skills/payload/reference/HOOKS.md
+  runtime: null
+  scope: project
+  owners:
+  - payloadcms/payload/packages/payload/skills/payload
+  active_owner: payloadcms/payload/packages/payload/skills/payload
+  content_hash: sha256:c77dddf075e571818b87e1bd4056c634aae4fbf19bec36624dd11afd91aca6ef
+- kind: project-relative
+  target: claude
+  value: .claude/skills/payload/reference/PLUGIN-DEVELOPMENT.md
+  runtime: null
+  scope: project
+  owners:
+  - payloadcms/payload/packages/payload/skills/payload
+  active_owner: payloadcms/payload/packages/payload/skills/payload
+  content_hash: sha256:cfd8360430e0216328cf07d57fc7722b2a69a257254d9396fc4fd0842342134b
+- kind: project-relative
+  target: claude
+  value: .claude/skills/payload/reference/QUERIES.md
+  runtime: null
+  scope: project
+  owners:
+  - payloadcms/payload/packages/payload/skills/payload
+  active_owner: payloadcms/payload/packages/payload/skills/payload
+  content_hash: sha256:468ca0bb663f3a818ad50072906feafb6b4ee665b4565d93494a89bfe0906ed0
 - kind: project-relative
   target: claude
   value: .claude/skills/react-best-practices
@@ -2377,6 +2556,123 @@ deployments:
   - vercel/next.js/skills/next-partial-prefetching-optimizer
   active_owner: vercel/next.js/skills/next-partial-prefetching-optimizer
   content_hash: sha256:031c73bb10e9fe1966b2eaaa546f421de9b0633dc29979cf43c2d2313b2ea775
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/payload
+  runtime: null
+  scope: project
+  owners:
+  - payloadcms/payload/packages/payload/skills/payload
+  active_owner: payloadcms/payload/packages/payload/skills/payload
+  content_hash: null
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/payload/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - payloadcms/payload/packages/payload/skills/payload
+  active_owner: payloadcms/payload/packages/payload/skills/payload
+  content_hash: sha256:9cc34a3b223c54ada4320f67f173ab47c04633fecbd1e371c23ead4b713a7ff3
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/payload/reference/ACCESS-CONTROL-ADVANCED.md
+  runtime: null
+  scope: project
+  owners:
+  - payloadcms/payload/packages/payload/skills/payload
+  active_owner: payloadcms/payload/packages/payload/skills/payload
+  content_hash: sha256:d9f8d8dea33afe17cfb060ee2b61bb28917ad366fad0184b8c22013fb37d6609
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/payload/reference/ACCESS-CONTROL.md
+  runtime: null
+  scope: project
+  owners:
+  - payloadcms/payload/packages/payload/skills/payload
+  active_owner: payloadcms/payload/packages/payload/skills/payload
+  content_hash: sha256:b2450eae4441a156177215366e9fc49c31966f9d06c7ec8cafd67883f553fbdb
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/payload/reference/ADAPTERS.md
+  runtime: null
+  scope: project
+  owners:
+  - payloadcms/payload/packages/payload/skills/payload
+  active_owner: payloadcms/payload/packages/payload/skills/payload
+  content_hash: sha256:e703693930871773b86607546245ad3ea1f174fdb2e4345a405fa615630d378f
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/payload/reference/ADVANCED.md
+  runtime: null
+  scope: project
+  owners:
+  - payloadcms/payload/packages/payload/skills/payload
+  active_owner: payloadcms/payload/packages/payload/skills/payload
+  content_hash: sha256:1d05880d9bb88686630aef9489a5d84411ae0aedbbec0d525e68fd66672659e3
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/payload/reference/COLLECTIONS.md
+  runtime: null
+  scope: project
+  owners:
+  - payloadcms/payload/packages/payload/skills/payload
+  active_owner: payloadcms/payload/packages/payload/skills/payload
+  content_hash: sha256:33e3d35df5ce2c2ac9f04707123ce58b78a10f7c2f037d890b147dbdb16775cb
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/payload/reference/ENDPOINTS.md
+  runtime: null
+  scope: project
+  owners:
+  - payloadcms/payload/packages/payload/skills/payload
+  active_owner: payloadcms/payload/packages/payload/skills/payload
+  content_hash: sha256:126c5bc1d99e794720c21b38b748b85d118a9b6c13fbf7913df7f90ae310f874
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/payload/reference/FIELD-TYPE-GUARDS.md
+  runtime: null
+  scope: project
+  owners:
+  - payloadcms/payload/packages/payload/skills/payload
+  active_owner: payloadcms/payload/packages/payload/skills/payload
+  content_hash: sha256:cb8a4eecb78a0cb5eb151345ff8079f33b05a5bb9ce4f182c598416e3bab3951
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/payload/reference/FIELDS.md
+  runtime: null
+  scope: project
+  owners:
+  - payloadcms/payload/packages/payload/skills/payload
+  active_owner: payloadcms/payload/packages/payload/skills/payload
+  content_hash: sha256:b2f4c5a909aaf4ed2da86fc451d9b9cef60a1fcf8280bb1a4d2e739eb52cb976
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/payload/reference/HOOKS.md
+  runtime: null
+  scope: project
+  owners:
+  - payloadcms/payload/packages/payload/skills/payload
+  active_owner: payloadcms/payload/packages/payload/skills/payload
+  content_hash: sha256:c77dddf075e571818b87e1bd4056c634aae4fbf19bec36624dd11afd91aca6ef
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/payload/reference/PLUGIN-DEVELOPMENT.md
+  runtime: null
+  scope: project
+  owners:
+  - payloadcms/payload/packages/payload/skills/payload
+  active_owner: payloadcms/payload/packages/payload/skills/payload
+  content_hash: sha256:cfd8360430e0216328cf07d57fc7722b2a69a257254d9396fc4fd0842342134b
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/payload/reference/QUERIES.md
+  runtime: null
+  scope: project
+  owners:
+  - payloadcms/payload/packages/payload/skills/payload
+  active_owner: payloadcms/payload/packages/payload/skills/payload
+  content_hash: sha256:468ca0bb663f3a818ad50072906feafb6b4ee665b4565d93494a89bfe0906ed0
 - kind: project-relative
   target: copilot
   value: .agents/skills/react-best-practices
