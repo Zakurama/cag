@@ -27,10 +27,19 @@ export const Emprunts: CollectionConfig = {
       required: true,
       hasMany: true,
       label: 'Jeu',
-      filterOptions: {
-        nbGamesAvailable: {
-          greater_than: 0,
-        },
+      // A game can be picked when a copy is free, or when this borrow already holds it
+      // (otherwise a borrow could never be edited once it took the last copy).
+      filterOptions: async ({ id, req }) => {
+        const available = { nbGamesAvailable: { greater_than: 0 } };
+        if (!id) return available;
+
+        const current = await req.payload.findByID({
+          collection: 'emprunts',
+          id,
+          depth: 0,
+          req,
+        });
+        return { or: [available, { id: { in: current.games } }] };
       },
     },
     {

@@ -76,4 +76,36 @@ describe('borrowing games', () => {
     expect([await availability(azul), await availability(splendor)]).toEqual([1, 0]);
   });
 
+
+  it('can extend the return date of a borrow whose games have no copy left', async () => {
+    const patchwork = await createGame('Patchwork', 1);
+    const emprunt = await borrow([patchwork]);
+    const newReturnDate = inDays(14);
+
+    const extended = await t.payload.update({
+      collection: 'emprunts',
+      id: emprunt.id,
+      data: { dateRetour: newReturnDate },
+      user: member,
+    });
+
+    expect(extended.dateRetour).toBe(newReturnDate);
+    expect(await availability(patchwork)).toBe(0);
+  });
+
+  it('still refuses adding a game with no copy left while editing a borrow', async () => {
+    const hanabi = await createGame('Hanabi', 1);
+    const kingdomino = await createGame('Kingdomino', 1);
+    const emprunt = await borrow([hanabi]);
+    await borrow([kingdomino]);
+
+    await expect(
+      t.payload.update({
+        collection: 'emprunts',
+        id: emprunt.id,
+        data: { games: [hanabi.id, kingdomino.id] },
+        user: member,
+      }),
+    ).rejects.toMatchObject({ name: 'ValidationError' });
+  });
 });
