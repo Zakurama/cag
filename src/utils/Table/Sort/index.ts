@@ -1,29 +1,7 @@
-import { Game } from '@/payload-types';
+import type { Game } from '@/payload-types';
+import type { GameComparator, SortColumn, SortDirection } from './types';
 
-type SortDirection = 'asc' | 'desc' | null;
-export type Column =
-  | 'name'
-  | 'categories'
-  | 'duration'
-  | 'players'
-  | 'availability'
-  | 'deposit';
-
-export const indexToColumn: Record<number, Column> = {
-  0: 'name',
-  1: 'categories',
-  2: 'duration',
-  3: 'players',
-  4: 'availability',
-  5: 'deposit',
-};
-
-export interface SortState {
-  direction: SortDirection;
-  compare: (a: Game, b: Game) => number;
-}
-
-export class NameColumn implements SortState {
+export class NameColumn implements GameComparator {
   direction: SortDirection;
 
   constructor(direction: SortDirection) {
@@ -37,7 +15,7 @@ export class NameColumn implements SortState {
   }
 }
 
-export class CategoryColumn implements SortState {
+export class CategoryColumn implements GameComparator {
   direction: SortDirection;
 
   constructor(direction: SortDirection) {
@@ -61,7 +39,7 @@ export class CategoryColumn implements SortState {
   }
 }
 
-export class DurationColumn implements SortState {
+export class DurationColumn implements GameComparator {
   direction: SortDirection;
 
   constructor(direction: SortDirection) {
@@ -85,7 +63,7 @@ export class DurationColumn implements SortState {
   }
 }
 
-export class PlayersColumn implements SortState {
+export class PlayersColumn implements GameComparator {
   direction: SortDirection;
 
   constructor(direction: SortDirection) {
@@ -110,7 +88,7 @@ export class PlayersColumn implements SortState {
   }
 }
 
-export class AvailabilityColumn implements SortState {
+export class AvailabilityColumn implements GameComparator {
   direction: SortDirection;
 
   constructor(direction: SortDirection) {
@@ -124,7 +102,7 @@ export class AvailabilityColumn implements SortState {
   }
 }
 
-export class DepositColumn implements SortState {
+export class DepositColumn implements GameComparator {
   direction: SortDirection;
 
   constructor(direction: SortDirection) {
@@ -139,8 +117,8 @@ export class DepositColumn implements SortState {
   }
 }
 
-export class SortStateFactory {
-  static create(column: Column | null, direction: SortDirection): SortState {
+export class GameComparatorFactory {
+  static create(column: SortColumn, direction: SortDirection): GameComparator {
     switch (column) {
       case 'name':
         return new NameColumn(direction);
@@ -155,7 +133,7 @@ export class SortStateFactory {
       case 'deposit':
         return new DepositColumn(direction);
       default:
-        // Return a default SortState that doesn't change order
+        // Unknown column: keep the original order
         return {
           direction: direction,
           compare: () => 0,

@@ -1,62 +1,37 @@
-// TableHeader.tsx
 import { TH, TR } from '@/utils/Table';
 import Content from './Content';
 import Icon from '@/utils/Icons';
-import { SortState } from '../index';
-import { Column, indexToColumn } from '@/utils/Table/Sort';
+import type { SortColumn, SortDirection } from '@/utils/Table/Sort/types';
+import type { ActiveSort } from '../types';
+import { COLUMNS } from './constants';
 
 interface TableHeaderProps {
-  sortState: SortState;
-  onReorder: (column: Column, direction: 'asc' | 'desc') => void;
+  activeSort: ActiveSort | null;
+  onReorder: (column: SortColumn, direction: SortDirection) => void;
 }
 
-const TableHeader: React.FC<TableHeaderProps> = ({ sortState, onReorder }) => {
-  const tableIconIds = [
-    'book',
-    'bookmark',
-    'clock',
-    'group',
-    'warehouse',
-    'euro',
-    'external-link',
-  ] as const;
-
-  const columnLabels = [
-    'Noms de jeux',
-    'Catégories',
-    'Durées',
-    'Joueurs',
-    'Disponibilités',
-    'Cautions',
-    'Règles',
-  ];
-
-  const isLastColumn = (index: number) => index === columnLabels.length - 1;
+const TableHeader: React.FC<TableHeaderProps> = ({ activeSort, onReorder }) => {
+  const isActive = (column: SortColumn, direction: SortDirection) =>
+    activeSort?.column === column && activeSort.direction === direction;
 
   return (
     <thead className='backdrop-blur-xs bg-black/10 dark:bg-white/10 shadow-sm'>
       <TR>
-        {columnLabels.map((label, index) => (
-          <TH key={index} ariaLabel={label}>
-            {isLastColumn(index) ? (
-              <div title={label}>
-                <Icon sprite='table' id={tableIconIds[index]} />
-              </div>
-            ) : (
+        {COLUMNS.map(({ label, icon, sortBy }) => (
+          <TH key={label} ariaLabel={label}>
+            {sortBy ? (
               <Content
-                icon={tableIconIds[index]}
-                isAscending={
-                  sortState.column === indexToColumn[index] &&
-                  sortState.direction === 'asc'
-                }
-                isDescending={
-                  sortState.column === indexToColumn[index] &&
-                  sortState.direction === 'desc'
-                }
-                onReorderAsc={() => onReorder(indexToColumn[index], 'asc')}
-                onReorderDesc={() => onReorder(indexToColumn[index], 'desc')}
+                icon={icon}
+                isAscending={isActive(sortBy, 'asc')}
+                isDescending={isActive(sortBy, 'desc')}
+                onReorderAsc={() => onReorder(sortBy, 'asc')}
+                onReorderDesc={() => onReorder(sortBy, 'desc')}
                 columnLabel={label}
               />
+            ) : (
+              <div title={label}>
+                <Icon sprite='table' id={icon} />
+              </div>
             )}
           </TH>
         ))}

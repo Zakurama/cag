@@ -2,58 +2,38 @@ import { Game } from '@/payload-types';
 import TableHeader from './TableHeader';
 import TableBody from './TableBody';
 import { useMemo, useState } from 'react';
-import { Column, SortStateFactory } from '@/utils/Table/Sort';
+import { GameComparatorFactory } from '@/utils/Table/Sort';
+import type { SortColumn, SortDirection } from '@/utils/Table/Sort/types';
+import type { ActiveSort } from './types';
 
 interface GamesRenderingProps {
   games: Game[];
 }
 
-type SortDirection = 'asc' | 'desc' | null;
-
-export interface SortState {
-  column: Column | null;
-  direction: SortDirection;
-}
-
 const GamesRendering: React.FC<GamesRenderingProps> = ({ games }) => {
-  const [sortState, setSortState] = useState<SortState>({
-    column: null,
-    direction: null,
-  });
+  const [activeSort, setActiveSort] = useState<ActiveSort | null>(null);
 
-  const handleReorder = (
-    columnIndex: Column,
-    direction: Exclude<SortDirection, null>,
-  ) => {
-    setSortState((prev) => {
-      // if the same column and same direction -> deactivate
-      if (prev.column === columnIndex && prev.direction === direction) {
-        return { column: null, direction: null };
+  const handleReorder = (column: SortColumn, direction: SortDirection) => {
+    setActiveSort((previous) => {
+      // Clicking the active sort again turns sorting off
+      if (previous?.column === column && previous.direction === direction) {
+        return null;
       }
-      return { column: columnIndex, direction };
+      return { column, direction };
     });
   };
 
   const sortedGames = useMemo(() => {
-    if (sortState.column === null || sortState.direction === null) return games;
+    if (!activeSort) return games;
 
-    const sorted = [...games];
-
-    sorted.sort((a, b) => {
-      const column = SortStateFactory.create(
-        sortState.column,
-        sortState.direction,
-      );
-      return column.compare(a, b);
-    });
-
-    return sorted;
-  }, [games, sortState]);
+    const comparator = GameComparatorFactory.create(activeSort.column, activeSort.direction);
+    return [...games].sort((a, b) => comparator.compare(a, b));
+  }, [games, activeSort]);
 
   return (
     <div className='w-full overflow-x-auto mb-4'>
       <table className='w-full rounded-lg overflow-hidden table-auto border-collapse game-table'>
-        <TableHeader sortState={sortState} onReorder={handleReorder} />
+        <TableHeader activeSort={activeSort} onReorder={handleReorder} />
         <TableBody games={sortedGames} />
       </table>
     </div>
