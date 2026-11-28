@@ -14,6 +14,11 @@ shows is missing, check `node_modules/payload` for the installed version.
 | `loans`              | Open loans: games, borrower and return date              | any logged-in user           |
 | `loanHistory`        | Read-only archive of returned loans                      | read: user, delete: bureau   |
 
+Collection files don't get `types.ts` / `constants.ts`. Instead, hardcoded values become named
+constants at the top of the file, or in the domain service's `constants.ts` when the hooks or
+the site use them too (`UNLIMITED_PLAYERS`, `AVAILABILITY_NOT_SET`). The name replaces the
+comment that used to explain the literal (`SESSION_DURATION_SECONDS`, not `60 * 60 * 12 // 12 hours`).
+
 Names in code are English and follow [GLOSSARY.md](../../GLOSSARY.md) (slugs, field names);
 `labels`/`label` shown in the admin are French. Use camelCase `name`s. The role values
 `bureau` and `passePartout` are domain names and stay French.

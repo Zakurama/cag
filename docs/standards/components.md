@@ -18,6 +18,30 @@ this repository's conventions.
   paths.
 - Type data with the generated Payload types (`Game`, `Loan`, ...) from `@/payload-types`.
 
+## Types and constants
+
+A component file renders; the values and shapes it works with live next to it:
+
+```
+GamesRendering/TableHeader/
+├── index.tsx       TableHeaderProps + the component
+├── types.ts        other types (CatalogueColumn)
+└── constants.ts    named values (COLUMNS)
+```
+
+- **Props stay in the component file**, as `interface <Component>Props` right above the
+  component: they are its signature. Every other type goes to `types.ts` in the same folder.
+- **No magic values in logic or markup**: lists, URLs, colours, durations, thresholds, cookie
+  names... get a named `SCREAMING_SNAKE_CASE` constant in `constants.ts` next to the code that
+  uses them. Prefer one list of objects (`COLUMNS`) over parallel arrays aligned by index.
+- **Shared values have one home**: used by several features, they go to a shared module
+  (`src/utils/<topic>/constants.ts`, e.g. `utils/theme`, `utils/time`, `utils/site`); domain
+  values to their service (`src/service/games/constants.ts`). Never copy a value.
+- French UI text written once in JSX (headings, labels, `aria-label`s) stays inline: it is
+  content, not configuration. Text or data used in several places becomes a constant.
+- Colours are Tailwind theme tokens in `styles.css` (`@theme`, e.g. `--color-brand`), used as
+  `bg-brand/20` or `var(--color-brand)`, never as hex values in classes.
+
 ## Components
 
 - Declare props as an `interface <Component>Props` and type the component with it.
@@ -33,8 +57,8 @@ this repository's conventions.
 - **Theming**: dark mode is class-based (`@custom-variant dark` on `.dark`). The theme is
   stored in the `theme` cookie, read on the server in the root layout and toggled by
   `Header/ThemeToggle`. Every new surface must look right in both themes (`dark:` variants).
-- Brand accent is orange `#ff7d00`, with `#f30000` for link hover. Reuse these, don't add new
-  accent colours.
+- Brand colours are the `@theme` tokens `brand` (orange `#ff7d00`) and `link-hover` (`#f30000`).
+  Reuse them, don't add new accent colours.
 - Layout is mobile-first. Check `md:` breakpoints, as the header and home rows have
   mobile-specific variants.
 
