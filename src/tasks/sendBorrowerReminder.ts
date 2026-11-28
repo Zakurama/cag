@@ -1,42 +1,22 @@
 import borrowerReminderEmail from '@/service/email/borrowerReminderEmail';
+import { REMINDER_EMAIL_SUBJECT } from '@/service/email/constants';
 import { TaskConfig, TaskHandler } from 'payload';
+import { REMINDER_INPUT_SCHEMA } from './constants';
 
-export const sendBorrowerReminder: TaskHandler<'sendBorrowerReminder'> = async ({
-  input,
-  req,
-}) => {
+export const sendBorrowerReminder: TaskHandler<'sendBorrowerReminder'> = async ({ input, req }) => {
   const { email, name, gamesName } = input;
 
   await req.payload.sendEmail({
     to: email,
-    subject: 'Emprunt Jeux de Société - Rappel',
+    subject: REMINDER_EMAIL_SUBJECT,
     html: borrowerReminderEmail(name, gamesName),
   });
 
-  return {
-    output: {},
-  };
+  return { output: {} };
 };
 
 export const sendBorrowerReminderTask: TaskConfig<'sendBorrowerReminder'> = {
   slug: 'sendBorrowerReminder',
-  inputSchema: [
-    {
-      type: 'text',
-      name: 'email',
-      required: true,
-    },
-    {
-      type: 'text',
-      name: 'name',
-      required: true,
-    },
-    {
-      type: 'text',
-      name: 'gamesName',
-      required: true,
-      hasMany: true,
-    },
-  ],
+  inputSchema: REMINDER_INPUT_SCHEMA,
   handler: sendBorrowerReminder,
 };

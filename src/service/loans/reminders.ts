@@ -1,7 +1,10 @@
 import type { Loan, Game } from '@/payload-types';
 import type { PayloadRequest } from 'payload';
-
-const REMINDER_HOUR = 9;
+import {
+  BORROWER_REMINDER_DAY_OFFSET,
+  MEMBER_REMINDER_DAY_OFFSET,
+  REMINDER_HOUR,
+} from './constants';
 
 const atReminderHour = (returnDate: Date, dayOffset: number) => {
   const date = new Date(returnDate);
@@ -25,7 +28,7 @@ export async function scheduleReminders(
   const input = { gamesName: games.map((g) => g.name), name: loan.borrowerName };
   const jobIds: number[] = [];
 
-  const borrowerReminder = atReminderHour(returnDate, -1);
+  const borrowerReminder = atReminderHour(returnDate, BORROWER_REMINDER_DAY_OFFSET);
   if (loan.borrowerEmail && borrowerReminder > now) {
     const job = await req.payload.jobs.queue({
       task: 'sendBorrowerReminder',
@@ -40,7 +43,7 @@ export async function scheduleReminders(
     const job = await req.payload.jobs.queue({
       task: 'sendMemberReminder',
       input: { ...input, email: req.user.email },
-      waitUntil: atReminderHour(returnDate, 1),
+      waitUntil: atReminderHour(returnDate, MEMBER_REMINDER_DAY_OFFSET),
       req,
     });
     jobIds.push(job.id);
