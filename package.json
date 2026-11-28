@@ -19,7 +19,9 @@
     "test:int": "vitest run --project int",
     "test:watch": "vitest",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "seed": "cross-env NODE_OPTIONS=--no-deprecation payload run scripts/seed/index.ts",
+    "seed:reset": "cross-env NODE_OPTIONS=--no-deprecation payload run scripts/seed/index.ts reset"
   },
   "dependencies": {
     "@payloadcms/db-sqlite": "3.58.0",
