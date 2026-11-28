@@ -23,6 +23,8 @@ dependencies:
     - vercel/next.js/skills/next-cache-components-optimizer#v16.4.6
     - vercel/next.js/skills/next-partial-prefetching-adoption#v16.4.6
     - vercel/next.js/skills/next-partial-prefetching-optimizer#v16.4.6
+    # Vercel's React + Next.js performance rules (waterfalls, bundle size, RSC, re-renders)
+    - vercel-labs/agent-skills/skills/react-best-practices#5a37a6329fbad3666c3207392a6a7c0110e92efb
   mcp: []
 # This repo's own agent primitives live in ./.apm and are discovered automatically:
 # apm treats the project root as a local package.
