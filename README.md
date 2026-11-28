@@ -22,6 +22,10 @@ To spin up this project locally, follow these steps:
 
 That's it! Changes made in `./src` will be reflected in your app. Go to `http://localhost:3000/admin` to login and create your first admin user.
 
+To fill your local database with games and loans covering every display edge case (accents,
+long names, durations, unlimited players, lent stock, overdue loans...), run `npm run seed`.
+`npm run seed:reset` deletes that data and recreates it; your own data is never touched.
+
 ### Production
 
 When pushing on main, a github workflow pushes the application's image to this repository packages.

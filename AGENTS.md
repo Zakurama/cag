@@ -43,6 +43,7 @@ tests/
 ├── int/                Payload integration tests + harness (in-memory SQLite, email outbox)
 ├── fixtures/           test data factories
 └── setup/              Vitest setup files
+scripts/seed/           `npm run seed`: edge-case games and loans for a local database
 ```
 
 ## Golden rules
@@ -115,6 +116,7 @@ deployed to `.claude/skills/` (Claude Code) and `.agents/skills/` (Copilot and o
 | All tests                     | `npm test`                                |
 | Unit / integration tests      | `npm run test:unit` / `npm run test:int`  |
 | Tests in watch mode           | `npm run test:watch`                      |
+| Seed local edge-case data     | `npm run seed` / `npm run seed:reset`     |
 | Regenerate Payload types      | `npm run generate:types`                  |
 | Regenerate admin import map   | `npm run generate:importmap`              |
 | Fetch Next.js docs for agents | `npm run agents:next-docs`                |
