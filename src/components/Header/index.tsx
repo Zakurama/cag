@@ -32,7 +32,6 @@ export default function Header({ initialIsDark }: HeaderProps) {
     const fetchUser = async () => {
       const req = await fetch('/api/users/me');
       const data = await req.json();
-      console.log(data);
       if (data.user) {
         setHasAccount(true);
       }
@@ -56,7 +55,7 @@ export default function Header({ initialIsDark }: HeaderProps) {
         <button
           className='md:hidden p-2 rounded-lg hover:bg-white/10 transition'
           onClick={() => setIsOpen(!isOpen)}
-          aria-label={isOpen ? 'Ouvrir le menu' : 'Fermer le menu'}
+          aria-label={isOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
         >
           {isOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
