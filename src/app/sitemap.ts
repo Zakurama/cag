@@ -1,16 +1,6 @@
 import { MetadataRoute } from 'next';
+import { PUBLIC_PATHS, SITE_URL } from '@/utils/site/constants';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://centrallgames.rezoleo.fr';
-
-  return [
-    {
-      url: `${baseUrl}/`,
-      lastModified: new Date(),
-    },
-    {
-      url: `${baseUrl}/games`,
-      lastModified: new Date(),
-    },
-  ];
+  return PUBLIC_PATHS.map((path) => ({ url: `${SITE_URL}${path}`, lastModified: new Date() }));
 }

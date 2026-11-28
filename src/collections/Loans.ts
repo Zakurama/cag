@@ -5,6 +5,7 @@ import {
   selectableGames,
   syncReservations,
 } from '@/service/loans/hooks';
+import { DATE_FORMAT } from '@/utils/time/constants';
 import type { CollectionConfig } from 'payload';
 
 export const Loans: CollectionConfig = {
@@ -65,7 +66,7 @@ export const Loans: CollectionConfig = {
       required: true,
       admin: {
         date: {
-          displayFormat: 'dd/MM/yyyy', // Unicode format
+          displayFormat: DATE_FORMAT,
         },
       },
     },

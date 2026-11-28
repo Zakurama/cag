@@ -15,6 +15,13 @@ import { Loans } from './collections/Loans';
 import { LoanHistory } from './collections/LoanHistory';
 import { sendBorrowerReminderTask } from './tasks/sendBorrowerReminder';
 import { sendMemberReminderTask } from './tasks/sendMemberReminder';
+import { DATE_TIME_FORMAT } from './utils/time/constants';
+
+const EMAIL_FROM_ADDRESS = 'cag@rezoleo.fr';
+const EMAIL_FROM_NAME = 'CAG';
+const DEFAULT_SMTP_PORT = '587';
+/** Due reminder jobs are picked up at the start of every hour. */
+const EVERY_HOUR = '0 * * * *';
 
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
@@ -35,7 +42,7 @@ export const createPayloadOptions = (): Config => ({
     importMap: {
       baseDir: path.resolve(dirname),
     },
-    dateFormat: 'dd/mm/yyyy hh:mm',
+    dateFormat: DATE_TIME_FORMAT,
   },
   collections: [Users, Games, GameCategories, Loans, LoanHistory],
   editor: lexicalEditor(),
@@ -54,13 +61,13 @@ export const createPayloadOptions = (): Config => ({
   },
   sharp,
   email: nodemailerAdapter({
-    defaultFromAddress: 'cag@rezoleo.fr',
-    defaultFromName: 'CAG',
+    defaultFromAddress: EMAIL_FROM_ADDRESS,
+    defaultFromName: EMAIL_FROM_NAME,
     // Tests replace this adapter; don't let importing the config dial the SMTP server.
     skipVerify: process.env.NODE_ENV === 'test',
     transportOptions: {
       host: process.env.SMTP_HOST || '',
-      port: parseInt(process.env.SMTP_PORT || '587', 10),
+      port: parseInt(process.env.SMTP_PORT || DEFAULT_SMTP_PORT, 10),
       tls: { rejectUnauthorized: false },
       // auth: {
       //   user: process.env.SMTP_USER || '',
@@ -76,7 +83,7 @@ export const createPayloadOptions = (): Config => ({
     },
     autoRun: [
       {
-        cron: '0 * * * *', // Runs every hour
+        cron: EVERY_HOUR,
       },
     ],
     tasks: [sendBorrowerReminderTask, sendMemberReminderTask],
