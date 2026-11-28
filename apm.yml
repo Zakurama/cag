@@ -13,6 +13,16 @@ dependencies:
     - mattpocock/skills/skills/productivity/grill-me#main
     - mattpocock/skills/skills/engineering/grill-with-docs#main
     - mattpocock/skills/skills/engineering/domain-modeling#main # required by grill-with-docs (GLOSSARY.md + ADRs)
+    # Next.js 16 standards. next-best-practices was removed upstream (its knowledge now ships in
+    # Next 16.3+'s bundled docs), so it is pinned to the last commit that has it.
+    - vercel-labs/next-skills/skills/next-best-practices#dc1de9caf7612d73f56a8dec3cb1bd6c9ec096b9
+    # Next.js 16 workflow skills, version-matched to the framework release we target
+    - vercel/next.js/skills/next-dev-loop#v16.4.6
+    - vercel/next.js/skills/next-bundle-optimizer#v16.4.6
+    - vercel/next.js/skills/next-cache-components-adoption#v16.4.6
+    - vercel/next.js/skills/next-cache-components-optimizer#v16.4.6
+    - vercel/next.js/skills/next-partial-prefetching-adoption#v16.4.6
+    - vercel/next.js/skills/next-partial-prefetching-optimizer#v16.4.6
   mcp: []
 # This repo's own agent primitives live in ./.apm and are discovered automatically:
 # apm treats the project root as a local package.
