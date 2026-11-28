@@ -18,6 +18,7 @@ emails before and after the return date.
 - **Email:** Nodemailer through Payload, sent by Payload jobs
 - **Tests:** Vitest + Testing Library (jsdom), Payload integration tests on in-memory SQLite
 - **Deploy:** Docker image (`output: 'standalone'`) published to GHCR on push to `main`
+- **Formatting:** Prettier, shared config in `.prettierrc.json`
 - **Package manager:** npm (`package-lock.json`, `.npmrc` sets `legacy-peer-deps`)
 - **Language:** everything in the code is **English**: identifiers, slugs, fields, comments,
   docs. Everything shown to people (pages, admin labels, emails, error messages) is
@@ -60,10 +61,11 @@ tests/
 3. **Use the version-matched Next.js docs, not memory.** Next 16 changed many APIs. Before
    writing Next.js code, look the topic up in the docs index below. If `.next-docs/` is missing,
    run `npm run agents:next-docs`.
-4. **After every change**, run `npx tsc --noEmit`, `npm run lint` and `npm test`, then fix
-   what they report and re-run until type-check and tests pass and lint shows **no errors and
-   no new warnings** in the files you touched. The existing warning in
-   `payload-generated-schema.ts` is known.
+4. **After every change**, run `npm run format`, `npx tsc --noEmit`, `npm run lint` and
+   `npm test`, then fix what they report and re-run until type-check and tests pass and lint
+   shows **no errors and no new warnings** in the files you touched. The existing warning in
+   `payload-generated-schema.ts` is known. Formatting follows `.prettierrc.json` (single
+   quotes, 100 columns); CI fails on unformatted files.
 5. **After a Payload schema change**, run `npm run generate:types` (and
    `npm run generate:importmap` if an admin component changed), create a migration
    (`npm run payload migrate:create <name>`, renames rewritten as `ALTER TABLE ... RENAME`)
@@ -102,19 +104,20 @@ deployed to `.claude/skills/` (Claude Code) and `.agents/skills/` (Copilot and o
 
 ## Common commands
 
-| Task                          | Command                                  |
-| ----------------------------- | ---------------------------------------- |
-| Dev server                    | `npm run dev`                            |
-| Dev server, clean cache       | `npm run devsafe`                        |
-| Production build              | `npm run build`                          |
-| Type-check                    | `npx tsc --noEmit`                       |
-| Lint                          | `npm run lint`                           |
-| All tests                     | `npm test`                               |
-| Unit / integration tests      | `npm run test:unit` / `npm run test:int` |
-| Tests in watch mode           | `npm run test:watch`                     |
-| Regenerate Payload types      | `npm run generate:types`                 |
-| Regenerate admin import map   | `npm run generate:importmap`             |
-| Fetch Next.js docs for agents | `npm run agents:next-docs`               |
-| Deploy agent skills           | `apm install`                            |
+| Task                          | Command                                   |
+| ----------------------------- | ----------------------------------------- |
+| Dev server                    | `npm run dev`                             |
+| Dev server, clean cache       | `npm run devsafe`                         |
+| Production build              | `npm run build`                           |
+| Type-check                    | `npx tsc --noEmit`                        |
+| Lint                          | `npm run lint`                            |
+| Format / check formatting     | `npm run format` / `npm run format:check` |
+| All tests                     | `npm test`                                |
+| Unit / integration tests      | `npm run test:unit` / `npm run test:int`  |
+| Tests in watch mode           | `npm run test:watch`                      |
+| Regenerate Payload types      | `npm run generate:types`                  |
+| Regenerate admin import map   | `npm run generate:importmap`              |
+| Fetch Next.js docs for agents | `npm run agents:next-docs`                |
+| Deploy agent skills           | `apm install`                             |
 
 Local setup (env vars, SMTP) is described in [README.md](README.md).

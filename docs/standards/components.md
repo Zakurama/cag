@@ -70,5 +70,6 @@ GamesRendering/TableHeader/
 
 ## Formatting
 
-Prettier with single quotes, including JSX (`.vscode/settings.json`). ESLint
+Prettier, configured in `.prettierrc.json`: single quotes (JSX too), 100 columns, trailing
+commas. Run `npm run format`; CI runs `npm run format:check`. ESLint
 `next/core-web-vitals` + `next/typescript`.
