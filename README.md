@@ -32,6 +32,18 @@ long names, durations, unlimited players, lent stock, overdue loans...), run `np
 
 When pushing on main, a github workflow pushes the application's image to this repository packages.
 
+The build needs no database: the home page is prerendered as static HTML, and `/games` is a
+prerendered shell whose catalogue is read at request time from a server cache, refreshed as soon
+as a game, category or loan changes in the admin. To build and run the standalone server
+locally:
+
+```sh
+./build.sh
+DATABASE_URI=file:/path/to/cag.db PAYLOAD_SECRET=... node .next/standalone/server.js
+```
+
+Run a single server process per database: the catalogue cache lives in its memory.
+
 ### Database
 
 This project uses SQLite for simplicity.

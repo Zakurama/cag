@@ -30,11 +30,36 @@ This file only records what is specific to this repository.
   toggle, burger menu). A client component receives already-loaded, serialisable data as props.
 - Request APIs are async: `await cookies()`, `await headers()`, `await params`,
   `await searchParams`. The synchronous forms no longer exist.
-- Pages that read live stock (`/games`) opt out of static rendering. Keep the intent explicit;
-  moving to Cache Components (`next-cache-components-adoption` skill) is a separate decision.
+- Data loaders (`src/service/data.ts`) are plain async functions. Never mark them
+  `'use server'`: that turns them into public Server Action endpoints.
 - No `setState` directly in an effect (the React hooks lint rule enforces it): derive values
   while rendering, reset state while rendering when a value changes, and read browser state
   through `useSyncExternalStore` (see `Header` and `ThemeToggle`).
+
+## Rendering and caching
+
+**Cache Components** is on (`cacheComponents: true`). Every route is prerendered at build time
+as far as it can be; the build table must show `/` and `/sitemap.xml` as static (○) and `/games`
+as partially prerendered (◐). Do not reintroduce `dynamic = 'force-dynamic'` or `revalidate`:
+those segment configs no longer exist with Cache Components.
+
+- **The build needs no database.** Prerendering never reads Payload data, so CI and Docker build
+  with `DATABASE_URI` pointing at a file that does not exist. Anything that reads the database renders at request time: put it
+  in a component under `<Suspense>` and call `await connection()` first (see
+  `components/GamePage/Catalogue`).
+- **Data is cached with `'use cache'`**, tagged and given a `cacheLife` (`getGames` in
+  `src/service/data.ts`, tag `catalogue`). Payload hooks expire the tag on every change, with
+  `revalidateTag(tag, { expire: 0 })` so a loan shows up on the next request (see the catalogue
+  cache rule in [payload.md](payload.md)).
+- **The public layout reads no cookies or headers**, which would make every page dynamic. The
+  theme is applied before first paint by `THEME_INIT_SCRIPT` (`src/utils/theme/script.ts`),
+  inlined in `<head>`; `ThemeToggle` switches icons with `dark:` classes.
+- **`partialPrefetching` is off** on purpose: with it on, Payload 3.94's admin logs a
+  `new Date()` prerender error on every page (session check during the App Shell prerender).
+  Re-check it after a Payload upgrade (`next-partial-prefetching-adoption` skill). No `<Link>`
+  uses `prefetch={true}`, so enabling it needs no per-route work.
+- In dev, Next's validation reports Payload's admin route (runtime data outside `<Suspense>`).
+  It comes from generated Payload code and does not affect the build: leave it.
 
 ## Metadata and SEO
 
@@ -56,4 +81,8 @@ This file only records what is specific to this repository.
 
 - `next.config.mjs` uses `output: 'standalone'` wrapped in `withPayload`. The Docker image and
   `build.sh` rely on the standalone output: keep it.
+- The build output never contains a database: `build.sh` and the image take it from
+  `DATABASE_URI` at run time.
+- The default `'use cache'` handler keeps entries in the server's memory: run **one** server
+  process per database, or the other processes would not see `revalidateTag`.
 - The database is a SQLite file (`DATABASE_URI`). Nothing may assume a networked database.

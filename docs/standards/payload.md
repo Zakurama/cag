@@ -32,6 +32,12 @@ Names in code are English and follow [GLOSSARY.md](../../GLOSSARY.md) (slugs, fi
   `reserveGames` / `releaseGames` (`src/service/loans/stock.ts`) from `loans` hooks, and
   by `maintainAvailability` (`src/service/games/hooks.ts`) when copies change. It must stay
   within `0..copies`. Any new loan or return path goes through those functions.
+- **Catalogue cache**: `/games` reads the catalogue from a cache tagged `catalogue`
+  (`getGames` in `src/service/data.ts`). `games` and `game-categories` expire it in their
+  `afterChange` / `afterDelete` hooks (`src/service/games/cache.ts`); loans and returns reach it
+  through the `games` update of the stock functions. A new collection whose data shows on
+  `/games` must register the same hooks. Changes made outside the Next.js server (seed script)
+  appear only when the cache expires (`CATALOGUE_CACHE_LIFE`).
 - **Hooks** receive `req`. Nested Local API calls inside a hook must pass it as an option,
   `req.payload.update({ collection, id, data, req })`, so they join the hook's transaction and
   roll back with it. Never call `getPayload` inside a hook.
