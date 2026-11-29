@@ -1,4 +1,4 @@
-import { SECONDS_PER_DAY, SECONDS_PER_HOUR } from '@/utils/time/constants';
+import { SECONDS_PER_DAY, SECONDS_PER_WEEK } from '@/utils/time/constants';
 
 /** A maximum number of players at or above this means "no limit" (shown as "4+"). */
 export const UNLIMITED_PLAYERS = 100;
@@ -17,13 +17,14 @@ export const AVAILABILITY_NOT_SET = -1;
 export const CATALOGUE_CACHE_TAG = 'catalogue';
 
 /**
- * How long the catalogue stays cached. Changes made through Payload invalidate it at once
- * (service/games/cache.ts); this is the safety net for changes made outside the Next.js
- * server, such as the seed script. `stale` is how long a browser reuses it on client-side
- * navigation (30 s is Next's minimum).
+ * How long the catalogue stays cached. Payload hooks invalidate the server copy on every change
+ * (service/games/cache.ts), so `revalidate` and `expire` are only a safety net: daily, so a
+ * missed invalidation cannot last more than a day. `stale` is how long a browser reuses its copy
+ * on client-side navigation, which no hook can reach: members read availability to decide
+ * whether they can borrow a game, so it stays at Next's 30 s minimum.
  */
 export const CATALOGUE_CACHE_LIFE = {
   stale: 30,
-  revalidate: SECONDS_PER_HOUR,
-  expire: SECONDS_PER_DAY,
+  revalidate: SECONDS_PER_DAY,
+  expire: SECONDS_PER_WEEK,
 };

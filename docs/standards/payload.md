@@ -37,7 +37,7 @@ Names in code are English and follow [GLOSSARY.md](../../GLOSSARY.md) (slugs, fi
   `afterChange` / `afterDelete` hooks (`src/service/games/cache.ts`); loans and returns reach it
   through the `games` update of the stock functions. A new collection whose data shows on
   `/games` must register the same hooks. Changes made outside the Next.js server (seed script)
-  appear only when the cache expires (`CATALOGUE_CACHE_LIFE`).
+  appear only when the cache expires (`CATALOGUE_CACHE_LIFE`, one day).
 - **Hooks** receive `req`. Nested Local API calls inside a hook must pass it as an option,
   `req.payload.update({ collection, id, data, req })`, so they join the hook's transaction and
   roll back with it. Never call `getPayload` inside a hook.
