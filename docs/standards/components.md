@@ -55,10 +55,14 @@ GamesRendering/TableHeader/
   Put shared, repeated styles there as small named classes (`.link`, `.game-table`), not as
   copy-pasted class strings.
 - **Theming**: dark mode is class-based (`@custom-variant dark` on `.dark`). The theme is
-  stored in the `theme` cookie, read on the server in the root layout and toggled by
-  `Header/ThemeToggle`. Every new surface must look right in both themes (`dark:` variants).
+  stored in the `theme` cookie, applied before first paint by `THEME_INIT_SCRIPT`
+  (`src/utils/theme/script.ts`) and toggled by `Header/ThemeToggle`. The server never reads it,
+  so pages stay prerenderable. Every new surface must look right in both themes (`dark:` variants).
 - Brand colours are the `@theme` tokens `brand` (orange `#ff7d00`) and `link-hover` (`#f30000`).
   Reuse them, don't add new accent colours.
+- **Content that streams in must not move what is already painted.** The catalogue table has
+  fixed column widths (`widthClass` in `TableHeader/constants.ts`, `table-fixed`), so its
+  headings stay still while rows load or a search filters them.
 - Layout is mobile-first. Check `md:` breakpoints, as the header and home rows have
   mobile-specific variants.
 

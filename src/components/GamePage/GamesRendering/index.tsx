@@ -5,6 +5,7 @@ import { useMemo, useState } from 'react';
 import { GameComparatorFactory } from '@/utils/Table/Sort';
 import type { SortColumn, SortDirection } from '@/utils/Table/Sort/types';
 import type { ActiveSort } from './types';
+import { COLUMNS } from './TableHeader/constants';
 
 interface GamesRenderingProps {
   games: Game[];
@@ -32,7 +33,13 @@ const GamesRendering: React.FC<GamesRenderingProps> = ({ games }) => {
 
   return (
     <div className='w-full overflow-x-auto mb-4'>
-      <table className='w-full rounded-lg overflow-hidden table-auto border-collapse game-table'>
+      {/* Below 56rem the table scrolls sideways rather than squeezing the name column */}
+      <table className='w-full min-w-224 rounded-lg overflow-hidden table-fixed border-collapse game-table'>
+        <colgroup>
+          {COLUMNS.map(({ label, widthClass }) => (
+            <col key={label} className={widthClass} />
+          ))}
+        </colgroup>
         <TableHeader activeSort={activeSort} onReorder={handleReorder} />
         <TableBody games={sortedGames} />
       </table>

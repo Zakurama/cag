@@ -186,3 +186,23 @@ describe('sorting the catalogue', () => {
     expect(listedGames()).toEqual(expected);
   });
 });
+
+describe('catalogue layout', () => {
+  // jsdom has no layout engine: the browser check is in the PR. This pins the mechanism that
+  // stops the headings from moving while the catalogue loads or when a search filters rows.
+  const columnWidths = (container: HTMLElement) =>
+    [...container.querySelectorAll('table > colgroup > col')].map((col) => col.className);
+
+  it('sizes the columns independently of the listed games', () => {
+    const empty = render(<GamePageRender games={[]} />);
+    const emptyWidths = columnWidths(empty.container);
+    empty.unmount();
+    const full = render(
+      <GamePageRender games={[aGame({ name: 'Un jeu au nom vraiment très long à afficher' })]} />,
+    );
+
+    expect(full.container.querySelector('table')).toHaveClass('table-fixed');
+    expect(emptyWidths).toHaveLength(7);
+    expect(columnWidths(full.container)).toEqual(emptyWidths);
+  });
+});
