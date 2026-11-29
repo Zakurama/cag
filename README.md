@@ -4,6 +4,9 @@ This website was developed for **Centr'All Games**, the board game association o
 It showcases the association’s activities, lists available games, and allows members to explore rules and information for each game.  
 Administrators can also manage game borrowing directly from the admin interface.
 
+**Admins of the site:** the French user guide is [docs/admin-guide.md](docs/admin-guide.md)
+(accounts and roles, games, loans and reminder emails).
+
 ## Quick start
 
 The site can be deployed easily using Docker by building and publishing an image from the provided `Dockerfile`.
