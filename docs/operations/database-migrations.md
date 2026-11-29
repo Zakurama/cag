@@ -167,8 +167,11 @@ Anything written between step 7 and the rollback is lost.
   No application data changes.
 - If production hasn't received the English-names release yet, step 5 runs both migrations in
   order, in one go.
-- The image now runs Node.js 24 on Debian 13. Payload 3.94 needs Node.js 24.22.3 or newer,
-  which the `node:24` image provides.
+- The image runs Node.js 24 (>= 24.22.3, the minimum Payload 3.94 needs) on Debian 11
+  (bullseye). Not a newer Debian: the server's Docker Engine 19.03 blocks the `clone3` syscall
+  that newer glibc uses to start threads, and Node then aborts at startup with
+  `Assertion failed: ... uv_thread_create`. Upgrading Docker to 20.10.10 or newer lifts this
+  limit (see the comment at the top of the `Dockerfile`).
 
 ## Creating a new migration (developers)
 

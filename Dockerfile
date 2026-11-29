@@ -1,8 +1,17 @@
 # To use this Dockerfile, you have to set `output: 'standalone'` in your next.config.mjs file.
 # From https://github.com/vercel/next.js/blob/canary/examples/with-docker/Dockerfile
 
-# Debian 13 (trixie): bullseye's long-term support ended in August 2026
-FROM node:24-trixie-slim AS base
+# Current Node.js 24 release (Payload 3.94 needs >= 24.22.3). Only its binary is used: the
+# official build runs on any glibc >= 2.28.
+FROM node:24-trixie-slim AS node-runtime
+
+# Debian 11 (bullseye) on purpose: the production server runs a Docker Engine older than
+# 20.10.10, whose seccomp profile rejects the clone3 syscall that glibc >= 2.34 (bookworm,
+# trixie) uses to start threads, and Node aborts at startup (uv_thread_create). Bullseye's
+# glibc 2.31 doesn't use clone3. Its node:24 image stopped at 24.20, hence the binary copy.
+# Move back to a current Debian once the server's Docker is upgraded.
+FROM node:24-bullseye-slim AS base
+COPY --from=node-runtime /usr/local/bin/node /usr/local/bin/node
 
 # Install dependencies only when needed
 FROM base AS deps
