@@ -10,11 +10,7 @@ import ThemeToggle from './ThemeToggle';
 import { ADMIN_LINK, CURRENT_USER_ENDPOINT, GAMES_LINK, HOME_LINK } from './constants';
 import type { NavLink } from './types';
 
-interface HeaderProps {
-  initialIsDark: boolean;
-}
-
-export default function Header({ initialIsDark }: HeaderProps) {
+export default function Header() {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   // Navigating closes the menu: reset it while rendering the new page, no effect needed
@@ -47,7 +43,7 @@ export default function Header({ initialIsDark }: HeaderProps) {
         {/* Desktop section */}
         <div className='hidden md:flex items-center space-x-4'>
           <Links links={links} />
-          <ThemeToggle initialIsDark={initialIsDark} />
+          <ThemeToggle />
           <SocialButtons />
         </div>
 
@@ -64,7 +60,7 @@ export default function Header({ initialIsDark }: HeaderProps) {
         {isOpen && (
           <div className='absolute top-full left-0 w-full mt-3 bg-white/70 dark:bg-black/70 backdrop-blur-md rounded-2xl border border-black/20 dark:border-white/20 shadow-lg md:hidden animate-fade-in z-50 flex flex-col items-center space-y-4 py-6'>
             <Links links={links} />
-            <ThemeToggle initialIsDark={initialIsDark} />
+            <ThemeToggle />
             <SocialButtons />
           </div>
         )}

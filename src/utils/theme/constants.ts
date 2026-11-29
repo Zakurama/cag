@@ -1,7 +1,7 @@
 import { SECONDS_PER_DAY } from '@/utils/time/constants';
 import type { Theme } from './types';
 
-/** Cookie holding the visitor's theme, read by the server layout and set by the toggle. */
+/** Cookie holding the visitor's theme, read by THEME_INIT_SCRIPT and set by the toggle. */
 export const THEME_COOKIE = 'theme';
 
 export const THEME_COOKIE_MAX_AGE_SECONDS = 365 * SECONDS_PER_DAY;

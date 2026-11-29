@@ -29,7 +29,7 @@ describe('header', () => {
   it('offers the admin panel to a signed-in member', async () => {
     signedIn({ id: 1, email: 'member@example.com' });
 
-    render(<Header initialIsDark={false} />);
+    render(<Header />);
 
     expect((await screen.findAllByRole('link', { name: 'Admin' }))[0]).toHaveAttribute(
       'href',
@@ -38,7 +38,7 @@ describe('header', () => {
   });
 
   it('does not offer the admin panel to visitors', async () => {
-    render(<Header initialIsDark={false} />);
+    render(<Header />);
 
     await settle();
     expect(screen.queryByRole('link', { name: 'Admin' })).not.toBeInTheDocument();
@@ -48,7 +48,7 @@ describe('header', () => {
 
 describe('mobile menu', () => {
   it('opens from the menu button, which then offers to close it', async () => {
-    render(<Header initialIsDark={false} />);
+    render(<Header />);
     await settle();
 
     await userEvent.click(screen.getByRole('button', { name: 'Ouvrir le menu' }));
@@ -57,25 +57,25 @@ describe('mobile menu', () => {
   });
 
   it('closes when the visitor moves to another page', async () => {
-    const { rerender } = render(<Header initialIsDark={false} />);
+    const { rerender } = render(<Header />);
     await settle();
     await userEvent.click(screen.getByRole('button', { name: 'Ouvrir le menu' }));
 
     navigation.pathname = '/games';
-    rerender(<Header initialIsDark={false} />);
+    rerender(<Header />);
 
     expect(screen.getByRole('button', { name: 'Ouvrir le menu' })).toBeInTheDocument();
   });
 
   it('stays closed when the visitor comes back to the page it was opened on', async () => {
-    const { rerender } = render(<Header initialIsDark={false} />);
+    const { rerender } = render(<Header />);
     await settle();
     await userEvent.click(screen.getByRole('button', { name: 'Ouvrir le menu' }));
 
     navigation.pathname = '/games';
-    rerender(<Header initialIsDark={false} />);
+    rerender(<Header />);
     navigation.pathname = '/';
-    rerender(<Header initialIsDark={false} />);
+    rerender(<Header />);
 
     expect(screen.getByRole('button', { name: 'Ouvrir le menu' })).toBeInTheDocument();
   });

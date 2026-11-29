@@ -1,24 +1,19 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import ThemeToggle from '.';
-
-const systemPrefersDark = (prefersDark: boolean) =>
-  vi.stubGlobal('matchMedia', () => ({ matches: prefersDark }));
 
 const savedTheme = () => document.cookie.match(/(?:^|; )theme=(\w+)/)?.[1];
 const isDark = () => document.documentElement.classList.contains('dark');
 
 afterEach(() => {
-  vi.unstubAllGlobals();
   document.cookie = 'theme=; path=/; max-age=0';
   document.documentElement.classList.remove('dark');
 });
 
 describe('theme toggle', () => {
   it('switches to dark mode and remembers the choice', async () => {
-    systemPrefersDark(false);
-    render(<ThemeToggle initialIsDark={false} />);
+    render(<ThemeToggle />);
 
     await userEvent.click(screen.getByRole('button', { name: 'Activer le mode sombre' }));
 
@@ -26,19 +21,11 @@ describe('theme toggle', () => {
     expect(screen.getByRole('button', { name: 'Activer le mode clair' })).toBeInTheDocument();
   });
 
-  it("follows the device's preference on a first visit", () => {
-    systemPrefersDark(true);
+  it('switches back to light mode and remembers it', async () => {
+    document.documentElement.classList.add('dark');
+    render(<ThemeToggle />);
 
-    render(<ThemeToggle initialIsDark={false} />);
-
-    expect([isDark(), savedTheme()]).toEqual([true, 'dark']);
-  });
-
-  it("keeps a saved choice over the device's preference", () => {
-    document.cookie = 'theme=light; path=/';
-    systemPrefersDark(true);
-
-    render(<ThemeToggle initialIsDark={false} />);
+    await userEvent.click(screen.getByRole('button', { name: 'Activer le mode clair' }));
 
     expect([isDark(), savedTheme()]).toEqual([false, 'light']);
   });
