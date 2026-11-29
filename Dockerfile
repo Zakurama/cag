@@ -54,6 +54,9 @@ FROM base AS runner
 WORKDIR /app
 
 ENV NODE_ENV=production
+# Reminder emails are due at 9:00 local time (service/loans/constants.ts), so the server runs
+# on the association's time zone. Node ships its own time-zone data: no tzdata package needed.
+ENV TZ=Europe/Paris
 # Uncomment the following line in case you want to disable telemetry during runtime.
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV DATABASE_URI="file:./cag.db"
