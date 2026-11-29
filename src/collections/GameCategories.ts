@@ -1,4 +1,8 @@
 import { isBureau } from '@/service/accessControl';
+import {
+  invalidateCatalogueAfterChange,
+  invalidateCatalogueAfterDelete,
+} from '@/service/games/cache';
 import type { CollectionConfig } from 'payload';
 
 export const GameCategories: CollectionConfig = {
@@ -24,4 +28,8 @@ export const GameCategories: CollectionConfig = {
       required: true,
     },
   ],
+  hooks: {
+    afterChange: [invalidateCatalogueAfterChange],
+    afterDelete: [invalidateCatalogueAfterDelete],
+  },
 };

@@ -5,6 +5,10 @@ import {
   MIN_COPIES,
   UNLIMITED_PLAYERS,
 } from '@/service/games/constants';
+import {
+  invalidateCatalogueAfterChange,
+  invalidateCatalogueAfterDelete,
+} from '@/service/games/cache';
 import { maintainAvailability } from '@/service/games/hooks';
 import type { CollectionConfig } from 'payload';
 
@@ -110,5 +114,7 @@ export const Games: CollectionConfig = {
   ],
   hooks: {
     beforeChange: [maintainAvailability],
+    afterChange: [invalidateCatalogueAfterChange],
+    afterDelete: [invalidateCatalogueAfterDelete],
   },
 };
