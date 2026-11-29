@@ -4,15 +4,22 @@ import { createTestPayload, type TestPayload } from './harness';
 
 let t: TestPayload;
 let member: User;
+let otherMember: User;
 let game: Game;
+let otherGame: Game;
 
 beforeAll(async () => {
   t = await createTestPayload();
   member = await t.createUser('passePartout');
+  otherMember = await t.createUser('passePartout');
   const category = await t.payload.create({ collection: 'gameCategories', data: { name: 'Coop' } });
   game = await t.payload.create({
     collection: 'games',
     data: { name: 'Pandemic', categories: [category.id], copies: 10, availableCopies: -1 },
+  });
+  otherGame = await t.payload.create({
+    collection: 'games',
+    data: { name: 'Hanabi', categories: [category.id], copies: 10, availableCopies: -1 },
   });
 });
 
@@ -44,6 +51,23 @@ const pendingReminders = async (borrowerName: string) => {
   return jobs.docs
     .filter((job) => (job.input as { name?: string } | null)?.name === borrowerName)
     .map((job) => ({ task: job.taskSlug, waitUntil: job.waitUntil }));
+};
+
+/** Recipient of the pending member reminder of a borrower's loan. */
+const memberReminderRecipient = async (borrowerName: string) => {
+  const jobs = await t.payload.find({
+    collection: 'payload-jobs',
+    where: {
+      completedAt: { exists: false },
+      hasError: { not_equals: true },
+      taskSlug: { equals: 'sendMemberReminder' },
+    },
+    pagination: false,
+  });
+  const input = jobs.docs
+    .map((job) => job.input as { name?: string; email?: string })
+    .filter((jobInput) => jobInput.name === borrowerName);
+  return input.map((jobInput) => jobInput.email);
 };
 
 describe('loan reminders', () => {
@@ -103,5 +127,74 @@ describe('returning a loan', () => {
     await t.payload.delete({ collection: 'loans', id: returned.id, user: member });
 
     expect(await pendingReminders('Fanny')).toHaveLength(2);
+  });
+});
+
+describe('editing a loan', () => {
+  it('moves its reminders to the new return date', async () => {
+    const loan = await borrow('Hugo', 'hugo@example.com');
+
+    await t.payload.update({
+      collection: 'loans',
+      id: loan.id,
+      data: { returnDate: '2099-07-01T14:30:00.000Z' },
+      user: member,
+    });
+
+    expect(await pendingReminders('Hugo')).toEqual(
+      expect.arrayContaining([
+        { task: 'sendBorrowerReminder', waitUntil: '2099-06-30T09:00:00.000Z' },
+        { task: 'sendMemberReminder', waitUntil: '2099-07-02T09:00:00.000Z' },
+      ]),
+    );
+    expect(await pendingReminders('Hugo')).toHaveLength(2);
+  });
+
+  it('names the games the borrower now has in the reminder', async () => {
+    const loan = await borrow('Inès', 'ines@example.com');
+
+    await t.payload.update({
+      collection: 'loans',
+      id: loan.id,
+      data: { games: [otherGame.id] },
+      user: member,
+    });
+    vi.useFakeTimers({ toFake: ['Date'], now: new Date('2099-06-14T09:00:01.000Z') });
+    await t.payload.jobs.run();
+
+    expect(t.outbox).toContainEqual({
+      to: 'ines@example.com',
+      subject: 'Emprunt Jeux de Société - Rappel',
+      html: expect.stringContaining('Vous devez rendre les jeux Hanabi dans moins de 24 heures.'),
+    });
+  });
+
+  it('starts reminding the borrower once they leave an email', async () => {
+    const loan = await borrow('Jules');
+
+    await t.payload.update({
+      collection: 'loans',
+      id: loan.id,
+      data: { borrowerEmail: 'jules@example.com' },
+      user: member,
+    });
+
+    expect(await pendingReminders('Jules')).toContainEqual({
+      task: 'sendBorrowerReminder',
+      waitUntil: '2099-06-14T09:00:00.000Z',
+    });
+  });
+
+  it('keeps reminding the member who recorded the loan when someone else edits it', async () => {
+    const loan = await borrow('Karim', 'karim@example.com');
+
+    await t.payload.update({
+      collection: 'loans',
+      id: loan.id,
+      data: { returnDate: '2099-07-01T14:30:00.000Z' },
+      user: otherMember,
+    });
+
+    expect(await memberReminderRecipient('Karim')).toEqual([member.email]);
   });
 });

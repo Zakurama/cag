@@ -6,7 +6,7 @@ import type {
   FilterOptionsProps,
   Where,
 } from 'payload';
-import { cancelReminders, scheduleReminders } from './reminders';
+import { cancelReminders, recorderEmail, remindersOutdated, scheduleReminders } from './reminders';
 import { assertAvailable, gamesOf, releaseGames, reserveGames } from './stock';
 
 /** Records which member created the loan. */
@@ -30,7 +30,10 @@ export const selectableGames = async ({ id, req }: FilterOptionsProps<Loan>): Pr
   return { or: [available, { id: { in: current.games } }] };
 };
 
-/** New loan: reserve its games and queue its reminders. Edit: move the reservations. */
+/**
+ * New loan: reserve its games and queue its reminders. Edit: move the reservations, and queue
+ * the reminders again when what they say or when they are due changed.
+ */
 export const syncReservations: CollectionAfterChangeHook<Loan> = async ({
   req,
   doc,
@@ -42,7 +45,7 @@ export const syncReservations: CollectionAfterChangeHook<Loan> = async ({
     assertAvailable(games);
     await reserveGames(games, req);
 
-    const jobIds = await scheduleReminders(doc, games, req);
+    const jobIds = await scheduleReminders(doc, games, req.user?.email, req);
     if (jobIds.length > 0) {
       await req.payload.update({ collection: 'loans', id: doc.id, data: { jobIds }, req });
     }
@@ -57,6 +60,13 @@ export const syncReservations: CollectionAfterChangeHook<Loan> = async ({
   assertAvailable(added);
   await reserveGames(added, req);
   await releaseGames(removed, req);
+
+  if (remindersOutdated(previousDoc, doc)) {
+    await cancelReminders(doc.jobIds, req);
+    const jobIds = await scheduleReminders(doc, currentGames, await recorderEmail(doc, req), req);
+    // Changes only jobIds, so this nested update doesn't reschedule again
+    await req.payload.update({ collection: 'loans', id: doc.id, data: { jobIds }, req });
+  }
   return doc;
 };
 
