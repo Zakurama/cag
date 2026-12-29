@@ -7,8 +7,24 @@ import Links from './Links';
 import { Menu, X } from 'lucide-react';
 import SocialButtons from './SocialButtons';
 import ThemeToggle from './ThemeToggle';
-import { ADMIN_LINK, CURRENT_USER_ENDPOINT, GAMES_LINK, HOME_LINK } from './constants';
+import { GUEST } from '@/service/users/constants';
+import type { User } from '@/payload-types';
+import {
+  ADMIN_LINK,
+  CURRENT_USER_ENDPOINT,
+  GAMES_LINK,
+  HOME_LINK,
+  SIGN_IN_LINK,
+  SIGN_OUT_LINK,
+} from './constants';
 import type { NavLink } from './types';
+
+/** Links that depend on who is looking; none until the session check answers (`undefined`). */
+function getAccountLinks(user: User | null | undefined): NavLink[] {
+  if (user === undefined) return [];
+  if (user === null) return [SIGN_IN_LINK];
+  return [user.role === GUEST ? SIGN_OUT_LINK : ADMIN_LINK];
+}
 
 export default function Header() {
   const pathname = usePathname();
@@ -20,17 +36,15 @@ export default function Header() {
     setRenderedPathname(pathname);
     setIsOpen(false);
   }
-  const [hasAccount, setHasAccount] = useState(false);
+  const [user, setUser] = useState<User | null>();
 
-  const links: NavLink[] = [HOME_LINK, ...(hasAccount ? [ADMIN_LINK] : []), GAMES_LINK];
+  const links: NavLink[] = [HOME_LINK, GAMES_LINK, ...getAccountLinks(user)];
 
   useEffect(() => {
     const fetchUser = async () => {
       const req = await fetch(CURRENT_USER_ENDPOINT);
       const data = await req.json();
-      if (data.user) {
-        setHasAccount(true);
-      }
+      setUser(data.user ?? null);
     };
     fetchUser();
   }, []);

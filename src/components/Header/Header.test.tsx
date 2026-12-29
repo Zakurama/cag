@@ -27,7 +27,7 @@ afterEach(() => {
 
 describe('header', () => {
   it('offers the admin panel to a signed-in member', async () => {
-    signedIn({ id: 1, email: 'member@example.com' });
+    signedIn({ id: 1, email: 'member@example.com', role: 'passePartout' });
 
     render(<Header />);
 
@@ -43,6 +43,30 @@ describe('header', () => {
     await settle();
     expect(screen.queryByRole('link', { name: 'Admin' })).not.toBeInTheDocument();
     expect(screen.getAllByRole('link', { name: 'Jeux' })[0]).toHaveAttribute('href', '/games');
+  });
+});
+
+describe('signing in and out', () => {
+  it('offers visitors to sign in', async () => {
+    render(<Header />);
+
+    expect((await screen.findAllByRole('link', { name: 'Connexion' }))[0]).toHaveAttribute(
+      'href',
+      '/admin/login',
+    );
+  });
+
+  it('offers a signed-in guest to sign out, but not the admin panel', async () => {
+    signedIn({ id: 2, email: 'guest@example.com', role: 'guest' });
+
+    render(<Header />);
+
+    expect((await screen.findAllByRole('link', { name: 'Déconnexion' }))[0]).toHaveAttribute(
+      'href',
+      '/admin/logout',
+    );
+    expect(screen.queryByRole('link', { name: 'Admin' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Connexion' })).not.toBeInTheDocument();
   });
 });
 

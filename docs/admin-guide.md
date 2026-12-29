@@ -2,7 +2,7 @@
 
 Ce guide s'adresse aux membres qui gèrent le site : comptes, catalogue de jeux et emprunts.
 Tout se passe dans l'**espace d'administration** : <https://centrallgames.rezoleo.fr/admin>
-(lien « Admin » dans le menu du site une fois connecté).
+(lien « Connexion » dans le menu du site, puis « Admin » une fois connecté).
 
 ## Sommaire
 
