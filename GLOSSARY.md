@@ -75,5 +75,9 @@ _UI_: Passe-partout · _Avoid_: keyholder, basic user
 
 **Guest**:
 A person with an account who is not a **Member**: sees only what an anonymous visitor sees, until
-the **Bureau** gives them another role.
+the **Bureau** gives them another role. Everyone who signs in through **CLA** starts as one.
 _UI_: Invité · _Avoid_: basic user, visitor (someone without an account)
+
+**CLA**:
+The parent association, whose site vouches for people's identity (OpenID Connect).
+_UI_: CLA · _Avoid_: SSO, provider (in the UI)

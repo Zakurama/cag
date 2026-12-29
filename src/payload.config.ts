@@ -38,6 +38,7 @@ export const createPayloadOptions = (): Config => ({
   admin: {
     components: {
       header: ['./components/payload/Header/index.tsx'],
+      beforeLogin: ['./components/payload/ClaLogin/index.tsx'],
       views: {
         login: { Component: './components/payload/SignIn/index.tsx', path: '/login' },
         logout: { Component: './components/payload/SignOut/index.tsx', path: '/logout' },

@@ -35,7 +35,8 @@ src/
 ├── collections/        Payload collections: Users, Games, GameCategories, Loans, LoanHistory
 ├── components/         React components, one folder per component (index.tsx)
 ├── migrations/         versioned database migrations (see docs/operations/)
-├── service/            access control, loan (loans/) and stock (games/) logic, data, emails
+├── service/            access control, loan (loans/) and stock (games/) logic, CLA sign-in (oidc/),
+│                       data, emails
 ├── tasks/              Payload job tasks (reminder emails)
 ├── utils/              table primitives, sorting strategies, helpers
 ├── payload.config.ts   Payload configuration

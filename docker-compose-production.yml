@@ -22,6 +22,11 @@ services:
       - PAYLOAD_SECRET=YOUR_PRODUCTION_SECRET_HERE # Change this value (different from development)
       - SMTP_HOST=YOUR_SMTP_HOST_HERE # Change this value
       - SMTP_PORT=YOUR_SMTP_PORT_HERE # Change this value
+      # Sign-in with CLA (optional: remove these four lines to offer only the password form)
+      - CLA_OIDC_DISCOVERY_URL=https://CLA_DOMAIN_HERE/auth/.well-known/openid-configuration # Change this value
+      - CLA_OIDC_CLIENT_ID=YOUR_CLA_CLIENT_ID_HERE # Change this value
+      - CLA_OIDC_CLIENT_SECRET=YOUR_CLA_CLIENT_SECRET_HERE # Change this value
+      - CLA_OIDC_REDIRECT_URI=https://YOUR_DOMAIN_HERE/api/users/oidc/callback # Change this value
 
 networks:
   proxy:

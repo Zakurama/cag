@@ -139,6 +139,10 @@ export interface UserAuthOperations {
 export interface User {
   id: number;
   role: 'bureau' | 'passePartout' | 'guest';
+  /**
+   * Rempli à la première connexion avec CLA.
+   */
+  claId?: string | null;
   updatedAt: string;
   createdAt: string;
   email: string;
@@ -405,6 +409,7 @@ export interface PayloadMigration {
  */
 export interface UsersSelect<T extends boolean = true> {
   role?: T;
+  claId?: T;
   updatedAt?: T;
   createdAt?: T;
   email?: T;

@@ -173,6 +173,15 @@ Anything written between step 7 and the rollback is lost.
   `Assertion failed: ... uv_thread_create`. Upgrading Docker to 20.10.10 or newer lifts this
   limit (see the comment at the top of the `Dockerfile`).
 
+## Release notes: sign-in with CLA (`20261229_151205_cla_sign_in`)
+
+- Adds an empty `users.cla_id` column and its unique index. Existing accounts, roles, passwords
+  and sessions are unchanged.
+- To turn the sign-in on, ask a CLA administrator for an application linked to the site's service:
+  client type _Confidential_, grant type _Authorization code_, algorithm _RSA with SHA-2 256_,
+  redirect URI `https://<your domain>/api/users/oidc/callback`. Then set the four `CLA_OIDC_*`
+  variables of `docker-compose-production.yml`. If one is missing, the button stays hidden.
+
 ## Creating a new migration (developers)
 
 After changing a collection's fields:

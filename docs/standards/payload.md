@@ -32,6 +32,10 @@ Names in code are English and follow [GLOSSARY.md](../../GLOSSARY.md) (slugs, fi
   grant access on `!!req.user` alone. Payload's own defaults do exactly that, so `users` sets
   `access.admin` and `access.unlock`, `jobs.access.run` is set, and `onInit` closes the document
   locks (`src/service/users/documentLocks.ts`). Check for new such defaults on Payload upgrades.
+- **Sign-in with CLA** (OpenID Connect) lives in `src/service/oidc/`, as endpoints of `users`
+  (`/api/users/oidc/login` and `/callback`). It ends by opening a normal Payload session, so no
+  custom auth strategy is needed and both sign-in methods behave the same afterwards. Accounts
+  are matched on `claId` (the CLA `sub`), then on the verified email address.
 - **Stock invariant**: `games.availableCopies` is never set by an admin. It is only changed by
   `reserveGames` / `releaseGames` (`src/service/loans/stock.ts`) from `loans` hooks, and
   by `maintainAvailability` (`src/service/games/hooks.ts`) when copies change. It must stay

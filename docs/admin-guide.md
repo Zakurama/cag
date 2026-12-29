@@ -17,7 +17,10 @@ Tout se passe dans l'**espace d'administration** : <https://centrallgames.rezole
 
 ## Se connecter
 
-- Connectez-vous avec votre adresse mail et votre mot de passe. La session dure **12 heures**.
+- Deux possibilités : le bouton **« Se connecter avec CLA »**, ou votre adresse mail et votre mot
+  de passe. La session dure **12 heures**.
+- Si votre compte a la même adresse mail que votre compte CLA, les deux méthodes ouvrent le
+  **même compte**, avec le même rôle.
 - Après la connexion, vous arrivez sur la page d'accueil : le lien « Admin » du menu mène à l'espace
   d'administration. La déconnexion ramène aussi à l'accueil.
 - Après **5 essais ratés**, le compte est bloqué **10 minutes**.
@@ -40,7 +43,8 @@ Chaque compte a un rôle : **Bureau**, **Passe-partout** ou **Invité**.
 En résumé : le **Bureau** gère le site, les **Passe-partout** gèrent les emprunts.
 
 Un **Invité** n'a accès à rien de tout cela, ni à l'espace d'administration : il voit le site comme
-un visiteur non connecté, tant que le Bureau ne lui donne pas un autre rôle.
+un visiteur non connecté. C'est le rôle de toute personne qui se connecte avec CLA pour la première
+fois, tant que le Bureau ne lui en donne pas un autre.
 
 ## Gérer les comptes
 
@@ -49,6 +53,9 @@ _Réservé au Bureau._ Menu **Utilisateurs**.
 - **Créer un compte** : « Créer », puis l'adresse mail, un mot de passe et le rôle (par défaut
   Passe-partout). La personne reçoit un **mail de vérification** : elle doit cliquer sur le
   lien avant de pouvoir se connecter.
+- **Donner un rôle à une personne de CLA** : elle se connecte une première fois avec CLA, ce qui
+  crée son compte Invité. Ouvrez-le ensuite pour changer son rôle. Le champ « Identifiant CLA »
+  (`prenom.nom`) indique de qui il s'agit.
 - **Changer un rôle** : ouvrir le compte, changer le champ « Rôle », enregistrer. Le
   changement s'applique à sa prochaine connexion.
 - **Supprimer un compte** : ouvrir le compte, menu « ⋯ » puis « Supprimer ». Ses emprunts sont

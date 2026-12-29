@@ -1,4 +1,5 @@
 import { isBureau, isBureauOrMe, isMember } from '@/service/accessControl';
+import { oidcEndpoints } from '@/service/oidc/endpoints';
 import { BUREAU, GUEST, PASSE_PARTOUT } from '@/service/users/constants';
 import {
   MILLISECONDS_PER_SECOND,
@@ -26,6 +27,7 @@ export const Users: CollectionConfig = {
     maxLoginAttempts: MAX_LOGIN_ATTEMPTS_BEFORE_LOCKOUT,
     lockTime: LOCKOUT_DURATION_MILLISECONDS,
   },
+  endpoints: oidcEndpoints,
   access: {
     admin: isMember,
     unlock: isMember,
@@ -46,6 +48,21 @@ export const Users: CollectionConfig = {
       defaultValue: PASSE_PARTOUT,
       required: true,
       saveToJWT: true,
+    },
+    {
+      name: 'claId',
+      type: 'text',
+      label: 'Identifiant CLA',
+      unique: true,
+      // Set by the CLA sign-in only: it decides whose account a person opens
+      access: {
+        create: () => false,
+        update: () => false,
+      },
+      admin: {
+        position: 'sidebar',
+        description: 'Rempli à la première connexion avec CLA.',
+      },
     },
   ],
 };
