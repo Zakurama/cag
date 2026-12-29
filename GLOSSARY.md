@@ -31,6 +31,15 @@ _UI_: Catégorie de jeu · _Avoid_: genre, tag, type
 The amount in euros a **Borrower** leaves while borrowing a **Game**.
 _UI_: Caution · _Avoid_: caution (in code), guarantee, fee
 
+**Storage location**:
+The shelf or cupboard where a **Game** is kept. Only **Members** see it.
+_UI_: Emplacement · _Avoid_: shelf, place
+
+**Notes**:
+What a **Member** should know about a **Game**'s boxes: condition, missing pieces. Only
+**Members** see them.
+_UI_: Remarques · _Avoid_: comments, description
+
 ### Lending
 
 **Loan**:

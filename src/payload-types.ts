@@ -182,6 +182,14 @@ export interface Game {
   maxPlayers?: number | null;
   copies: number;
   availableCopies: number;
+  /**
+   * Étagère ou armoire. Visible par les membres seulement.
+   */
+  storageLocation?: string | null;
+  /**
+   * État, pièces manquantes… Visible par les membres seulement.
+   */
+  notes?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -446,6 +454,8 @@ export interface GamesSelect<T extends boolean = true> {
   maxPlayers?: T;
   copies?: T;
   availableCopies?: T;
+  storageLocation?: T;
+  notes?: T;
   updatedAt?: T;
   createdAt?: T;
 }

@@ -182,6 +182,11 @@ Anything written between step 7 and the rollback is lost.
   redirect URI `https://<your domain>/api/users/oidc/callback`. Then set the four `CLA_OIDC_*`
   variables of `docker-compose-production.yml`. If one is missing, the button stays hidden.
 
+## Release notes: storage location and notes of games (`20261229_161256_game_storage_notes`)
+
+- Adds two empty columns, `games.storage_location` and `games.notes`. No existing data changes.
+- Both are shown to the Bureau and the Passe-partout in the admin only, never on the public site.
+
 ## Creating a new migration (developers)
 
 After changing a collection's fields:

@@ -1,4 +1,4 @@
-import { isBureau } from '@/service/accessControl';
+import { isBureau, isMember } from '@/service/accessControl';
 import {
   AVAILABILITY_NOT_SET,
   DEFAULT_COPIES,
@@ -110,6 +110,20 @@ export const Games: CollectionConfig = {
         update: () => false,
         create: () => false,
       },
+    },
+    {
+      name: 'storageLocation',
+      type: 'text',
+      label: 'Emplacement',
+      access: { read: isMember },
+      admin: { description: 'Étagère ou armoire. Visible par les membres seulement.' },
+    },
+    {
+      name: 'notes',
+      type: 'textarea',
+      label: 'Remarques',
+      access: { read: isMember },
+      admin: { description: 'État, pièces manquantes… Visible par les membres seulement.' },
     },
   ],
   hooks: {

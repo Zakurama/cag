@@ -36,6 +36,9 @@ Names in code are English and follow [GLOSSARY.md](../../GLOSSARY.md) (slugs, fi
   (`/api/users/oidc/login` and `/callback`). It ends by opening a normal Payload session, so no
   custom auth strategy is needed and both sign-in methods behave the same afterwards. Accounts
   are matched on `claId` (the CLA `sub`), then on the verified email address.
+- **Members-only fields** (`games.storageLocation`, `games.notes`) have `access: { read: isMember }`,
+  which also stops others from filtering or sorting on them. The Local API skips it by default, so
+  anything that feeds a public page must read with `overrideAccess: false`, as `getGames` does.
 - **Stock invariant**: `games.availableCopies` is never set by an admin. It is only changed by
   `reserveGames` / `releaseGames` (`src/service/loans/stock.ts`) from `loans` hooks, and
   by `maintainAvailability` (`src/service/games/hooks.ts`) when copies change. It must stay

@@ -87,8 +87,13 @@ Menu **Jeux**, puis « Créer » ou cliquer sur un jeu.
 | Nombre de joueurs min. / max. | Pour « sans limite », mettre **100** ou plus : le site affiche « 4+ ». |
 | Nombre d'exemplaires \*       | Combien d'exemplaires l'association possède (1 par défaut).            |
 | Jeux disponibles              | **Calculé automatiquement**, non modifiable (voir ci-dessous).         |
+| Emplacement                   | Étagère ou armoire (ex. « A1 »). **Jamais affiché sur le site.**       |
+| Remarques                     | État, pièces manquantes… **Jamais affichées sur le site.**             |
 
 \* champ obligatoire
+
+L'emplacement et les remarques sont visibles seulement par le Bureau et les Passe-partout, dans
+l'espace d'administration.
 
 **Disponibilité.** Un nouveau jeu a tous ses exemplaires disponibles. Ensuite, les emprunts et
 les retours mettent le compteur à jour tout seuls. Si vous ajoutez ou retirez des exemplaires,
