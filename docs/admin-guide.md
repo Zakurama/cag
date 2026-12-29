@@ -18,6 +18,8 @@ Tout se passe dans l'**espace d'administration** : <https://centrallgames.rezole
 ## Se connecter
 
 - Connectez-vous avec votre adresse mail et votre mot de passe. La session dure **12 heures**.
+- Après la connexion, vous arrivez sur la page d'accueil : le lien « Admin » du menu mène à l'espace
+  d'administration. La déconnexion ramène aussi à l'accueil.
 - Après **5 essais ratés**, le compte est bloqué **10 minutes**.
 - Mot de passe oublié : lien « Mot de passe oublié ? » sur la page de connexion, un mail de
   réinitialisation vous est envoyé.
