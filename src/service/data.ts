@@ -7,6 +7,9 @@ import { getPayload } from 'payload';
 /**
  * The catalogue, sorted by name. Cached on the server and tagged so Payload hooks can
  * invalidate it when games, categories or availability change.
+ *
+ * Read as an anonymous visitor (`overrideAccess: false`, no user): the page sends these games to
+ * every browser, so fields reserved to members must never get in.
  */
 export async function getGames(): Promise<Game[]> {
   'use cache';
@@ -14,6 +17,11 @@ export async function getGames(): Promise<Game[]> {
   cacheLife(CATALOGUE_CACHE_LIFE);
 
   const payload = await getPayload({ config });
-  const { docs } = await payload.find({ collection: 'games', pagination: false, sort: 'name' });
+  const { docs } = await payload.find({
+    collection: 'games',
+    pagination: false,
+    sort: 'name',
+    overrideAccess: false,
+  });
   return docs;
 }
