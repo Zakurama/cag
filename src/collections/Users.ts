@@ -1,5 +1,5 @@
-import { isBureau, isBureauOrMe } from '@/service/accessControl';
-import { BUREAU, PASSE_PARTOUT } from '@/service/users/constants';
+import { isBureau, isBureauOrMe, isMember } from '@/service/accessControl';
+import { BUREAU, GUEST, PASSE_PARTOUT } from '@/service/users/constants';
 import {
   MILLISECONDS_PER_SECOND,
   SECONDS_PER_HOUR,
@@ -27,6 +27,8 @@ export const Users: CollectionConfig = {
     lockTime: LOCKOUT_DURATION_MILLISECONDS,
   },
   access: {
+    admin: isMember,
+    unlock: isMember,
     read: isBureauOrMe,
     update: isBureau,
     delete: isBureau,
@@ -39,6 +41,7 @@ export const Users: CollectionConfig = {
       options: [
         { label: 'Bureau', value: BUREAU },
         { label: 'Passe-partout', value: PASSE_PARTOUT },
+        { label: 'Invité', value: GUEST },
       ],
       defaultValue: PASSE_PARTOUT,
       required: true,

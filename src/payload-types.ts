@@ -138,7 +138,7 @@ export interface UserAuthOperations {
  */
 export interface User {
   id: number;
-  role: 'bureau' | 'passePartout';
+  role: 'bureau' | 'passePartout' | 'guest';
   updatedAt: string;
   createdAt: string;
   email: string;

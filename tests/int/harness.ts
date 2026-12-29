@@ -1,6 +1,6 @@
 import { sqliteAdapter } from '@payloadcms/db-sqlite';
 import { randomUUID } from 'node:crypto';
-import { buildConfig, getPayload, type EmailAdapter, type Payload } from 'payload';
+import { buildConfig, getPayload, handleEndpoints, type EmailAdapter, type Payload } from 'payload';
 import type { User } from '@/payload-types';
 import { createPayloadOptions } from '@/payload.config';
 
@@ -30,6 +30,8 @@ export interface TestPayload {
   payload: Payload;
   outbox: SentEmail[];
   createUser: (role: User['role']) => Promise<User>;
+  /** Sends a request to the REST API, as a browser would. `path` starts with `/api`. */
+  request: (path: string, init?: RequestInit) => Promise<Response>;
   destroy: () => Promise<void>;
 }
 
@@ -48,7 +50,8 @@ export async function createTestPayload(): Promise<TestPayload> {
     jobs: { ...payloadOptions.jobs, autoRun: undefined },
     telemetry: false,
   });
-  const payload = await getPayload({ config, key: randomUUID() });
+  const key = randomUUID();
+  const payload = await getPayload({ config, key });
 
   return {
     payload,
@@ -56,9 +59,20 @@ export async function createTestPayload(): Promise<TestPayload> {
     createUser: async (role) =>
       (await payload.create({
         collection: 'users',
-        data: { email: `${role}-${randomUUID()}@example.com`, password: 'password', role },
+        data: {
+          email: `${role}-${randomUUID()}@example.com`,
+          password: 'password',
+          role,
+          _verified: true,
+        },
         disableVerificationEmail: true,
       })) as User,
+    request: (path, init) =>
+      handleEndpoints({
+        config,
+        payloadInstanceCacheKey: key,
+        request: new Request(`http://localhost:3000${path}`, init),
+      }),
     destroy: async () => {
       await payload.destroy();
     },

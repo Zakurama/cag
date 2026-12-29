@@ -8,11 +8,11 @@ shows is missing, check `node_modules/payload` for the installed version.
 
 | Collection (`slug`) | Purpose                                                | Access                     |
 | ------------------- | ------------------------------------------------------ | -------------------------- |
-| `users`             | Admin accounts, `role`: `bureau` or `passePartout`     | bureau, or self for read   |
+| `users`             | Accounts, `role`: `bureau`, `passePartout` or `guest`  | bureau, or self for read   |
 | `games`             | Board games, with stock (`copies` / `availableCopies`) | public read, bureau write  |
 | `gameCategories`    | Game categories                                        | public read, bureau write  |
-| `loans`             | Open loans: games, borrower and return date            | any logged-in user         |
-| `loanHistory`       | Read-only archive of returned loans                    | read: user, delete: bureau |
+| `loans`             | Open loans: games, borrower and return date            | bureau, passePartout       |
+| `loanHistory`       | Read-only archive of returned loans                    | read: both, delete: bureau |
 
 Collection files don't get `types.ts` / `constants.ts`. Instead, hardcoded values become named
 constants at the top of the file, or in the domain service's `constants.ts` when the hooks or
@@ -26,8 +26,12 @@ Names in code are English and follow [GLOSSARY.md](../../GLOSSARY.md) (slugs, fi
 ## Rules
 
 - **Access control** comes from the reusable functions in `src/service/accessControl.ts`
-  (`isUser`, `isBureau`, `isBureauOrMe`, ...). Every collection declares all four operations
+  (`isMember`, `isBureau`, `isBureauOrMe`). Every collection declares all four operations
   explicitly. Add a named function there rather than an inline lambda when a rule is reused.
+- **Signed in does not mean trusted**: guests have an account but see only public data. Never
+  grant access on `!!req.user` alone. Payload's own defaults do exactly that, so `users` sets
+  `access.admin` and `access.unlock`, `jobs.access.run` is set, and `onInit` closes the document
+  locks (`src/service/users/documentLocks.ts`). Check for new such defaults on Payload upgrades.
 - **Stock invariant**: `games.availableCopies` is never set by an admin. It is only changed by
   `reserveGames` / `releaseGames` (`src/service/loans/stock.ts`) from `loans` hooks, and
   by `maintainAvailability` (`src/service/games/hooks.ts`) when copies change. It must stay

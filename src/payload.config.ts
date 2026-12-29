@@ -13,6 +13,8 @@ import { Games } from './collections/Games';
 import { GameCategories } from './collections/GameCategories';
 import { Loans } from './collections/Loans';
 import { LoanHistory } from './collections/LoanHistory';
+import { isMember } from './service/accessControl';
+import { restrictDocumentLocksToMembers } from './service/users/documentLocks';
 import { sendBorrowerReminderTask } from './tasks/sendBorrowerReminder';
 import { sendMemberReminderTask } from './tasks/sendMemberReminder';
 import { DATE_TIME_FORMAT } from './utils/time/constants';
@@ -59,6 +61,7 @@ export const createPayloadOptions = (): Config => ({
     fallbackLanguage: 'fr',
     supportedLanguages: { fr, en },
   },
+  onInit: restrictDocumentLocksToMembers,
   sharp,
   email: nodemailerAdapter({
     defaultFromAddress: EMAIL_FROM_ADDRESS,
@@ -77,9 +80,7 @@ export const createPayloadOptions = (): Config => ({
   }),
   jobs: {
     access: {
-      run: ({ req }) => {
-        return !!req.user;
-      },
+      run: isMember,
     },
     autoRun: [
       {

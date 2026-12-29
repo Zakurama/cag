@@ -1,8 +1,9 @@
-import { Access } from 'payload';
-import { BUREAU } from './users/constants';
+import type { Access, PayloadRequest } from 'payload';
+import { BUREAU, PASSE_PARTOUT } from './users/constants';
 
-export const isUser: Access = ({ req: { user } }) => {
-  return !!user;
+/** Bureau or Passe-partout. Being signed in is not enough: guests are signed in too. */
+export const isMember = ({ req: { user } }: { req: PayloadRequest }): boolean => {
+  return !!user && (user.role === BUREAU || user.role === PASSE_PARTOUT);
 };
 
 export const isBureau: Access = ({ req: { user } }) => {
@@ -11,13 +12,4 @@ export const isBureau: Access = ({ req: { user } }) => {
 
 export const isBureauOrMe: Access = ({ req: { user }, id }) => {
   return !!user && (user.role === BUREAU || user.id === id);
-};
-
-export const isMe: Access = ({ req: { user }, id }) => {
-  return !!user && user.id === id;
-};
-
-export const isBureauOrNotUser: Access = ({ req: { user } }) => {
-  if (!user) return true;
-  return user.role === BUREAU;
 };

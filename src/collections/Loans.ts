@@ -1,4 +1,4 @@
-import { isUser } from '@/service/accessControl';
+import { isMember } from '@/service/accessControl';
 import { closeLoan, recordCreator, selectableGames, syncReservations } from '@/service/loans/hooks';
 import { DATE_FORMAT } from '@/utils/time/constants';
 import type { CollectionConfig } from 'payload';
@@ -6,10 +6,10 @@ import type { CollectionConfig } from 'payload';
 export const Loans: CollectionConfig = {
   slug: 'loans',
   access: {
-    read: isUser,
-    update: isUser,
-    delete: isUser,
-    create: isUser,
+    read: isMember,
+    update: isMember,
+    delete: isMember,
+    create: isMember,
   },
   labels: {
     singular: 'Emprunt',

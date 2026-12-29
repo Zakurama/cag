@@ -1,4 +1,4 @@
-import { isBureau, isUser } from '@/service/accessControl';
+import { isBureau, isMember } from '@/service/accessControl';
 import { CollectionConfig } from 'payload';
 import { Loans } from './Loans';
 
@@ -12,7 +12,7 @@ const fieldsWithoutFilterOptions = Loans.fields.map((field) => {
 export const LoanHistory: CollectionConfig = {
   slug: 'loanHistory',
   access: {
-    read: isUser,
+    read: isMember,
     update: () => false,
     delete: isBureau,
     create: () => false,

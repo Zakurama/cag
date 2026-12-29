@@ -62,7 +62,7 @@ _UI_: Rappel · _Avoid_: notification, alert
 
 **Member**:
 A person with an account on the site who records **Loans**; either **Bureau** or
-**Passe-partout**.
+**Passe-partout**. A **Guest** is not a Member.
 _UI_: Utilisateur · _Avoid_: admin (for every member), staff
 
 **Bureau**:
@@ -72,3 +72,8 @@ _UI_: Bureau · _Avoid_: admin, board
 **Passe-partout**:
 A **Member** who can record **Loans** but not change the catalogue or the accounts.
 _UI_: Passe-partout · _Avoid_: keyholder, basic user
+
+**Guest**:
+A person with an account who is not a **Member**: sees only what an anonymous visitor sees, until
+the **Bureau** gives them another role.
+_UI_: Invité · _Avoid_: basic user, visitor (someone without an account)

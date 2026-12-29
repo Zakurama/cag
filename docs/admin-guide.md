@@ -24,7 +24,7 @@ Tout se passe dans l'**espace d'administration** : <https://centrallgames.rezole
 
 ## Les rôles
 
-Chaque compte a un rôle : **Bureau** ou **Passe-partout**.
+Chaque compte a un rôle : **Bureau**, **Passe-partout** ou **Invité**.
 
 | Action                                     | Bureau | Passe-partout |
 | ------------------------------------------ | :----: | :-----------: |
@@ -36,6 +36,9 @@ Chaque compte a un rôle : **Bureau** ou **Passe-partout**.
 | Supprimer une entrée de l'historique       |   ✅   |      ❌       |
 
 En résumé : le **Bureau** gère le site, les **Passe-partout** gèrent les emprunts.
+
+Un **Invité** n'a accès à rien de tout cela, ni à l'espace d'administration : il voit le site comme
+un visiteur non connecté, tant que le Bureau ne lui donne pas un autre rôle.
 
 ## Gérer les comptes
 
