@@ -1,5 +1,8 @@
 import type { Game } from '@/payload-types';
+import { TEXT_LOCALE } from './constants';
 import type { GameComparator, SortColumn, SortDirection } from './types';
+
+const compareText = (a: string, b: string) => a.localeCompare(b, TEXT_LOCALE);
 
 export class NameColumn implements GameComparator {
   direction: SortDirection;
@@ -9,7 +12,7 @@ export class NameColumn implements GameComparator {
   }
 
   compare(a: Game, b: Game) {
-    return this.direction === 'asc' ? a.name.localeCompare(b.name) : b.name.localeCompare(a.name);
+    return this.direction === 'asc' ? compareText(a.name, b.name) : compareText(b.name, a.name);
   }
 }
 
@@ -26,12 +29,12 @@ export class CategoryColumn implements GameComparator {
       game.categories
         .filter((c) => typeof c === 'object')
         .map((c) => c.name)
-        .sort((x, y) => x.localeCompare(y))
+        .sort(compareText)
         .join(', ');
     const catA = categories(a);
     const catB = categories(b);
 
-    return this.direction === 'asc' ? catA.localeCompare(catB) : catB.localeCompare(catA);
+    return this.direction === 'asc' ? compareText(catA, catB) : compareText(catB, catA);
   }
 }
 

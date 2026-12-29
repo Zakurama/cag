@@ -1,6 +1,7 @@
 import type { Game } from '@/payload-types';
 import config from '@/payload.config';
 import { CATALOGUE_CACHE_LIFE, CATALOGUE_CACHE_TAG } from '@/service/games/constants';
+import { NameColumn } from '@/utils/Table/Sort';
 import { cacheLife, cacheTag } from 'next/cache';
 import { getPayload } from 'payload';
 
@@ -20,8 +21,9 @@ export async function getGames(): Promise<Game[]> {
   const { docs } = await payload.find({
     collection: 'games',
     pagination: false,
-    sort: 'name',
     overrideAccess: false,
   });
-  return docs;
+  // Not sorted by the database: SQLite compares bytes, which puts « Échecs » after « Zombicide »
+  const byName = new NameColumn('asc');
+  return docs.sort((a, b) => byName.compare(a, b));
 }
